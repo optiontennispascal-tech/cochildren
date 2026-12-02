@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tennis Club Cochlidren</title>
+  <meta name="description" content="Club de tennis Cochlidren — cours, compétitions, location de courts et vie du club pour tous les âges." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-ball">🎾</span>
+        <span>Tennis Club <strong>Cochlidren</strong></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#club">Le club</a>
+        <a href="#offres">Nos offres</a>
+        <a href="#horaires">Horaires &amp; tarifs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Bienvenue au club</p>
+        <h1>Le tennis pour tous,<br />du débutant au compétiteur</h1>
+        <p class="hero-sub">
+          Au Tennis Club Cochlidren, on joue, on progresse et on partage de bons
+          moments sur le court. Rejoins une ambiance conviviale, encadrée par
+          des moniteurs passionnés.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Nous rejoindre</a>
+          <a href="#offres" class="btn btn-ghost">Découvrir les cours</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHIFFRES -->
+    <section class="stats">
+      <div class="container stats-grid">
+        <div class="stat"><span class="stat-num">6</span><span class="stat-label">courts</span></div>
+        <div class="stat"><span class="stat-num">180+</span><span class="stat-label">adhérents</span></div>
+        <div class="stat"><span class="stat-num">4</span><span class="stat-label">moniteurs diplômés</span></div>
+        <div class="stat"><span class="stat-num">7j/7</span><span class="stat-label">accès au club</span></div>
+      </div>
+    </section>
+
+    <!-- LE CLUB -->
+    <section class="section" id="club">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow">Le club</p>
+          <h2>Un club à taille humaine, ouvert à toutes et tous</h2>
+          <p>
+            Fondé par des passionnés, le Tennis Club Cochlidren accueille les
+            joueurs de tous niveaux et de tous âges. Que tu veuilles taper
+            quelques balles le week-end, préparer tes tournois ou simplement
+            te dépenser, tu trouveras ta place chez nous.
+          </p>
+          <p>
+            Nos installations comprennent des courts extérieurs et couverts,
+            un club-house convivial et une école de tennis pour les jeunes.
+          </p>
+          <ul class="checklist">
+            <li>Courts couverts pour jouer même en hiver</li>
+            <li>École de tennis dès 5 ans</li>
+            <li>Tournois internes et sorties en compétition</li>
+            <li>Vie du club : soirées, barbecues, animations</li>
+          </ul>
+        </div>
+        <div class="media-card" aria-hidden="true">
+          <div class="court">
+            <div class="court-net"></div>
+            <div class="court-line court-line--mid"></div>
+            <span class="court-ball">🎾</span>
+          </div>
+          <p class="media-caption">Nos courts vous attendent</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFRES -->
+    <section class="section section--alt" id="offres">
+      <div class="container">
+        <p class="eyebrow center">Nos offres</p>
+        <h2 class="center">Trouve la formule qui te correspond</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">🧒</div>
+            <h3>École de tennis</h3>
+            <p>Pour les enfants et ados, par groupes de niveau, avec du matériel adapté et une pédagogie ludique.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🎯</div>
+            <h3>Cours adultes</h3>
+            <p>Cours collectifs ou individuels pour débuter, progresser ou perfectionner ton jeu à ton rythme.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🏆</div>
+            <h3>Compétition</h3>
+            <p>Entraînements dédiés et accompagnement sur les tournois pour les joueurs qui veulent se mesurer.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🎾</div>
+            <h3>Location de courts</h3>
+            <p>Réserve un court à l'heure, seul ou entre amis, en extérieur ou sous abri couvert.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORAIRES & TARIFS -->
+    <section class="section" id="horaires">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow">Horaires</p>
+          <h2>Quand venir jouer ?</h2>
+          <table class="hours">
+            <tr><th>Lundi – Vendredi</th><td>8h00 – 22h00</td></tr>
+            <tr><th>Samedi</th><td>8h00 – 20h00</td></tr>
+            <tr><th>Dimanche</th><td>9h00 – 18h00</td></tr>
+          </table>
+          <p class="note">Accueil et réservations au club-house pendant les heures d'ouverture.</p>
+        </div>
+        <div>
+          <p class="eyebrow">Tarifs indicatifs</p>
+          <h2>Les cotisations</h2>
+          <div class="price-list">
+            <div class="price"><span>Jeune (-18 ans)</span><strong>120 € / an</strong></div>
+            <div class="price"><span>Adulte</span><strong>190 € / an</strong></div>
+            <div class="price"><span>Famille</span><strong>420 € / an</strong></div>
+            <div class="price"><span>Location court (1h)</span><strong>12 €</strong></div>
+          </div>
+          <p class="note">Tarifs à confirmer — on les remplacera par ceux du club.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section--alt" id="contact">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Envie de nous rejoindre ?</h2>
+          <p>Écris-nous ou passe directement au club-house, on sera ravis de t'accueillir et de te faire visiter.</p>
+          <ul class="contact-list">
+            <li>📍 <span>Adresse du club — à compléter</span></li>
+            <li>📞 <span>01 23 45 67 89</span></li>
+            <li>✉️ <span>contact@tc-cochlidren.fr</span></li>
+          </ul>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <label>Nom
+            <input type="text" name="nom" required placeholder="Ton nom" />
+          </label>
+          <label>Email
+            <input type="email" name="email" required placeholder="toi@exemple.fr" />
+          </label>
+          <label>Message
+            <textarea name="message" rows="4" required placeholder="Bonjour, je souhaite..."></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Envoyer</button>
+          <p class="form-feedback" id="formFeedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>🎾 Tennis Club Cochlidren</span>
+      <span>© <span id="year"></span> — Tous droits réservés</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
