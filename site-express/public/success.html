@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merci ! — Site Express</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#faf7ff;color:#1a1430;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px}
+  @media(prefers-color-scheme:dark){body{background:#120f1c;color:#f3effc}.c{background:#1b1630!important;border-color:#2c2447!important}}
+  .c{max-width:480px;background:#fff;border:1px solid #ece6f6;border-radius:24px;padding:40px;box-shadow:0 18px 50px -24px rgba(60,20,120,.4)}
+  .big{font-size:52px;margin-bottom:8px}
+  h1{font-size:26px;margin:0 0 10px}
+  p{color:#6a6382;line-height:1.6}
+  a{display:inline-block;margin-top:20px;background:linear-gradient(120deg,#7b4dff,#ff4d8d);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:13px}
+  .link{margin-top:14px;font-size:14px;word-break:break-all}
+  .link a{background:none;color:#7b4dff;padding:0;font-weight:600}
+</style>
+</head>
+<body>
+<div class="c">
+  <div class="big">🎉</div>
+  <h1>Paiement confirmé, merci !</h1>
+  <p>Ton site est en cours de mise en ligne. Il sera accessible à son adresse d'ici quelques instants.</p>
+  <div class="link" id="link"></div>
+  <a href="/">Retour à l'accueil</a>
+</div>
+<script>
+  const id=new URLSearchParams(location.search).get("id");
+  if(id){
+    const url=location.origin+"/s/"+id;
+    document.getElementById("link").innerHTML='Ton site : <a href="'+url+'">'+url+'</a>';
+  }
+</script>
+</body>
+</html>

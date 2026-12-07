@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Site Express — Ton site web créé par l'IA</title>
+<meta name="description" content="Décris ton projet, l'IA crée ton site web en 2 minutes. Sans compétence technique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fbf7ff;--card:#fff;--ink:#1a1430;--muted:#6a6382;--line:#ece6f6;
+    --pink:#ff4d8d;--violet:#7b4dff;--cyan:#17c6d6;--orange:#ff7a33;--green:#1fb673;
+    --ring:rgba(123,77,255,.28);--shadow:0 18px 50px -24px rgba(60,20,120,.45);--radius:22px;}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120f1c;--card:#1b1630;--ink:#f3effc;--muted:#a79cc4;--line:#2c2447;--ring:rgba(155,120,255,.4);--shadow:0 20px 60px -28px rgba(0,0,0,.8)}}
+  :root[data-theme="dark"]{--bg:#120f1c;--card:#1b1630;--ink:#f3effc;--muted:#a79cc4;--line:#2c2447;--ring:rgba(155,120,255,.4);--shadow:0 20px 60px -28px rgba(0,0,0,.8)}
+  *{box-sizing:border-box}html,body{margin:0}html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100dvh;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(42vw 42vw at 10% 4%,rgba(123,77,255,.18),transparent 60%),radial-gradient(40vw 40vw at 94% 10%,rgba(255,77,141,.16),transparent 60%),radial-gradient(46vw 46vw at 80% 92%,rgba(23,198,214,.14),transparent 62%);animation:drift 24s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.08)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  .wrap{max-width:980px;margin:0 auto;padding:0 max(16px,4vw)}
+  h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.025em;line-height:1.05;margin:0}
+  .g{background:linear-gradient(100deg,var(--pink),var(--violet) 45%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px}
+  .logo{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:17px;background:linear-gradient(135deg,var(--violet),var(--pink));box-shadow:0 8px 18px -8px var(--pink)}
+  .navright{display:flex;align-items:center;gap:10px}
+  .theme{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:16px}
+  .btn{font:inherit;font-weight:700;border-radius:13px;padding:12px 20px;cursor:pointer;border:2px solid transparent;transition:.18s;display:inline-block;text-decoration:none;text-align:center}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .primary{color:#fff;background:linear-gradient(120deg,var(--violet),var(--pink));box-shadow:0 12px 26px -12px var(--pink)}
+  .primary:hover:not(:disabled){transform:translateY(-1px)}
+  .ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+  .ghost:hover:not(:disabled){border-color:var(--muted)}
+  .go{color:#fff;background:linear-gradient(120deg,var(--orange),var(--pink),var(--violet));box-shadow:0 12px 26px -12px var(--violet)}
+  .go:hover:not(:disabled){transform:translateY(-1px)}
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.9,.3,1),transform .7s cubic-bezier(.2,.9,.3,1)}
+  .rv.in{opacity:1;transform:none}
+  .hero{text-align:center;padding:64px 0 36px}
+  .kick{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);background:color-mix(in srgb,var(--violet) 12%,transparent);padding:7px 14px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-weight:800;font-size:clamp(34px,8vw,64px)}
+  .hero p.sub{color:var(--muted);font-size:clamp(16px,2.6vw,20px);max-width:34ch;margin:18px auto 0}
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .cta-row .btn{padding:15px 26px;font-size:16px}
+  .trust{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:13.5px}
+  section{padding:46px 0}
+  .sec-head{text-align:center;max-width:40ch;margin:0 auto 34px}
+  .sec-head h2{font-size:clamp(26px,5vw,40px);font-weight:800}
+  .sec-head p{color:var(--muted);margin-top:12px;font-size:16px}
+  .eyebrow{font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);margin-bottom:10px}
+  .steps{display:grid;gap:16px}@media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .step .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:#fff;font-size:18px;margin-bottom:14px}
+  .step:nth-child(1) .n{background:linear-gradient(135deg,var(--violet),var(--pink))}
+  .step:nth-child(2) .n{background:linear-gradient(135deg,var(--pink),var(--orange))}
+  .step:nth-child(3) .n{background:linear-gradient(135deg,var(--cyan),var(--green))}
+  .step h3{font-size:19px;margin-bottom:8px}.step p{color:var(--muted);font-size:14.5px;margin:0}
+  #generateur{scroll-margin-top:72px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .progress{height:7px;background:var(--line);position:relative}
+  .progress i{position:absolute;inset:0 auto 0 0;width:0;border-radius:0 6px 6px 0;background:linear-gradient(90deg,var(--violet),var(--pink),var(--orange));transition:width .45s cubic-bezier(.2,.9,.3,1)}
+  .stepbar{padding:16px 22px 0;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+  .stepbar b{color:var(--ink);font-weight:700}
+  .stage{padding:22px 24px 10px;min-height:220px}
+  .q{animation:pop .4s cubic-bezier(.2,.9,.3,1)}@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .emoji{font-size:34px;line-height:1;margin-bottom:6px}
+  .q h2{font-weight:800;font-size:clamp(21px,4vw,27px);margin:.1em 0 .25em}
+  .q .help{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+  .field input[type=text],.field textarea{width:100%;font:inherit;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:14px;padding:13px 15px;transition:border-color .2s,box-shadow .2s}
+  .field textarea{min-height:92px;resize:vertical}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px var(--ring)}
+  .opts{display:grid;gap:10px}@media(min-width:560px){.opts.two{grid-template-columns:1fr 1fr}}
+  .opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;cursor:pointer;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;padding:13px 15px;font:inherit;transition:.18s}
+  .opt .oe{font-size:21px}.opt .ot{font-weight:600}
+  .opt:hover{border-color:color-mix(in srgb,var(--violet) 50%,var(--line));transform:translateY(-1px)}
+  .opt[aria-pressed=true]{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 9%,transparent);box-shadow:0 0 0 4px var(--ring)}
+  .swatches{display:flex;flex-wrap:wrap;gap:12px}
+  .sw{width:46px;height:46px;border-radius:13px;cursor:pointer;border:3px solid transparent;transition:transform .15s}
+  .sw:hover{transform:scale(1.08)}
+  .sw[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ring)}
+  .nav2{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px 22px}
+  .nav2 .btn{padding:13px 20px}
+  .genwrap{padding:22px 24px 24px}
+  .genhead{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .genhead h2{font-weight:800;font-size:22px}
+  .spin{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--violet);animation:sp .8s linear infinite;display:none}
+  .spin.on{display:inline-block}@keyframes sp{to{transform:rotate(360deg)}}
+  .status{color:var(--muted);font-size:14px;margin:0 0 12px}
+  .frame{width:100%;aspect-ratio:9/13;max-height:72vh;border:1px solid var(--line);border-radius:16px;background:var(--bg);overflow:hidden}
+  .frame iframe{width:100%;height:100%;border:0;display:block}
+  .placeholder{height:100%;display:grid;place-items:center;text-align:center;color:var(--muted);padding:24px}
+  .placeholder .big{font-size:40px;margin-bottom:10px}
+  .genbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .mini{font-size:13px;font-weight:600;border-radius:11px;padding:10px 14px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:.15s}
+  .mini:hover:not(:disabled){border-color:var(--violet)}.mini:disabled{opacity:.45;cursor:not-allowed}
+  .paybox{margin-top:16px;display:grid;gap:10px}
+  @media(min-width:560px){.paybox{grid-template-columns:1fr 1fr}}
+  .err{color:var(--pink);font-size:13.5px;margin-top:8px}
+  .grid3{display:grid;gap:16px}@media(min-width:720px){.grid3{grid-template-columns:repeat(3,1fr)}}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .feat .ic{font-size:26px;margin-bottom:10px}.feat h3{font-size:17px;margin-bottom:6px}.feat p{color:var(--muted);font-size:14px;margin:0}
+  .prices{display:grid;gap:18px}@media(min-width:760px){.prices{grid-template-columns:1fr 1fr}}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);position:relative}
+  .price.hot{border-color:var(--violet);box-shadow:0 22px 60px -26px var(--violet)}
+  .tag{position:absolute;top:-12px;right:22px;background:linear-gradient(120deg,var(--violet),var(--pink));color:#fff;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px}
+  .price h3{font-size:20px}.price .amt{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:44px;margin:10px 0 2px;line-height:1}
+  .price .amt small{font-size:16px;color:var(--muted);font-weight:600}
+  .price .desc{color:var(--muted);font-size:14px;margin-bottom:16px}
+  .price ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:9px}
+  .price li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px}.price li::before{content:"✓";color:var(--green);font-weight:800}
+  .price .btn{width:100%}
+  .faq{display:grid;gap:12px;max-width:720px;margin:0 auto}
+  details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 20px;box-shadow:var(--shadow)}
+  summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:22px;color:var(--violet);transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}details p{color:var(--muted);margin:0 0 16px;font-size:14.5px}
+  .final{text-align:center;background:linear-gradient(135deg,color-mix(in srgb,var(--violet) 14%,var(--card)),color-mix(in srgb,var(--pink) 12%,var(--card)));border:1px solid var(--line);border-radius:28px;padding:48px 24px;box-shadow:var(--shadow)}
+  .final h2{font-size:clamp(26px,5vw,40px);font-weight:800}.final p{color:var(--muted);margin:14px auto 24px;max-width:40ch}
+  footer{padding:36px 0 54px;text-align:center;color:var(--muted);font-size:13px}
+  footer .brand{justify-content:center;margin-bottom:10px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="brand"><span class="logo">⚡</span> Site Express</div>
+  <div class="navright"><button class="theme" id="theme" aria-label="Thème">🌙</button><a href="#generateur" class="btn primary">Créer mon site</a></div>
+</div></nav>
+
+<div class="wrap">
+  <header class="hero rv in">
+    <span class="kick">✨ Création de site par IA</span>
+    <h1>Ton site web pro,<br><span class="g">créé en 2 minutes.</span></h1>
+    <p class="sub">Décris ton activité, réponds à quelques questions, et l'IA génère ton site sous tes yeux. Zéro compétence technique.</p>
+    <div class="cta-row"><a href="#generateur" class="btn go">⚡ Créer mon site gratuitement</a><a href="#comment" class="btn ghost">Comment ça marche</a></div>
+    <div class="trust"><span>⚡ Prêt en 2 min</span><span>🎨 100 % personnalisé</span><span>💸 Aperçu gratuit</span></div>
+  </header>
+
+  <section id="comment">
+    <div class="sec-head rv"><div class="eyebrow">Comment ça marche</div><h2>Trois étapes, c'est tout.</h2></div>
+    <div class="steps">
+      <div class="step rv"><div class="n">1</div><h3>Tu réponds</h3><p>Des questions simples sur ton activité, tes services, ton style et ta couleur.</p></div>
+      <div class="step rv"><div class="n">2</div><h3>L'IA crée</h3><p>En quelques secondes, l'IA écrit et dessine ton site complet, personnalisé pour toi.</p></div>
+      <div class="step rv"><div class="n">3</div><h3>Tu publies</h3><p>Tu valides, on met ton site en ligne à ton adresse. Prêt à recevoir tes clients.</p></div>
+    </div>
+  </section>
+
+  <section id="generateur">
+    <div class="sec-head rv"><div class="eyebrow">Essaie maintenant</div><h2>Crée ton site, en vrai.</h2><p>Réponds aux questions. À la fin, ton site apparaît en direct — gratuitement.</p></div>
+    <div class="card rv">
+      <div class="progress"><i id="bar"></i></div>
+      <div class="stepbar"><span id="stepinfo">Étape 1</span><span id="pct">0%</span></div>
+      <div class="stage" id="stage"></div>
+      <div class="nav2"><button class="btn ghost" id="back" disabled>← Retour</button><button class="btn primary" id="next">Continuer →</button></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head rv"><div class="eyebrow">Pourquoi Site Express</div><h2>Tout ce qu'il te faut, rien de compliqué.</h2></div>
+    <div class="grid3">
+      <div class="feat rv"><div class="ic">🎨</div><h3>Design pro</h3><p>Un site moderne, responsive mobile, aux couleurs de ton activité.</p></div>
+      <div class="feat rv"><div class="ic">⚡</div><h3>Ultra rapide</h3><p>Ce qui prend des semaines à une agence se fait ici en minutes.</p></div>
+      <div class="feat rv"><div class="ic">✍️</div><h3>Textes écrits pour toi</h3><p>L'IA rédige tes présentations et tes arguments. Tu n'écris rien.</p></div>
+      <div class="feat rv"><div class="ic">📱</div><h3>Parfait sur mobile</h3><p>80 % de tes visiteurs sont sur téléphone. Impeccable partout.</p></div>
+      <div class="feat rv"><div class="ic">🌐</div><h3>Mise en ligne incluse</h3><p>On s'occupe de l'hébergement et du nom de domaine.</p></div>
+      <div class="feat rv"><div class="ic">🔁</div><h3>Modifiable à vie</h3><p>Une nouvelle offre, un horaire ? On met à jour quand tu veux.</p></div>
+    </div>
+  </section>
+
+  <section id="tarifs">
+    <div class="sec-head rv"><div class="eyebrow">Tarifs simples</div><h2>Choisis ta formule.</h2><p>L'aperçu est gratuit. Tu ne paies que si ton site te plaît.</p></div>
+    <div class="prices">
+      <div class="price rv"><h3>Essentiel</h3><div class="amt">290€ <small>une fois</small></div><div class="desc">Ton site mis en ligne, prêt à l'emploi.</div>
+        <ul><li>Site vitrine une page, 100 % personnalisé</li><li>Textes rédigés par l'IA</li><li>Mise en ligne + nom de domaine la 1re année</li><li>1 série de retouches incluse</li></ul>
+        <a href="#generateur" class="btn ghost">Commencer</a></div>
+      <div class="price hot rv"><span class="tag">Le plus choisi</span><h3>Sérénité</h3><div class="amt">29€ <small>/mois</small></div><div class="desc">Ton site, géré de A à Z, sans y penser.</div>
+        <ul><li>Tout l'Essentiel, et en plus :</li><li>Hébergement + domaine inclus</li><li>Modifications illimitées</li><li>Suivi et améliorations en continu</li></ul>
+        <a href="#generateur" class="btn primary">Commencer</a></div>
+    </div>
+    <p class="rv" style="text-align:center;color:var(--muted);font-size:13px;margin-top:16px">Tarifs indicatifs — à ajuster selon ton positionnement.</p>
+  </section>
+
+  <section>
+    <div class="sec-head rv"><div class="eyebrow">Questions fréquentes</div><h2>On te répond.</h2></div>
+    <div class="faq">
+      <details class="rv"><summary>Je n'y connais rien en informatique, c'est grave ?</summary><p>Pas du tout — c'est fait pour ça. Tu réponds à des questions simples, le reste est automatique.</p></details>
+      <details class="rv"><summary>Combien de temps pour avoir mon site ?</summary><p>L'aperçu apparaît en quelques minutes. La mise en ligne se fait juste après le paiement.</p></details>
+      <details class="rv"><summary>Je peux modifier mon site après ?</summary><p>Oui. Avec la formule Sérénité, tu demandes les changements et on s'en occupe.</p></details>
+      <details class="rv"><summary>Et si le résultat ne me plaît pas ?</summary><p>L'aperçu est gratuit et regénérable. Tu ne paies que si tu décides de publier. Zéro risque.</p></details>
+    </div>
+  </section>
+
+  <section><div class="final rv"><h2>Prêt à avoir ton site ?</h2><p>Décris ton projet et vois ton site prendre vie. Gratuit, 2 minutes.</p><a href="#generateur" class="btn go">⚡ Créer mon site maintenant</a></div></section>
+</div>
+
+<footer><div class="brand"><span class="logo">⚡</span> Site Express</div><div>Ton site web, créé par l'IA.</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const themeBtn=$("#theme");
+try{const t=localStorage.getItem("se-theme");if(t){document.documentElement.setAttribute("data-theme",t);themeBtn.textContent=t==="dark"?"☀️":"🌙";}}catch(e){}
+themeBtn.onclick=()=>{const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");const nx=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);themeBtn.textContent=nx==="dark"?"☀️":"🌙";try{localStorage.setItem("se-theme",nx);}catch(e){}};
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}})},{threshold:.14});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+const COLORS=[{name:"Violet",val:"#7b4dff"},{name:"Rose",val:"#ff4d8d"},{name:"Bleu",val:"#2f6bff"},{name:"Cyan",val:"#17c6d6"},{name:"Vert",val:"#1fb673"},{name:"Orange",val:"#ff7a33"},{name:"Rouge",val:"#e23b4e"},{name:"Or",val:"#d4a017"},{name:"Noir chic",val:"#232026"}];
+const STEPS=[
+  {key:"metier",emoji:"💼",q:"C'est quoi ton activité ?",help:"Ton métier, en quelques mots.",type:"text",ph:"Ex : coach sportif, salon de coiffure…",req:true},
+  {key:"nom",emoji:"🏷️",q:"Le nom de ton entreprise ?",help:"Tel qu'il apparaîtra en haut du site.",type:"text",ph:"Ex : Studio Lumière",req:true},
+  {key:"pitch",emoji:"💬",q:"Décris ce que tu proposes en une phrase",help:"Comme à un client.",type:"textarea",ph:"Ex : J'aide les débutants à se mettre au sport…",req:true},
+  {key:"services",emoji:"🧩",q:"Tes 3 prestations principales ?",help:"Une par ligne ou séparées par des virgules.",type:"textarea",ph:"Ex : Coaching individuel\nCours collectifs\nNutrition",req:true},
+  {key:"cible",emoji:"🎯",q:"Qui sont tes clients ?",help:"Le public visé.",type:"text",ph:"Ex : jeunes parents, entreprises locales…",req:true},
+  {key:"but",emoji:"🚀",q:"Le but n°1 de ton site ?",help:"L'objectif principal.",type:"choice",opts:[{v:"Être trouvé sur Google",e:"🔎"},{v:"Récupérer des contacts / devis",e:"📩"},{v:"Prendre des rendez-vous",e:"📅"},{v:"Montrer mon travail",e:"🌟"}]},
+  {key:"ambiance",emoji:"🎨",q:"Quelle ambiance visuelle ?",help:"Ton style.",type:"choice",two:true,opts:[{v:"Moderne & épuré",e:"⬜"},{v:"Chaleureux & humain",e:"🧡"},{v:"Premium & élégant",e:"🖤"},{v:"Fun & coloré",e:"🌈"}]},
+  {key:"couleur",emoji:"🌈",q:"Ta couleur dominante ?",help:"Utilisée partout sur le site.",type:"color"},
+  {key:"ville",emoji:"📍",q:"Ta ville / zone ?",help:"Référencement local (facultatif).",type:"text",ph:"Ex : Lyon et alentours",req:false},
+  {key:"contact",emoji:"📞",q:"Comment te contacter ?",help:"Email/téléphone (facultatif).",type:"text",ph:"Ex : hello@studio.fr · 06 12 34 56 78",req:false}
+];
+const answers={couleur:COLORS[0].val};
+let step=0,started=false,currentId=null,lastHtml="";
+const stage=$("#stage"),bar=$("#bar"),stepinfo=$("#stepinfo"),pct=$("#pct"),back=$("#back"),next=$("#next");
+const TOTAL=STEPS.length;
+function setProgress(d){const p=Math.round((d/TOTAL)*100);bar.style.width=p+"%";pct.textContent=p+"%";}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function render(){
+  if(step>=TOTAL){renderGen();return;}
+  const s=STEPS[step];
+  stepinfo.innerHTML=`Étape <b>${step+1}</b> sur ${TOTAL}`;setProgress(step);
+  back.disabled=step===0;
+  next.textContent=step===TOTAL-1?"Générer mon site ✨":"Continuer →";
+  next.className="btn "+(step===TOTAL-1?"go":"primary");
+  let inner="";
+  if(s.type==="text")inner=`<div class="field"><input type="text" id="inp" placeholder="${s.ph||""}" value="${(answers[s.key]||"").replace(/"/g,"&quot;")}"></div>`;
+  else if(s.type==="textarea")inner=`<div class="field"><textarea id="inp" placeholder="${s.ph||""}">${answers[s.key]||""}</textarea></div>`;
+  else if(s.type==="choice")inner=`<div class="opts ${s.two?"two":""}">`+s.opts.map(o=>`<button class="opt" data-v="${o.v}" aria-pressed="${answers[s.key]===o.v}"><span class="oe">${o.e}</span><span class="ot">${o.v}</span></button>`).join("")+`</div>`;
+  else if(s.type==="color")inner=`<div class="swatches">`+COLORS.map(c=>`<button class="sw" title="${c.name}" data-v="${c.val}" aria-pressed="${answers.couleur===c.val}" style="background:${c.val}"></button>`).join("")+`</div>`;
+  stage.innerHTML=`<div class="q"><div class="emoji">${s.emoji}</div><h2>${s.q}</h2><p class="help">${s.help}</p>${inner}</div>`;
+  const inp=$("#inp");
+  if(inp){if(started)inp.focus({preventScroll:true});inp.oninput=()=>{answers[s.key]=inp.value;updateNext();};inp.onkeydown=e=>{if(e.key==="Enter"&&s.type==="text"&&!next.disabled){e.preventDefault();go(1);}};}
+  stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{answers[s.key]=b.dataset.v;stage.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",x===b));updateNext();setTimeout(()=>go(1),180);});
+  stage.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{answers.couleur=b.dataset.v;stage.querySelectorAll(".sw").forEach(x=>x.setAttribute("aria-pressed",x===b));updateNext();});
+  updateNext();
+}
+function valid(){const s=STEPS[step];if(s.type==="color")return !!answers.couleur;if(!s.req)return true;return (answers[s.key]||"").trim().length>0;}
+function updateNext(){next.disabled=!valid();}
+function go(dir){if(dir>0&&!valid())return;started=true;step+=dir;if(step<0)step=0;render();$("#generateur").scrollIntoView({behavior:"smooth",block:"start"});}
+back.onclick=()=>go(-1);next.onclick=()=>go(1);
+
+function briefList(){const map={metier:"Activité",nom:"Nom",pitch:"Accroche",services:"Prestations",cible:"Cible",but:"Objectif",ambiance:"Ambiance",couleur:"Couleur",ville:"Ville",contact:"Contact"};return Object.keys(map).filter(k=>answers[k]).map(k=>`<li><b>${map[k]}</b> : ${esc(answers[k])}</li>`).join("");}
+function showPreview(html){const f=$("#frame");if(f)f.innerHTML=`<iframe sandbox="allow-same-origin" title="Aperçu"></iframe>`;const ifr=f&&f.querySelector("iframe");if(ifr)ifr.srcdoc=html;}
+
+function renderGen(){
+  stepinfo.innerHTML="<b>Terminé</b> · prêt à générer";setProgress(TOTAL);
+  $(".card").innerHTML=`
+    <div class="progress"><i style="width:100%"></i></div>
+    <div class="genwrap">
+      <div class="genhead"><h2>🎉 Le site de ${esc(answers.nom)}</h2><span class="spin" id="spin"></span></div>
+      <p class="status" id="status">Clique sur « Générer » pour créer ton site avec l'IA.</p>
+      <div class="frame" id="frame"><div class="placeholder"><div><div class="big">🖥️</div>Ton site apparaîtra ici.</div></div></div>
+      <div class="err" id="err"></div>
+      <div class="genbtns">
+        <button class="btn go" id="gen">⚡ Générer mon site</button>
+        <button class="mini" id="regen" disabled>↻ Regénérer</button>
+        <button class="mini" id="edit">✏️ Modifier mes réponses</button>
+      </div>
+      <div class="paybox" id="paybox" style="display:none">
+        <button class="btn primary" id="payE">🚀 Mettre en ligne — 290€</button>
+        <button class="btn go" id="payS">⭐ Formule Sérénité — 29€/mois</button>
+      </div>
+    </div>`;
+  wireGen();
+}
+function wireGen(){
+  const gen=$("#gen"),regen=$("#regen"),edit=$("#edit"),spin=$("#spin"),status=$("#status"),err=$("#err"),paybox=$("#paybox");
+  edit.onclick=()=>location.reload();
+  async function generate(){
+    err.textContent="";paybox.style.display="none";
+    gen.disabled=true;regen.disabled=true;spin.classList.add("on");
+    status.textContent="L'IA crée ton site… (20–60 secondes)";
+    try{
+      const r=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers})});
+      const data=await r.json();
+      if(!r.ok) throw new Error(data.error==="rate_limited"?"Trop de demandes, réessaie dans un instant.":"La génération a échoué, réessaie.");
+      currentId=data.id;lastHtml=data.html;showPreview(lastHtml);
+      status.textContent="✅ Ton site est prêt ! Mets-le en ligne pour le publier à ton adresse.";
+      paybox.style.display="";
+    }catch(e){status.textContent="❌ Erreur.";err.textContent=e.message||"Réessaie.";}
+    finally{spin.classList.remove("on");gen.disabled=false;regen.disabled=false;}
+  }
+  gen.onclick=generate;regen.onclick=generate;
+  async function pay(plan){
+    if(!currentId)return;err.textContent="";
+    try{
+      const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:currentId,plan})});
+      const data=await r.json();
+      if(!r.ok||!data.url)throw new Error("Impossible d'ouvrir le paiement.");
+      window.location.href=data.url;
+    }catch(e){err.textContent=e.message||"Erreur de paiement.";}
+  }
+  $("#payE").onclick=()=>pay("essentiel");
+  $("#payS").onclick=()=>pay("serenite");
+}
+render();
+</script>
+</body>
+</html>
