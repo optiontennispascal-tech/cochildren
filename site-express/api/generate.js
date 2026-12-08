@@ -50,10 +50,14 @@ function buildPrompt(a) {
 - Ajoute 2 à 3 témoignages clients réalistes (prénom + ville + étoiles), 3 à 4 chiffres clés ou arguments de confiance, et une FAQ de 3-4 questions utiles au métier.
 - Intègre le contact fourni (${a.contact || "invente un email et un téléphone cohérents avec le nom"}) dans la section contact et le pied de page.
 
-=== QUALITÉ DU DESIGN (niveau studio) ===
-- Style demandé : "${a.ambiance}". Couleur d'accent : ${a.couleur} (décline-la en nuances cohérentes, ne colore pas tout).
-- Design 2025 haut de gamme, responsive mobile-first : en-tête fixe translucide avec ancres, héro accrocheur + grand titre + sous-titre + 1 CTA principal bien visible, rythme vertical aéré, cartes à coins arrondis et ombres douces, survols soignés, deux polices Google Fonts qui se marient (un titrage marqué + un texte lisible).
-- VARIE les mises en page d'une section à l'autre (alternance texte/visuel, grilles, colonnes décalées) pour un rendu sur-mesure, PAS "généré automatiquement". Contrastes accessibles, boutons francs, beaucoup d'air.
+=== DIRECTION ARTISTIQUE (viser le niveau d'un vrai site d'agence, PAS un rendu "généré par IA") ===
+- Inspiration : les sites premium de salons et commerces (grande photo immersive en héro, mise en page éditoriale, beaucoup de blanc, élégance sobre). La retenue prime sur la surcharge. Responsive mobile-first.
+- TYPOGRAPHIE : associe une police de titrage à caractère (élégante, serif ou display) à une police de texte neutre et très lisible (deux Google Fonts). Grands titres, interlignage aéré, intitulés de section en petites majuscules espacées (letter-spacing).
+- COULEUR : base MAJORITAIREMENT NEUTRE (blanc / crème / noir / gris), avec la couleur d'accent ${a.couleur} utilisée avec PARCIMONIE (boutons, liens, petits détails). N'inonde PAS le site de dégradés multicolores : c'est LE signe n°1 d'un site "généré". (Exception : si l'ambiance est "Fun & coloré", assume davantage de couleur.)
+- MISE EN PAGE : alterne sections pleine largeur et rangées image/texte DÉCALÉES (asymétrie). Évite de tout centrer et d'empiler des cartes identiques. Grille soignée, séparations discrètes, rythme vertical généreux et CONSTANT.
+- EN-TÊTE : barre fixe sobre (logo en texte + ancres + 1 bouton d'action clair, ex. "Prendre rendez-vous" / "Devis gratuit").
+- DÉTAILS "PRO" : survols avec soulignés/transitions discrètes, boutons nets, icônes fines cohérentes, pied de page RICHE et utile (adresse, horaires, téléphone, réseaux sociaux, mentions).
+- ANTI-CLICHÉS : bannis "Bienvenue sur notre site", les textes vagues, les 3 émojis en ligne comme seule illustration, et la répétition de la même carte colorée. Chaque texte doit sonner VRAI et spécifique à "${a.nom}" (${a.metier}).
 
 === PHOTOS ===
 ${wantPhotos
