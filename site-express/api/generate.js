@@ -55,7 +55,7 @@ function buildPrompt(a, photos) {
 ${photos.map((u, i) => `  ${i + 1}. ${u}`).join('\n')}
 - Photo 1 = arrière-plan du héro (CSS background-image, object-fit:cover). Les autres dans "à propos", prestations et galerie.
 - Chaque image : object-fit:cover, loading="lazy". ${premium ? 'Applique "filter:grayscale(100%) contrast(1.05)" pour un rendu noir & blanc cohérent.' : 'Garde les photos en couleur, lumineuses.'}
-- Mets un voile par-dessus la photo du héro UNIQUEMENT pour la lisibilité du texte : ${premium ? 'voile sombre.' : 'voile clair/chaud léger (le site reste lumineux).'}`
+- Sur la photo du héro (et toute image servant de fond à du texte) : applique un VOILE SOMBRE semi-transparent (dégradé, ex. rgba(0,0,0,.5)) et écris le texte en CLAIR (blanc/crème). La lisibilité est PRIORITAIRE, quelle que soit l'ambiance ; le reste du site peut rester clair et chaleureux.`
     : `- Aucune photo externe disponible : NE mets AUCUNE balise <img> vers l'extérieur (elles casseraient). Compose un design soigné avec des dégradés doux, des formes et des icônes SVG inline. Les galeries = blocs stylés avec légendes. Le rendu doit rester riche et élégant, PAS vide.`;
 
   return `Tu es un directeur artistique et développeur web d'élite. Crée un site vitrine une-page sur-mesure, avec effet "wow", qui convertit.
@@ -98,6 +98,9 @@ ${wantAnim
     ? `- Ajoute un court écran d'accueil : un overlay plein écran (position:fixed, z-index élevé) affichant le nom "${a.nom}" stylé au centre, qui apparaît puis disparaît en fondu via @keyframes CSS en ~1,8s, puis opacity:0 et pointer-events:none. 100% CSS, aucun JavaScript. Le site derrière reste entièrement visible une fois l'overlay effacé.
 - Autres animations : discrètes, jouées AU CHARGEMENT en CSS (fondu/glissé léger) + transitions au survol.`
     : `- AUCUNE animation ni écran d'entrée : site sobre, net, rapide. Seulement de légères transitions au survol.`}
+
+=== LISIBILITÉ (IMPÉRATIF) ===
+- Tout texte posé sur une photo DOIT avoir un contraste fort : soit texte clair sur voile sombre, soit texte foncé sur bloc clair OPAQUE. JAMAIS de texte qui se confond avec l'image (ex. brun sur une photo de pain). Dans le doute : héro = voile sombre + texte blanc.
 
 === VISIBILITÉ (IMPÉRATIF ABSOLU) ===
 - TOUT le contenu est visible immédiatement, même sans JavaScript. N'utilise JAMAIS opacity:0 / visibility:hidden qui dépend d'un script ou du scroll pour réapparaître. Aucune section invisible. Aucun JavaScript indispensable à l'affichage.
