@@ -18,6 +18,7 @@ export default async function handler(req, res) {
       html: site.html,
       paid: !!site.paid,
       codeUnlocked: !!site.codeUnlocked,
+      customDomain: site.customDomain || null,
       nom: site.answers?.nom || 'Mon site',
       metier: site.answers?.metier || '',
     });

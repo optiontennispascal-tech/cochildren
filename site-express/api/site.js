@@ -7,7 +7,12 @@ function escapeHtml(s) {
 }
 
 export default async function handler(req, res) {
-  const id = req.query.id;
+  let id = req.query.id;
+  // Accès par domaine personnalisé : on retrouve le site via le mapping domain:<host>.
+  if (!id && req.query.host) {
+    const host = String(req.query.host).trim().toLowerCase();
+    id = await kv.get(`domain:${host}`);
+  }
   if (!id) return res.status(400).send('Identifiant manquant.');
 
   const site = await kv.get(`site:${id}`);

@@ -3,6 +3,7 @@
   "functions": {
     "api/generate.js": { "maxDuration": 60 },
     "api/edit.js": { "maxDuration": 60 },
+    "api/domain.js": { "maxDuration": 30 },
     "api/checkout.js": { "maxDuration": 15 },
     "api/webhook.js": { "maxDuration": 15 },
     "api/site.js": { "maxDuration": 15 }
