@@ -47,14 +47,14 @@ RÈGLES :
 CODE ACTUEL DU SITE :
 ${site.html}`;
 
-    const req = {
+    const apiReq = {
       model: MODEL,
       max_tokens: 16000,
       messages: [{ role: 'user', content: prompt }],
     };
-    if (/haiku/i.test(MODEL)) req.thinking = { type: 'disabled' };
-    else req.output_config = { effort: 'low' };
-    const msg = await client.messages.create(req);
+    if (/haiku/i.test(MODEL)) apiReq.thinking = { type: 'disabled' };
+    else apiReq.output_config = { effort: 'low' };
+    const msg = await client.messages.create(apiReq);
 
     const text = (msg.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
     const html = stripFences(text);
