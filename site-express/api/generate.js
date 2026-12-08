@@ -50,14 +50,22 @@ function buildPrompt(a) {
 - Ajoute 2 à 3 témoignages clients réalistes (prénom + ville + étoiles), 3 à 4 chiffres clés ou arguments de confiance, et une FAQ de 3-4 questions utiles au métier.
 - Intègre le contact fourni (${a.contact || "invente un email et un téléphone cohérents avec le nom"}) dans la section contact et le pied de page.
 
-=== DIRECTION ARTISTIQUE (viser le niveau d'un vrai site d'agence, PAS un rendu "généré par IA") ===
-- Inspiration : les sites premium de salons et commerces (grande photo immersive en héro, mise en page éditoriale, beaucoup de blanc, élégance sobre). La retenue prime sur la surcharge. Responsive mobile-first.
-- TYPOGRAPHIE : associe une police de titrage à caractère (élégante, serif ou display) à une police de texte neutre et très lisible (deux Google Fonts). Grands titres, interlignage aéré, intitulés de section en petites majuscules espacées (letter-spacing).
-- COULEUR : base MAJORITAIREMENT NEUTRE (blanc / crème / noir / gris), avec la couleur d'accent ${a.couleur} utilisée avec PARCIMONIE (boutons, liens, petits détails). N'inonde PAS le site de dégradés multicolores : c'est LE signe n°1 d'un site "généré". (Exception : si l'ambiance est "Fun & coloré", assume davantage de couleur.)
-- MISE EN PAGE : alterne sections pleine largeur et rangées image/texte DÉCALÉES (asymétrie). Évite de tout centrer et d'empiler des cartes identiques. Grille soignée, séparations discrètes, rythme vertical généreux et CONSTANT.
-- EN-TÊTE : barre fixe sobre (logo en texte + ancres + 1 bouton d'action clair, ex. "Prendre rendez-vous" / "Devis gratuit").
-- DÉTAILS "PRO" : survols avec soulignés/transitions discrètes, boutons nets, icônes fines cohérentes, pied de page RICHE et utile (adresse, horaires, téléphone, réseaux sociaux, mentions).
-- ANTI-CLICHÉS : bannis "Bienvenue sur notre site", les textes vagues, les 3 émojis en ligne comme seule illustration, et la répétition de la même carte colorée. Chaque texte doit sonner VRAI et spécifique à "${a.nom}" (${a.metier}).
+=== DIRECTION ARTISTIQUE (niveau d'un vrai site d'agence premium, PAS un rendu "généré par IA") ===
+- HÉRO PLEIN ÉCRAN immersif : une grande photo en arrière-plan (pleine largeur, hauteur ~90vh) avec un voile dégradé foncé par-dessus pour la lisibilité, un TITRE très grand et marquant, un sous-titre court, et 1 bouton d'action en forme de pilule. C'est la première impression : elle doit être spectaculaire.
+- TYPOGRAPHIE expressive : police de titrage à fort caractère (display/condensée ou serif élégante) + police de texte neutre très lisible (deux Google Fonts). Grands titres (souvent en CAPITALES pour un style fort), interlignage aéré, intitulés de section en petites majuscules espacées.
+- BOUTONS en forme de PILULE (très arrondis) ou nets selon le style, toujours soignés, avec transition douce au survol. Contrôles ronds pour les galeries/carrousels.
+- COULEUR : base majoritairement NEUTRE, couleur d'accent ${a.couleur} employée avec PARCIMONIE. N'inonde JAMAIS le site de dégradés multicolores (signe n°1 d'un site "généré").
+- MISE EN PAGE : alterne sections pleine largeur et rangées image/texte DÉCALÉES (asymétrie). Pas de tout-centré, pas de cartes identiques empilées. Rythme vertical généreux et CONSTANT, séparations discrètes.
+
+- AMBIANCE "${a.ambiance}" — applique une direction FRANCHE :
+  • Premium & élégant → fond SOMBRE (noir/charbon), photos immersives en NOIR & BLANC (filtre CSS "filter:grayscale(100%) contrast(1.05)"), grands titres en capitales grasses, accent ${a.couleur} rare (effet néon/doré), boutons pilule à contour fin, contrôles ronds. Luxe, sobre, dramatique (comme un salon/barbier haut de gamme).
+  • Chaleureux & humain → tons clairs et chauds (crème, sable, touche terracotta), coins arrondis, photos lumineuses de personnes, ton convivial et proche.
+  • Moderne & épuré → fond clair, beaucoup de blanc, sans-serif net, minimalisme, lignes simples.
+  • Fun & coloré → couleurs vives assumées, formes ludiques, énergie.
+
+- EN-TÊTE : barre fixe sobre (logo + ancres + 1 bouton d'action clair, ex. "Prendre rendez-vous" / "Devis gratuit").
+- DÉTAILS "PRO" : survols avec soulignés/transitions discrètes, icônes fines cohérentes, pied de page RICHE et utile (adresse, horaires, téléphone, réseaux sociaux, mentions).
+- ANTI-CLICHÉS : bannis "Bienvenue sur notre site", les textes vagues, les 3 émojis en ligne comme seule illustration, les cartes colorées répétées. Chaque texte sonne VRAI et spécifique à "${a.nom}" (${a.metier}).
 
 === PHOTOS ===
 ${wantPhotos
