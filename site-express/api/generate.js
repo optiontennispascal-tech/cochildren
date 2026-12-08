@@ -100,6 +100,12 @@ ${wantAnim
 - Autres animations : discrètes, jouées AU CHARGEMENT en CSS (fondu/glissé léger) + transitions au survol.`
     : `- AUCUNE animation ni écran d'entrée : site sobre, net, rapide. Seulement de légères transitions au survol.`}
 
+=== MISE EN PAGE & RESPONSIVE (IMPÉRATIF) ===
+- L'en-tête fixe ne recouvre JAMAIS le contenu : le héro et les sections commencent SOUS l'en-tête (padding-top ≥ hauteur de l'en-tête). Le titre du héro ne doit pas passer sous la barre.
+- MOBILE PARFAIT : sur téléphone, le menu devient un menu compact SANS JavaScript — utilise <details>/<summary> pour un menu déroulant (burger) en pur HTML/CSS, ou des liens qui passent proprement à la ligne. Jamais de menu qui déborde ou se chevauche.
+- Aucun texte ne se chevauche, ne déborde ni n'est coupé. Espacements cohérents et généreux partout, à toutes les tailles d'écran.
+- Formulaires (contact/devis) stylés avec un bouton clair. TOUS les boutons et liens mènent quelque part (ancre valide, tel:, mailto:) — rien d'inerte.
+
 === LISIBILITÉ (IMPÉRATIF) ===
 - Tout texte posé sur une photo DOIT avoir un contraste fort : soit texte clair sur voile sombre, soit texte foncé sur bloc clair OPAQUE. JAMAIS de texte qui se confond avec l'image (ex. brun sur une photo de pain). Dans le doute : héro = voile sombre + texte blanc.
 
