@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon compte — Site Express</title>
+<meta name="description" content="Connecte-toi pour gérer et modifier ton site.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root{--v:#7b4dff;--p:#ff4d8d;--bg:#faf7ff;--ink:#1a1430;--muted:#6a6382;--card:#fff;--line:#ece6f6}
+  @media(prefers-color-scheme:dark){:root{--bg:#120f1c;--ink:#f3effc;--muted:#a99fc4;--card:#1b1630;--line:#2c2447}}
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
+  .card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 18px 50px -24px rgba(60,20,120,.4)}
+  .logo{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:6px}
+  .logo img{width:34px;height:34px}
+  .logo b{font-size:18px}
+  h1{font-size:23px;text-align:center;margin:14px 0 4px}
+  .sub{text-align:center;color:var(--muted);font-size:14px;margin:0 0 22px}
+  .tabs{display:flex;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:20px}
+  .tab{flex:1;border:0;background:none;color:var(--muted);font-weight:700;font-size:14px;padding:9px;border-radius:8px;cursor:pointer}
+  .tab.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -4px rgba(0,0,0,.3)}
+  label{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:var(--muted)}
+  input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px;margin-bottom:14px}
+  input:focus{outline:2px solid var(--v);border-color:transparent}
+  .btn{width:100%;border:0;border-radius:13px;padding:15px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(120deg,var(--v),var(--p));cursor:pointer}
+  .btn:disabled{opacity:.6;cursor:default}
+  .err{color:#e0245e;font-size:14px;min-height:18px;margin:4px 0 6px;text-align:center}
+  .foot{text-align:center;font-size:13px;color:var(--muted);margin-top:16px}
+  .foot a{color:var(--v);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo"><img src="/favicon.svg" alt=""><b>Site Express</b></div>
+  <h1 id="title">Crée ton compte</h1>
+  <p class="sub" id="sub">Sauvegarde et modifie ton site quand tu veux.</p>
+
+  <div class="tabs">
+    <button class="tab on" id="tabSignup">Inscription</button>
+    <button class="tab" id="tabLogin">Connexion</button>
+  </div>
+
+  <form id="form" autocomplete="on">
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="toi@exemple.fr" required autocomplete="email">
+    <label for="password">Mot de passe</label>
+    <input type="password" id="password" placeholder="6 caractères minimum" required autocomplete="current-password" minlength="6">
+    <div class="err" id="err"></div>
+    <button class="btn" id="submit" type="submit">Créer mon compte</button>
+  </form>
+
+  <p class="foot"><a href="/">← Retour à l'accueil</a></p>
+</div>
+
+<script>
+const q=new URLSearchParams(location.search);
+const claimId=q.get("claim")||"";
+let mode = q.get("mode")==="login" ? "login" : "signup";
+const $=s=>document.querySelector(s);
+const tabS=$("#tabSignup"),tabL=$("#tabLogin"),title=$("#title"),sub=$("#sub"),submit=$("#submit"),err=$("#err"),pwd=$("#password");
+
+function paint(){
+  const signup = mode==="signup";
+  tabS.classList.toggle("on",signup); tabL.classList.toggle("on",!signup);
+  title.textContent = signup ? "Crée ton compte" : "Content de te revoir";
+  sub.textContent = signup ? "Sauvegarde et modifie ton site quand tu veux." : "Connecte-toi pour gérer tes sites.";
+  submit.textContent = signup ? "Créer mon compte" : "Me connecter";
+  pwd.setAttribute("autocomplete", signup ? "new-password" : "current-password");
+  err.textContent="";
+}
+tabS.onclick=()=>{mode="signup";paint();};
+tabL.onclick=()=>{mode="login";paint();};
+paint();
+
+const MSG={
+  email_invalide:"Email invalide.",
+  mot_de_passe_court:"Mot de passe trop court (6 caractères min).",
+  compte_existe:"Un compte existe déjà avec cet email. Connecte-toi.",
+  identifiants_invalides:"Email ou mot de passe incorrect.",
+  server_error:"Erreur serveur, réessaie."
+};
+
+$("#form").onsubmit=async e=>{
+  e.preventDefault(); err.textContent="";
+  submit.disabled=true; submit.textContent="…";
+  try{
+    const r=await fetch(mode==="signup"?"/api/signup":"/api/login",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email:$("#email").value,password:$("#password").value,claimId})
+    });
+    const data=await r.json();
+    if(!r.ok) throw new Error(MSG[data.error]||"Une erreur est survenue.");
+    location.href="/app";
+  }catch(ex){
+    err.textContent=ex.message;
+    submit.disabled=false; paint();
+  }
+};
+</script>
+</body>
+</html>

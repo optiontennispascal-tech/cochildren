@@ -4,12 +4,15 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { kv } from '@vercel/kv';
 import crypto from 'node:crypto';
+import { currentUser, userKey } from './_lib/auth.js';
 
 const client = new Anthropic(); // lit ANTHROPIC_API_KEY
 const MODEL = process.env.GEN_MODEL || 'claude-haiku-5-5';
 
 function buildPrompt(a) {
   const services = String(a.services || '').split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+  const wantPhotos = !String(a.photos || '').toLowerCase().includes('non');
+  const wantAnim = !(String(a.animations || '').toLowerCase().includes('non') || String(a.animations || '').toLowerCase().includes('sobre'));
   return `Tu es un directeur artistique et développeur web d'élite. Tu crées des sites vitrine une-page qui donnent un effet "wow" immédiat et qui convertissent les visiteurs en clients. Génère le site sur-mesure de cette entreprise.
 
 === BRIEF CLIENT ===
@@ -49,13 +52,29 @@ function buildPrompt(a) {
 
 === QUALITÉ DU DESIGN (niveau studio) ===
 - Style demandé : "${a.ambiance}". Couleur d'accent : ${a.couleur} (décline-la en nuances cohérentes, ne colore pas tout).
-- Design 2025 haut de gamme, responsive mobile-first : en-tête fixe translucide avec ancres de navigation, héro plein écran avec dégradé subtil utilisant ${a.couleur} + grand titre + sous-titre + 1 CTA principal bien visible, rythme vertical aéré, cartes à coins arrondis et ombres douces, états de survol animés, apparition douce des sections au scroll (en CSS pur), deux polices Google Fonts qui se marient (un titrage marqué + un texte lisible).
-- Images : PAS d'URL externes (elles casseraient). Utilise des dégradés, formes, grands émojis élégants ou icônes SVG inline. Les galeries = blocs colorés stylés avec légendes.
-- Contrastes accessibles, boutons franchement cliquables, beaucoup d'air.
+- Design 2025 haut de gamme, responsive mobile-first : en-tête fixe translucide avec ancres, héro accrocheur + grand titre + sous-titre + 1 CTA principal bien visible, rythme vertical aéré, cartes à coins arrondis et ombres douces, survols soignés, deux polices Google Fonts qui se marient (un titrage marqué + un texte lisible).
+- VARIE les mises en page d'une section à l'autre (alternance texte/visuel, grilles, colonnes décalées) pour un rendu sur-mesure, PAS "généré automatiquement". Contrastes accessibles, boutons francs, beaucoup d'air.
+
+=== PHOTOS ===
+${wantPhotos
+  ? `- Intègre de VRAIES photos pertinentes via des <img> pointant vers "https://loremflickr.com/{largeur}/{hauteur}/{MOTS_CLES_ANGLAIS}" (mots-clés séparés par des virgules, choisis d'après "${a.metier}" — ex. boulangerie: bakery,bread,pastry). Tailles réalistes (1200/800, 800/600, 600/600).
+- Une grande photo en héro (en arrière-plan, avec un dégradé foncé par-dessus pour la lisibilité du texte), et des photos dans "à propos", les prestations et la galerie.
+- CHAQUE <img> : loading="lazy", style object-fit:cover, un conteneur avec un dégradé de ${a.couleur} en arrière-plan (fallback visible), et onerror="this.style.display='none'" pour qu'une photo manquante laisse voir le dégradé — JAMAIS un trou blanc.`
+  : `- Style épuré SANS photo : dégradés élégants de ${a.couleur}, formes, grands émojis ou icônes SVG inline. Les galeries = blocs colorés stylés avec légendes.`}
+
+=== ANIMATIONS ===
+${wantAnim
+  ? `- Animations discrètes et élégantes jouées AU CHARGEMENT via @keyframes CSS (fondu/glissé léger) + transitions douces au survol. Elles doivent se terminer sur un contenu VISIBLE.`
+  : `- AUCUNE animation d'apparition : site sobre, net et rapide. Uniquement de légères transitions au survol des boutons/liens.`}
+
+=== VISIBILITÉ (IMPÉRATIF ABSOLU) ===
+- TOUT le contenu est visible IMMÉDIATEMENT au chargement, même si JavaScript est désactivé.
+- N'utilise JAMAIS opacity:0 / visibility:hidden / un transform masquant qui attendrait un script, un IntersectionObserver ou un événement de scroll pour réapparaître. Aucune section ne doit jamais rester invisible.
+- N'ajoute AUCUN JavaScript indispensable à l'affichage : le site doit être parfait en HTML/CSS seuls.
 
 === CONTRAINTES TECHNIQUES (IMPÉRATIF) ===
 - Réponds UNIQUEMENT avec le code HTML : un document complet commençant par <!doctype html>. AUCUN texte, AUCUN commentaire d'explication, AUCUNE balise markdown avant ou après. Jamais de <thinking>.
-- Tout en français. <title> et <meta name="description"> optimisés pour le métier et la ville. Tout le CSS dans une <style> interne. Seule ressource externe autorisée : Google Fonts via <link>.
+- Tout en français. <title> et <meta name="description"> optimisés pour le métier et la ville. Tout le CSS dans une <style> interne. Ressources externes autorisées : Google Fonts (<link>) et les photos loremflickr ci-dessus. Rien d'autre.
 - Le site doit être immédiatement impressionnant, complet, fini, prêt à mettre en ligne.`;
 }
 
@@ -95,8 +114,19 @@ export default async function handler(req, res) {
     }
 
     const id = crypto.randomBytes(9).toString('base64url'); // id court et sûr
-    await kv.set(`site:${id}`, { html, answers, paid: false, createdAt: Date.now() },
-      { ex: 60 * 60 * 24 * 90 }); // conserve 90 jours tant que non payé
+    const site = { html, answers, paid: false, createdAt: Date.now() };
+
+    // Si le client est connecté, on rattache le site à son compte.
+    const user = await currentUser(req);
+    if (user) {
+      site.ownerId = user.id;
+      site.ownerEmail = user.email;
+      user.sites = Array.isArray(user.sites) ? user.sites : [];
+      if (!user.sites.includes(id)) user.sites.push(id);
+      await kv.set(userKey(user.email), user);
+    }
+
+    await kv.set(`site:${id}`, site, { ex: 60 * 60 * 24 * 90 }); // conserve 90 jours tant que non payé
 
     return res.status(200).json({ id, html });
   } catch (e) {

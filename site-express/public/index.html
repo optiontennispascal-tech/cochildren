@@ -30,6 +30,9 @@
   .brand{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px}
   .logo{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:17px;background:linear-gradient(135deg,var(--violet),var(--pink));box-shadow:0 8px 18px -8px var(--pink)}
   .navright{display:flex;align-items:center;gap:10px}
+  .navlink{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;opacity:.8}
+  .navlink:hover{opacity:1;color:var(--v)}
+  @media(max-width:560px){.navlink{display:none}}
   .theme{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:16px}
   .btn{font:inherit;font-weight:700;border-radius:13px;padding:12px 20px;cursor:pointer;border:2px solid transparent;transition:.18s;display:inline-block;text-decoration:none;text-align:center}
   .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -128,7 +131,7 @@
 <body>
 <nav><div class="wrap">
   <div class="brand"><span class="logo">⚡</span> Site Express</div>
-  <div class="navright"><button class="theme" id="theme" aria-label="Thème">🌙</button><a href="#generateur" class="btn primary">Créer mon site</a></div>
+  <div class="navright"><button class="theme" id="theme" aria-label="Thème">🌙</button><a href="/app" class="navlink">Mon espace</a><a href="#generateur" class="btn primary">Créer mon site</a></div>
 </div></nav>
 
 <div class="wrap">
@@ -216,6 +219,8 @@ const STEPS=[
   {key:"cible",emoji:"🎯",q:"Qui sont tes clients ?",help:"Le public visé.",type:"text",ph:"Ex : jeunes parents, entreprises locales…",req:true},
   {key:"but",emoji:"🚀",q:"Le but n°1 de ton site ?",help:"L'objectif principal.",type:"choice",opts:[{v:"Être trouvé sur Google",e:"🔎"},{v:"Récupérer des contacts / devis",e:"📩"},{v:"Prendre des rendez-vous",e:"📅"},{v:"Montrer mon travail",e:"🌟"}]},
   {key:"ambiance",emoji:"🎨",q:"Quelle ambiance visuelle ?",help:"Ton style.",type:"choice",two:true,opts:[{v:"Moderne & épuré",e:"⬜"},{v:"Chaleureux & humain",e:"🧡"},{v:"Premium & élégant",e:"🖤"},{v:"Fun & coloré",e:"🌈"}]},
+  {key:"photos",emoji:"📸",q:"Tu veux de vraies photos ?",help:"On ajoute des photos adaptées à ton métier.",type:"choice",two:true,opts:[{v:"Oui, avec photos",e:"📷"},{v:"Non, style épuré",e:"⬜"}]},
+  {key:"animations",emoji:"✨",q:"Des animations ?",help:"De petits effets au chargement, ou un style sobre et rapide.",type:"choice",two:true,opts:[{v:"Oui, avec animations",e:"✨"},{v:"Non, sobre et rapide",e:"⚡"}]},
   {key:"couleur",emoji:"🌈",q:"Ta couleur dominante ?",help:"Utilisée partout sur le site.",type:"color"},
   {key:"ville",emoji:"📍",q:"Ta ville / zone ?",help:"Référencement local (facultatif).",type:"text",ph:"Ex : Lyon et alentours",req:false},
   {key:"contact",emoji:"📞",q:"Comment te contacter ?",help:"Email/téléphone (facultatif).",type:"text",ph:"Ex : hello@studio.fr · 06 12 34 56 78",req:false}
@@ -252,7 +257,7 @@ function go(dir){if(dir>0&&!valid())return;started=true;step+=dir;if(step<0)step
 back.onclick=()=>go(-1);next.onclick=()=>go(1);
 
 function briefList(){const map={metier:"Activité",nom:"Nom",pitch:"Accroche",services:"Prestations",cible:"Cible",but:"Objectif",ambiance:"Ambiance",couleur:"Couleur",ville:"Ville",contact:"Contact"};return Object.keys(map).filter(k=>answers[k]).map(k=>`<li><b>${map[k]}</b> : ${esc(answers[k])}</li>`).join("");}
-function showPreview(html){const f=$("#frame");if(f)f.innerHTML=`<iframe sandbox="allow-same-origin" title="Aperçu"></iframe>`;const ifr=f&&f.querySelector("iframe");if(ifr)ifr.srcdoc=html;}
+function showPreview(html){const f=$("#frame");if(f)f.innerHTML=`<iframe sandbox="allow-scripts allow-popups" title="Aperçu"></iframe>`;const ifr=f&&f.querySelector("iframe");if(ifr)ifr.srcdoc=html;}
 
 function renderGen(){
   stepinfo.innerHTML="<b>Terminé</b> · prêt à générer";setProgress(TOTAL);
@@ -271,6 +276,7 @@ function renderGen(){
         <button class="btn primary" id="payE">🚀 Mettre en ligne — 290€</button>
         <button class="btn go" id="payS">⭐ Formule Sérénité — 29€/mois</button>
       </div>
+      <p class="acct" id="acct" style="display:none;margin-top:14px;font-size:14px;text-align:center">💾 <a id="acctLink" href="/compte" style="color:var(--v);font-weight:700">Crée ton compte gratuit</a> pour sauvegarder ton site et le modifier quand tu veux.</p>
     </div>`;
   wireGen();
 }
@@ -288,6 +294,8 @@ function wireGen(){
       currentId=data.id;lastHtml=data.html;showPreview(lastHtml);
       status.textContent="✅ Ton site est prêt ! Mets-le en ligne pour le publier à ton adresse.";
       paybox.style.display="";
+      const acct=$("#acct"),acctLink=$("#acctLink");
+      if(acct&&acctLink){acctLink.href="/compte?claim="+encodeURIComponent(currentId);acct.style.display="";}
     }catch(e){status.textContent="❌ Erreur.";err.textContent=e.message||"Réessaie.";}
     finally{spin.classList.remove("on");regen.disabled=false;}
   }

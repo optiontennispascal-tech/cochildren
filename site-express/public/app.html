@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon espace — Site Express</title>
+<meta name="description" content="Gère et modifie tes sites avec l'IA.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root{--v:#7b4dff;--p:#ff4d8d;--bg:#faf7ff;--ink:#1a1430;--muted:#6a6382;--card:#fff;--line:#ece6f6;--ok:#16a34a}
+  @media(prefers-color-scheme:dark){:root{--bg:#120f1c;--ink:#f3effc;--muted:#a99fc4;--card:#1b1630;--line:#2c2447}}
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);margin:0}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);z-index:5}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800}
+  .brand img{width:28px;height:28px}
+  .hright{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+  .mini{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
+  .btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;color:#fff;background:linear-gradient(120deg,var(--v),var(--p));cursor:pointer;font-size:15px;text-decoration:none;display:inline-block}
+  .btn:disabled{opacity:.6;cursor:default}
+  .btn.ghost{background:none;color:var(--v);border:1px solid var(--v)}
+  h1{font-size:24px;margin:6px 0 2px}
+  .lead{color:var(--muted);margin:0 0 22px}
+  /* liste */
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .site{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+  .site h3{margin:0;font-size:17px}
+  .site .meta{color:var(--muted);font-size:13px}
+  .badge{align-self:flex-start;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+  .badge.on{background:rgba(22,163,74,.12);color:var(--ok)}
+  .badge.off{background:rgba(123,77,255,.12);color:var(--v)}
+  .site .acts{margin-top:8px;display:flex;gap:8px}
+  .empty{text-align:center;padding:60px 20px;background:var(--card);border:1px dashed var(--line);border-radius:20px}
+  .empty .big{font-size:46px;margin-bottom:10px}
+  /* éditeur */
+  .edhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .editor{display:grid;gap:18px;grid-template-columns:1fr;align-items:start}
+  @media(min-width:900px){.editor{grid-template-columns:360px 1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .panel h3{margin:0 0 4px;font-size:16px}
+  .panel .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+  textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px;padding:12px;resize:vertical;font-family:inherit}
+  textarea:focus{outline:2px solid var(--v);border-color:transparent}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
+  .chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+  .chip:hover{border-color:var(--v);color:var(--v)}
+  .status{font-size:14px;color:var(--muted);min-height:20px;margin:8px 0 0}
+  .status.ok{color:var(--ok)}
+  .status.ko{color:#e0245e}
+  .frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;min-height:70vh}
+  .frame iframe{width:100%;height:78vh;border:0;display:block;background:#fff}
+  .pay{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+  .spin{display:none;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--v);border-radius:50%;animation:s .8s linear infinite;vertical-align:middle;margin-left:6px}
+  .spin.on{display:inline-block}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/favicon.svg" alt=""><span>Site Express</span></a>
+  <div class="hright">
+    <span id="who"></span>
+    <a class="mini" href="/">+ Nouveau site</a>
+    <button class="mini" id="logout">Déconnexion</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- Vue liste -->
+  <section id="list">
+    <h1>Mes sites</h1>
+    <p class="lead">Gère, modifie et mets en ligne tes sites.</p>
+    <div id="sites" class="grid"></div>
+  </section>
+
+  <!-- Vue éditeur -->
+  <section id="edit" class="hide">
+    <div class="edhead">
+      <button class="mini" id="back">← Mes sites</button>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a class="mini" id="viewLive" target="_blank" rel="noopener">🌐 Voir en ligne</a>
+      </div>
+    </div>
+    <h1 id="edTitle">Mon site</h1>
+    <p class="lead" id="edStatus"></p>
+    <div class="editor">
+      <div class="panel">
+        <h3>✨ Modifier avec l'IA</h3>
+        <p class="hint">Écris ce que tu veux changer, en français simple. L'IA s'occupe du reste.</p>
+        <textarea id="instr" placeholder="Ex : Mets le téléphone 06 12 34 56 78 et ajoute les horaires : mardi à samedi, 9h-19h."></textarea>
+        <div class="chips" id="chips"></div>
+        <button class="btn" id="apply">Appliquer la modification<span class="spin" id="spin"></span></button>
+        <p class="status" id="st"></p>
+        <div class="pay" id="pay"></div>
+      </div>
+      <div class="frame"><iframe id="preview" sandbox="allow-scripts allow-popups" title="Aperçu du site"></iframe></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+let ME=null, CUR=null; // CUR = {id, html, paid, nom}
+
+const SUGGEST=[
+  "Change la couleur principale",
+  "Ajoute mes horaires d'ouverture",
+  "Mets mon numéro de téléphone",
+  "Rends le titre plus accrocheur",
+  "Ajoute une section avis clients",
+  "Change le texte de présentation"
+];
+
+async function load(){
+  try{
+    const r=await fetch("/api/me");
+    if(r.status===401){location.href="/compte?mode=login";return;}
+    ME=await r.json();
+    $("#who").textContent=ME.user?.email||"";
+    renderList();
+  }catch(e){ $("#sites").innerHTML="<p>Erreur de chargement. Recharge la page.</p>"; }
+}
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function renderList(){
+  $("#edit").classList.add("hide"); $("#list").classList.remove("hide");
+  const sites=ME.sites||[];
+  if(!sites.length){
+    $("#sites").innerHTML=`<div class="empty"><div class="big">🚀</div>
+      <h3 style="margin:0 0 6px">Tu n'as pas encore de site</h3>
+      <p class="lead">Crée ton premier site en 2 minutes avec l'IA.</p>
+      <a class="btn" href="/">Créer mon site</a></div>`;
+    return;
+  }
+  $("#sites").innerHTML=sites.map(s=>`
+    <div class="site">
+      <span class="badge ${s.paid?"on":"off"}">${s.paid?"🌐 En ligne":"👁️ Aperçu"}</span>
+      <h3>${esc(s.nom)}</h3>
+      <div class="meta">${esc(s.metier||"")}</div>
+      <div class="acts"><button class="btn" data-id="${esc(s.id)}">Gérer ce site</button></div>
+    </div>`).join("");
+  $("#sites").querySelectorAll("button[data-id]").forEach(b=>b.onclick=()=>openEditor(b.dataset.id));
+}
+
+async function openEditor(id){
+  $("#st").textContent=""; $("#st").className="status";
+  try{
+    const r=await fetch("/api/sitedata?id="+encodeURIComponent(id));
+    if(!r.ok) throw 0;
+    CUR=await r.json();
+    $("#list").classList.add("hide"); $("#edit").classList.remove("hide");
+    $("#edTitle").textContent=CUR.nom;
+    $("#preview").srcdoc=CUR.html;
+    renderStatusAndPay();
+    $("#chips").innerHTML=SUGGEST.map(t=>`<button class="chip">${t}</button>`).join("");
+    $("#chips").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{$("#instr").value=c.textContent+" : ";$("#instr").focus();});
+    window.scrollTo(0,0);
+  }catch(e){ alert("Impossible d'ouvrir ce site."); }
+}
+
+function renderStatusAndPay(){
+  const live=location.origin+"/s/"+CUR.id;
+  if(CUR.paid){
+    $("#edStatus").innerHTML=`✅ Ton site est <b>en ligne</b> : <a href="${live}" target="_blank" rel="noopener">${live}</a>`;
+    $("#viewLive").href=live; $("#viewLive").classList.remove("hide");
+    $("#pay").innerHTML="";
+  }else{
+    $("#edStatus").textContent="👁️ Aperçu privé — mets-le en ligne pour le publier à son adresse.";
+    $("#viewLive").classList.add("hide");
+    $("#pay").innerHTML=`
+      <button class="btn" data-plan="essentiel">🚀 Mettre en ligne — 290€</button>
+      <button class="btn ghost" data-plan="serenite">⭐ Formule Sérénité — 29€/mois</button>`;
+    $("#pay").querySelectorAll("button[data-plan]").forEach(b=>b.onclick=()=>pay(b.dataset.plan));
+  }
+}
+
+async function pay(plan){
+  try{
+    const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:CUR.id,plan})});
+    const data=await r.json();
+    if(!r.ok||!data.url) throw 0;
+    location.href=data.url;
+  }catch(e){ setStatus("❌ Paiement indisponible pour l'instant.","ko"); }
+}
+
+function setStatus(t,cls){const el=$("#st");el.textContent=t;el.className="status"+(cls?" "+cls:"");}
+
+$("#apply").onclick=async()=>{
+  const instruction=$("#instr").value.trim();
+  if(!instruction){setStatus("Écris d'abord ce que tu veux changer.","ko");return;}
+  $("#apply").disabled=true; $("#spin").classList.add("on"); setStatus("L'IA modifie ton site… (20–60 s)","");
+  try{
+    const r=await fetch("/api/edit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:CUR.id,instruction})});
+    const data=await r.json();
+    if(!r.ok) throw new Error(data.error==="rate_limited"?"Trop de demandes, réessaie dans un instant.":"La modification a échoué, réessaie.");
+    CUR.html=data.html; $("#preview").srcdoc=CUR.html;
+    setStatus("✅ Modification appliquée !","ok"); $("#instr").value="";
+  }catch(e){ setStatus("❌ "+(e.message||"Erreur."),"ko"); }
+  finally{ $("#apply").disabled=false; $("#spin").classList.remove("on"); }
+};
+
+$("#back").onclick=renderList;
+$("#logout").onclick=async()=>{ await fetch("/api/logout",{method:"POST"}); location.href="/"; };
+
+load();
+</script>
+</body>
+</html>
