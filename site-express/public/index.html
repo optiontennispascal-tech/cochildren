@@ -177,11 +177,11 @@
   <section id="tarifs">
     <div class="sec-head rv"><div class="eyebrow">Tarifs simples</div><h2>Choisis ta formule.</h2><p>L'aperçu est gratuit. Tu ne paies que si ton site te plaît.</p></div>
     <div class="prices">
-      <div class="price rv"><h3>Essentiel</h3><div class="amt">290€ <small>une fois</small></div><div class="desc">Ton site mis en ligne, prêt à l'emploi.</div>
-        <ul><li>Site vitrine une page, 100 % personnalisé</li><li>Textes rédigés par l'IA</li><li>Mise en ligne + nom de domaine la 1re année</li><li>1 série de retouches incluse</li></ul>
+      <div class="price rv"><h3>Code à emporter</h3><div class="amt">79€ <small>une fois</small></div><div class="desc">Tu récupères ton site complet et tu l'héberges où tu veux.</div>
+        <ul><li>Site vitrine une page, 100 % personnalisé</li><li>Textes rédigés par l'IA</li><li>Livré en 1 fichier, à toi</li><li>Sans abonnement — tu gères l'hébergement</li></ul>
         <a href="#generateur" class="btn ghost">Commencer</a></div>
-      <div class="price hot rv"><span class="tag">Le plus choisi</span><h3>Sérénité</h3><div class="amt">29€ <small>/mois</small></div><div class="desc">Ton site, géré de A à Z, sans y penser.</div>
-        <ul><li>Tout l'Essentiel, et en plus :</li><li>Hébergement + domaine inclus</li><li>Modifications illimitées</li><li>Suivi et améliorations en continu</li></ul>
+      <div class="price hot rv"><span class="tag">Le plus choisi</span><h3>En ligne tout inclus</h3><div class="amt">29€ <small>/mois</small></div><div class="desc">On héberge ton site à ton nom de domaine, tout géré.</div>
+        <ul><li>Mise en ligne + <b>ton nom de domaine inclus</b></li><li>Hébergement géré pour toi</li><li>Modifications illimitées par IA</li><li>Support — ou <b>290€/an</b> (2 mois offerts)</li></ul>
         <a href="#generateur" class="btn primary">Commencer</a></div>
     </div>
     <p class="rv" style="text-align:center;color:var(--muted);font-size:13px;margin-top:16px">Tarifs indicatifs — à ajuster selon ton positionnement.</p>
@@ -192,7 +192,7 @@
     <div class="faq">
       <details class="rv"><summary>Je n'y connais rien en informatique, c'est grave ?</summary><p>Pas du tout — c'est fait pour ça. Tu réponds à des questions simples, le reste est automatique.</p></details>
       <details class="rv"><summary>Combien de temps pour avoir mon site ?</summary><p>L'aperçu apparaît en quelques minutes. La mise en ligne se fait juste après le paiement.</p></details>
-      <details class="rv"><summary>Je peux modifier mon site après ?</summary><p>Oui. Avec la formule Sérénité, tu demandes les changements et on s'en occupe.</p></details>
+      <details class="rv"><summary>Je peux modifier mon site après ?</summary><p>Oui. Avec la formule En ligne tout inclus, tu demandes les changements et l'IA s'en occupe, autant de fois que tu veux.</p></details>
       <details class="rv"><summary>Et si le résultat ne me plaît pas ?</summary><p>L'aperçu est gratuit et regénérable. Tu ne paies que si tu décides de publier. Zéro risque.</p></details>
     </div>
   </section>
@@ -275,8 +275,8 @@ function renderGen(){
         <button class="mini" id="edit">✏️ Modifier mes réponses</button>
       </div>
       <div class="paybox" id="paybox" style="display:none">
-        <button class="btn primary" id="payE">🚀 Mettre en ligne — 290€</button>
-        <button class="btn go" id="payS">⭐ Formule Sérénité — 29€/mois</button>
+        <button class="btn primary" id="payS">🌐 En ligne tout inclus — 29€/mois</button>
+        <button class="btn go" id="payE">🗓️ Annuel — 290€/an (2 mois offerts)</button>
       </div>
       <p class="acct" id="acct" style="display:none;margin-top:14px;font-size:14px;text-align:center">💾 <a id="acctLink" href="/compte" style="color:var(--v);font-weight:700">Crée ton compte gratuit</a> pour sauvegarder ton site et le modifier quand tu veux.</p>
     </div>`;
@@ -312,7 +312,7 @@ function wireGen(){
       window.location.href=data.url;
     }catch(e){err.textContent=e.message||"Erreur de paiement.";}
   }
-  $("#payE").onclick=()=>pay("essentiel");
+  $("#payE").onclick=()=>pay("annuel");
   $("#payS").onclick=()=>pay("serenite");
 }
 render();

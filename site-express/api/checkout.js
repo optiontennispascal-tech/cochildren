@@ -19,41 +19,42 @@ export default async function handler(req, res) {
 
     let sessionParams;
     if (plan === 'code') {
-      // Téléchargement du code source — paiement unique 9€
+      // Code à emporter — paiement unique 79€ (le client héberge lui-même)
       sessionParams = {
         mode: 'payment',
         line_items: [{
           price_data: {
             currency: 'eur',
-            product_data: { name: `Site Express — Code source (${nom})` },
-            unit_amount: 900,
+            product_data: { name: `Site Express — Code à emporter (${nom})` },
+            unit_amount: 7900,
           },
           quantity: 1,
         }],
       };
-    } else if (plan === 'serenite') {
-      // Abonnement 29€/mois (le forfait de mise en place 290€ peut être ajouté plus tard)
+    } else if (plan === 'annuel') {
+      // En ligne tout inclus — abonnement annuel 290€/an (2 mois offerts)
       sessionParams = {
         mode: 'subscription',
         line_items: [{
           price_data: {
             currency: 'eur',
-            product_data: { name: `Site Express — Sérénité (${nom})` },
-            recurring: { interval: 'month' },
-            unit_amount: 2900,
+            product_data: { name: `Site Express — En ligne tout inclus, annuel (${nom})` },
+            recurring: { interval: 'year' },
+            unit_amount: 29000,
           },
           quantity: 1,
         }],
       };
     } else {
-      // Essentiel : paiement unique 290€
+      // En ligne tout inclus — abonnement mensuel 29€/mois (plan par défaut)
       sessionParams = {
-        mode: 'payment',
+        mode: 'subscription',
         line_items: [{
           price_data: {
             currency: 'eur',
-            product_data: { name: `Site Express — Essentiel (${nom})` },
-            unit_amount: 29000,
+            product_data: { name: `Site Express — En ligne tout inclus, mensuel (${nom})` },
+            recurring: { interval: 'month' },
+            unit_amount: 2900,
           },
           quantity: 1,
         }],

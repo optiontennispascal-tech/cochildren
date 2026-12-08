@@ -183,7 +183,7 @@ function renderStatusAndPay(){
   const codeOk=CUR.codeUnlocked||CUR.paid;
   const codeBtn=codeOk
     ? `<button class="btn ghost" id="dlCode">⬇️ Télécharger le code</button>`
-    : `<button class="btn ghost" data-plan="code">⬇️ Télécharger le code — 9€</button>`;
+    : `<button class="btn ghost" data-plan="code">⬇️ Code à emporter — 79€</button>`;
   if(CUR.paid){
     $("#edStatus").innerHTML=`✅ Ton site est <b>en ligne</b> : <a href="${live}" target="_blank" rel="noopener">${live}</a>`;
     $("#viewLive").href=live; $("#viewLive").classList.remove("hide");
@@ -192,8 +192,8 @@ function renderStatusAndPay(){
     $("#edStatus").textContent="👁️ Aperçu privé — mets-le en ligne pour le publier à son adresse.";
     $("#viewLive").classList.add("hide");
     $("#pay").innerHTML=`
-      <button class="btn" data-plan="essentiel">🚀 Mettre en ligne — 290€</button>
-      <button class="btn ghost" data-plan="serenite">⭐ Formule Sérénité — 29€/mois</button>
+      <button class="btn" data-plan="serenite">🌐 En ligne tout inclus — 29€/mois</button>
+      <button class="btn ghost" data-plan="annuel">🗓️ Formule annuelle — 290€/an (2 mois offerts)</button>
       ${codeBtn}`;
   }
   $("#pay").querySelectorAll("button[data-plan]").forEach(b=>b.onclick=()=>pay(b.dataset.plan));
