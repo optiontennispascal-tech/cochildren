@@ -88,6 +88,7 @@ ${photos.map((u, i) => `  ${i + 1}. ${u}`).join('\n')}
 - HÉRO plein écran (~85vh) marquant : grand titre, sous-titre court, 1 bouton d'action en pilule.
 - TYPO : titrage à caractère + texte lisible (2 Google Fonts). COULEUR d'accent ${a.couleur} avec parcimonie ; JAMAIS de dégradés multicolores partout.
 - Boutons en pilule, survols doux, mise en page asymétrique (alternance image/texte), rythme aéré, footer riche (adresse, horaires, téléphone, réseaux). Responsive mobile-first.
+- NAVIGATION 100% FONCTIONNELLE : chaque lien du menu est un <a href="#id"> pointant vers une section AYANT cet id (vérifie que chaque id existe). Active "html{scroll-behavior:smooth}" et "scroll-margin-top" (hauteur de l'en-tête) sur les sections pour un défilement propre, sans JavaScript. Téléphone = <a href="tel:...">, email = <a href="mailto:...">. AUCUN lien mort (jamais href="#" seul).
 - ANTI-CLICHÉS : pas de "Bienvenue sur notre site", pas de 3 émojis alignés comme seule déco. Chaque texte sonne vrai pour "${a.nom}".
 
 === PHOTOS ===
