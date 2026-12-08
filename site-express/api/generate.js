@@ -9,27 +9,54 @@ const client = new Anthropic(); // lit ANTHROPIC_API_KEY
 const MODEL = process.env.GEN_MODEL || 'claude-haiku-5-5';
 
 function buildPrompt(a) {
-  return `Tu es un développeur web expert. Génère un site web vitrine COMPLET d'une seule page pour cette entreprise.
+  const services = String(a.services || '').split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+  return `Tu es un directeur artistique et développeur web d'élite. Tu crées des sites vitrine une-page qui donnent un effet "wow" immédiat et qui convertissent les visiteurs en clients. Génère le site sur-mesure de cette entreprise.
 
-INFORMATIONS :
-- Activité : ${a.metier}
+=== BRIEF CLIENT ===
+- Activité / métier : ${a.metier}
 - Nom de l'entreprise : ${a.nom}
-- Accroche : ${a.pitch}
-- Prestations principales : ${a.services}
+- Accroche (ses mots) : ${a.pitch}
+- Prestations : ${services.length ? services.join(' | ') : a.services}
 - Clientèle cible : ${a.cible}
-- Objectif du site : ${a.but}
-- Ambiance souhaitée : ${a.ambiance}
-- Couleur dominante : ${a.couleur}
+- Objectif n°1 du site : ${a.but}
+- Ambiance visuelle : ${a.ambiance}
+- Couleur d'accent : ${a.couleur}
 - Ville / zone : ${a.ville || 'non précisé'}
 - Contact : ${a.contact || 'non précisé'}
 
-EXIGENCES :
-- Réponds UNIQUEMENT avec le code HTML, un document complet commençant par <!doctype html>. AUCUN texte avant ou après, AUCUNE balise markdown, aucune balise interne de type <thinking>.
-- Tout en français. Tout le CSS dans une balise <style> interne, aucune ressource externe (sauf Google Fonts autorisé via <link>).
-- Utilise la couleur dominante ${a.couleur} comme couleur d'accent principale, avec une palette cohérente.
-- Sections : en-tête avec le nom et un menu, section héro (grand titre + sous-titre + bouton d'appel à l'action adapté à l'objectif), à propos, prestations (cartes), bénéfices pour la cible, contact avec les coordonnées, pied de page.
-- Invente du contenu crédible, chaleureux et professionnel. Aucun "Lorem ipsum", aucun crochet à remplir.
-- Design soigné et responsive (mobile d'abord) : belle typographie, espacements généreux, ombres douces, coins arrondis, dégradé léger avec la couleur d'accent. Effet "wow" dès l'ouverture.`;
+=== TA MISSION ===
+1. ADAPTE TOUT au métier "${a.metier}". N'écris JAMAIS un texte générique passe-partout. Emploie le vocabulaire, les codes et les attentes réels de ce métier. Un visiteur doit sentir que le site a été fait sur-mesure pour CETTE entreprise précise.
+
+2. CHOISIS LES BONNES SECTIONS selon le métier et l'objectif :
+   - Restaurant / traiteur / café -> carte avec quelques plats et prix crédibles, horaires, ambiance, bouton "Réserver une table".
+   - Artisan / BTP / rénovation -> galerie "Nos réalisations", zone d'intervention, bouton "Devis gratuit", garanties (assurance décennale, matériaux).
+   - Coach / bien-être / thérapeute -> présentation humaine, programmes/forfaits avec tarifs, témoignages, bouton "Prendre rendez-vous".
+   - Commerce / boutique -> produits phares, horaires, "Où nous trouver" (bloc plan stylé), nouveautés.
+   - Services aux pros / freelance / consultant -> expertise, méthode en étapes numérotées, études de cas, FAQ, "Discutons de votre projet".
+   - Beauté / coiffure / esthétique -> prestations avec tarifs, galerie avant/après, réservation en ligne.
+   Si le métier ne rentre dans aucune case, compose les sections les plus pertinentes pour lui.
+
+3. ADAPTE L'APPEL À L'ACTION PRINCIPAL à l'objectif "${a.but}" :
+   - Prendre des rendez-vous -> gros bouton "Prendre rendez-vous" répété + bloc de contact simple.
+   - Récupérer des contacts / devis -> un formulaire de contact soigné (nom, email, message) + "Demander un devis gratuit".
+   - Être trouvé sur Google -> textes riches mentionnant la ville "${a.ville || ''}" et les mots-clés du métier, + une FAQ (excellent pour le SEO).
+   - Montrer mon travail -> une grande galerie visuelle mise très en avant.
+
+=== QUALITÉ DU CONTENU ===
+- Invente un contenu crédible, précis et chaleureux : titres accrocheurs, bénéfices CONCRETS pour "${a.cible}". Jamais de "Lorem ipsum", jamais de crochet [à remplir].
+- Ajoute 2 à 3 témoignages clients réalistes (prénom + ville + étoiles), 3 à 4 chiffres clés ou arguments de confiance, et une FAQ de 3-4 questions utiles au métier.
+- Intègre le contact fourni (${a.contact || "invente un email et un téléphone cohérents avec le nom"}) dans la section contact et le pied de page.
+
+=== QUALITÉ DU DESIGN (niveau studio) ===
+- Style demandé : "${a.ambiance}". Couleur d'accent : ${a.couleur} (décline-la en nuances cohérentes, ne colore pas tout).
+- Design 2025 haut de gamme, responsive mobile-first : en-tête fixe translucide avec ancres de navigation, héro plein écran avec dégradé subtil utilisant ${a.couleur} + grand titre + sous-titre + 1 CTA principal bien visible, rythme vertical aéré, cartes à coins arrondis et ombres douces, états de survol animés, apparition douce des sections au scroll (en CSS pur), deux polices Google Fonts qui se marient (un titrage marqué + un texte lisible).
+- Images : PAS d'URL externes (elles casseraient). Utilise des dégradés, formes, grands émojis élégants ou icônes SVG inline. Les galeries = blocs colorés stylés avec légendes.
+- Contrastes accessibles, boutons franchement cliquables, beaucoup d'air.
+
+=== CONTRAINTES TECHNIQUES (IMPÉRATIF) ===
+- Réponds UNIQUEMENT avec le code HTML : un document complet commençant par <!doctype html>. AUCUN texte, AUCUN commentaire d'explication, AUCUNE balise markdown avant ou après. Jamais de <thinking>.
+- Tout en français. <title> et <meta name="description"> optimisés pour le métier et la ville. Tout le CSS dans une <style> interne. Seule ressource externe autorisée : Google Fonts via <link>.
+- Le site doit être immédiatement impressionnant, complet, fini, prêt à mettre en ligne.`;
 }
 
 function stripFences(t) {
@@ -56,7 +83,7 @@ export default async function handler(req, res) {
 
     const msg = await client.messages.create({
       model: MODEL,
-      max_tokens: 8000,
+      max_tokens: 16000,
       thinking: { type: 'disabled' },
       messages: [{ role: 'user', content: buildPrompt(answers) }],
     });

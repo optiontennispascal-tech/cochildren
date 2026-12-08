@@ -260,11 +260,10 @@ function renderGen(){
     <div class="progress"><i style="width:100%"></i></div>
     <div class="genwrap">
       <div class="genhead"><h2>🎉 Le site de ${esc(answers.nom)}</h2><span class="spin" id="spin"></span></div>
-      <p class="status" id="status">Clique sur « Générer » pour créer ton site avec l'IA.</p>
-      <div class="frame" id="frame"><div class="placeholder"><div><div class="big">🖥️</div>Ton site apparaîtra ici.</div></div></div>
+      <p class="status" id="status">L'IA prépare ton site…</p>
+      <div class="frame" id="frame"><div class="placeholder"><div><div class="big">🖥️</div>Ton site apparaît ici dans quelques secondes…</div></div></div>
       <div class="err" id="err"></div>
       <div class="genbtns">
-        <button class="btn go" id="gen">⚡ Générer mon site</button>
         <button class="mini" id="regen" disabled>↻ Regénérer</button>
         <button class="mini" id="edit">✏️ Modifier mes réponses</button>
       </div>
@@ -276,11 +275,11 @@ function renderGen(){
   wireGen();
 }
 function wireGen(){
-  const gen=$("#gen"),regen=$("#regen"),edit=$("#edit"),spin=$("#spin"),status=$("#status"),err=$("#err"),paybox=$("#paybox");
+  const regen=$("#regen"),edit=$("#edit"),spin=$("#spin"),status=$("#status"),err=$("#err"),paybox=$("#paybox");
   edit.onclick=()=>location.reload();
   async function generate(){
     err.textContent="";paybox.style.display="none";
-    gen.disabled=true;regen.disabled=true;spin.classList.add("on");
+    regen.disabled=true;spin.classList.add("on");
     status.textContent="L'IA crée ton site… (20–60 secondes)";
     try{
       const r=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers})});
@@ -290,9 +289,10 @@ function wireGen(){
       status.textContent="✅ Ton site est prêt ! Mets-le en ligne pour le publier à ton adresse.";
       paybox.style.display="";
     }catch(e){status.textContent="❌ Erreur.";err.textContent=e.message||"Réessaie.";}
-    finally{spin.classList.remove("on");gen.disabled=false;regen.disabled=false;}
+    finally{spin.classList.remove("on");regen.disabled=false;}
   }
-  gen.onclick=generate;regen.onclick=generate;
+  regen.onclick=generate;
+  generate(); // 🚀 démarre automatiquement dès l'arrivée sur l'écran final
   async function pay(plan){
     if(!currentId)return;err.textContent="";
     try{
