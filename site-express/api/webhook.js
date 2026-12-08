@@ -37,12 +37,20 @@ export default async function handler(req, res) {
       if (siteId) {
         const site = await kv.get(`site:${siteId}`);
         if (site) {
-          site.paid = true;
-          site.paidAt = Date.now();
-          site.plan = session.metadata?.plan || 'essentiel';
-          site.stripeCustomer = session.customer || null;
-          site.stripeSession = session.id;
-          await kv.set(`site:${siteId}`, site); // plus d'expiration : le site reste en ligne
+          const plan = session.metadata?.plan || 'essentiel';
+          if (plan === 'code') {
+            // Achat du code source seul : débloque le téléchargement, ne publie PAS le site.
+            site.codeUnlocked = true;
+            site.codeUnlockedAt = Date.now();
+          } else {
+            // Essentiel / Sérénité : met le site en ligne.
+            site.paid = true;
+            site.paidAt = Date.now();
+            site.plan = plan;
+            site.stripeCustomer = session.customer || null;
+            site.stripeSession = session.id;
+          }
+          await kv.set(`site:${siteId}`, site); // plus d'expiration : le site/déblocage reste
         }
       }
     }

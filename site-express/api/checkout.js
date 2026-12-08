@@ -18,7 +18,20 @@ export default async function handler(req, res) {
     const nom = (site.answers && site.answers.nom) ? String(site.answers.nom).slice(0, 80) : 'votre site';
 
     let sessionParams;
-    if (plan === 'serenite') {
+    if (plan === 'code') {
+      // Téléchargement du code source — paiement unique 9€
+      sessionParams = {
+        mode: 'payment',
+        line_items: [{
+          price_data: {
+            currency: 'eur',
+            product_data: { name: `Site Express — Code source (${nom})` },
+            unit_amount: 900,
+          },
+          quantity: 1,
+        }],
+      };
+    } else if (plan === 'serenite') {
       // Abonnement 29€/mois (le forfait de mise en place 290€ peut être ajouté plus tard)
       sessionParams = {
         mode: 'subscription',

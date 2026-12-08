@@ -170,20 +170,34 @@ async function openEditor(id){
   }catch(e){ alert("Impossible d'ouvrir ce site."); }
 }
 
+function downloadCode(){
+  const slug=(CUR.nom||"site").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"site";
+  const url=URL.createObjectURL(new Blob([CUR.html],{type:"text/html"}));
+  const a=document.createElement("a");a.href=url;a.download=slug+".html";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
 function renderStatusAndPay(){
   const live=location.origin+"/s/"+CUR.id;
+  // Le code est débloqué si le client l'a acheté (9€) OU si le site est déjà en ligne.
+  const codeOk=CUR.codeUnlocked||CUR.paid;
+  const codeBtn=codeOk
+    ? `<button class="btn ghost" id="dlCode">⬇️ Télécharger le code</button>`
+    : `<button class="btn ghost" data-plan="code">⬇️ Télécharger le code — 9€</button>`;
   if(CUR.paid){
     $("#edStatus").innerHTML=`✅ Ton site est <b>en ligne</b> : <a href="${live}" target="_blank" rel="noopener">${live}</a>`;
     $("#viewLive").href=live; $("#viewLive").classList.remove("hide");
-    $("#pay").innerHTML="";
+    $("#pay").innerHTML=codeBtn;
   }else{
     $("#edStatus").textContent="👁️ Aperçu privé — mets-le en ligne pour le publier à son adresse.";
     $("#viewLive").classList.add("hide");
     $("#pay").innerHTML=`
       <button class="btn" data-plan="essentiel">🚀 Mettre en ligne — 290€</button>
-      <button class="btn ghost" data-plan="serenite">⭐ Formule Sérénité — 29€/mois</button>`;
-    $("#pay").querySelectorAll("button[data-plan]").forEach(b=>b.onclick=()=>pay(b.dataset.plan));
+      <button class="btn ghost" data-plan="serenite">⭐ Formule Sérénité — 29€/mois</button>
+      ${codeBtn}`;
   }
+  $("#pay").querySelectorAll("button[data-plan]").forEach(b=>b.onclick=()=>pay(b.dataset.plan));
+  const dl=$("#dlCode"); if(dl) dl.onclick=downloadCode;
 }
 
 async function pay(plan){
