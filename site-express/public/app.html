@@ -207,14 +207,14 @@ function renderStatusAndPay(){
 
 function renderDomain(){
   const box=$("#domainBox"), st=$("#domainState");
-  if(!CUR.paid){ box.classList.add("hide"); return; } // le domaine nécessite un abonnement actif
   box.classList.remove("hide");
   if(CUR.customDomain){
     st.innerHTML=`✅ Ton site est à <a href="https://${esc(CUR.customDomain)}" target="_blank" rel="noopener"><b>${esc(CUR.customDomain)}</b></a>.
       <p class="hint" style="margin:8px 0 0">La mise en route peut prendre quelques minutes (propagation).</p>`;
     return;
   }
-  st.innerHTML=`
+  const note=CUR.paid?"":`<p class="hint" style="margin:0 0 8px;color:#b45309">ℹ️ L'achat nécessite un abonnement actif. Tu peux déjà vérifier la disponibilité.</p>`;
+  st.innerHTML=`${note}
     <p class="hint" style="margin:0 0 8px">Choisis ton adresse (ex : <i>boulangerie-danielle.fr</i>). On vérifie la disponibilité et le prix.</p>
     <div style="display:flex;gap:8px"><input id="dmName" placeholder="moncommerce.fr"
       style="flex:1;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px;font-size:14px">
