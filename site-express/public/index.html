@@ -257,7 +257,9 @@ function go(dir){if(dir>0&&!valid())return;started=true;step+=dir;if(step<0)step
 back.onclick=()=>go(-1);next.onclick=()=>go(1);
 
 function briefList(){const map={metier:"Activité",nom:"Nom",pitch:"Accroche",services:"Prestations",cible:"Cible",but:"Objectif",ambiance:"Ambiance",couleur:"Couleur",ville:"Ville",contact:"Contact"};return Object.keys(map).filter(k=>answers[k]).map(k=>`<li><b>${map[k]}</b> : ${esc(answers[k])}</li>`).join("");}
-function showPreview(html){const f=$("#frame");if(f)f.innerHTML=`<iframe sandbox="allow-scripts allow-popups" title="Aperçu"></iframe>`;const ifr=f&&f.querySelector("iframe");if(ifr)ifr.srcdoc=html;}
+let _pvUrl=null;
+// blob URL (vraie origine) requis pour que les menus/ancres défilent dans l'aperçu — srcdoc les casse.
+function showPreview(html){const f=$("#frame");if(!f)return;f.innerHTML=`<iframe sandbox="allow-scripts allow-same-origin allow-popups" title="Aperçu"></iframe>`;const ifr=f.querySelector("iframe");if(!ifr)return;if(_pvUrl)URL.revokeObjectURL(_pvUrl);_pvUrl=URL.createObjectURL(new Blob([html],{type:"text/html"}));ifr.src=_pvUrl;}
 
 function renderGen(){
   stepinfo.innerHTML="<b>Terminé</b> · prêt à générer";setProgress(TOTAL);

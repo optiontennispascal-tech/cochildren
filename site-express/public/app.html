@@ -95,7 +95,7 @@
         <p class="status" id="st"></p>
         <div class="pay" id="pay"></div>
       </div>
-      <div class="frame"><iframe id="preview" sandbox="allow-scripts allow-popups" title="Aperçu du site"></iframe></div>
+      <div class="frame"><iframe id="preview" sandbox="allow-scripts allow-same-origin allow-popups" title="Aperçu du site"></iframe></div>
     </div>
   </section>
 </div>
@@ -103,6 +103,15 @@
 <script>
 const $=s=>document.querySelector(s);
 let ME=null, CUR=null; // CUR = {id, html, paid, nom}
+let _pvUrl=null;
+// Affiche le HTML via un blob URL (vraie origine) : indispensable pour que les
+// menus/ancres (#section) défilent dans l'aperçu — srcdoc casse la navigation par ancre.
+function setPreview(html){
+  const f=$("#preview");
+  if(_pvUrl) URL.revokeObjectURL(_pvUrl);
+  _pvUrl=URL.createObjectURL(new Blob([html],{type:"text/html"}));
+  f.src=_pvUrl;
+}
 
 const SUGGEST=[
   "Change la couleur principale",
@@ -153,7 +162,7 @@ async function openEditor(id){
     CUR=await r.json();
     $("#list").classList.add("hide"); $("#edit").classList.remove("hide");
     $("#edTitle").textContent=CUR.nom;
-    $("#preview").srcdoc=CUR.html;
+    setPreview(CUR.html);
     renderStatusAndPay();
     $("#chips").innerHTML=SUGGEST.map(t=>`<button class="chip">${t}</button>`).join("");
     $("#chips").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{$("#instr").value=c.textContent+" : ";$("#instr").focus();});
@@ -196,7 +205,7 @@ $("#apply").onclick=async()=>{
     const r=await fetch("/api/edit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:CUR.id,instruction})});
     const data=await r.json();
     if(!r.ok) throw new Error(data.error==="rate_limited"?"Trop de demandes, réessaie dans un instant.":"La modification a échoué, réessaie.");
-    CUR.html=data.html; $("#preview").srcdoc=CUR.html;
+    CUR.html=data.html; setPreview(CUR.html);
     setStatus("✅ Modification appliquée !","ok"); $("#instr").value="";
   }catch(e){ setStatus("❌ "+(e.message||"Erreur."),"ko"); }
   finally{ $("#apply").disabled=false; $("#spin").classList.remove("on"); }
