@@ -143,12 +143,20 @@ export default async function handler(req, res) {
     const wantPhotos = !String(answers.photos || '').toLowerCase().includes('non');
     const photos = wantPhotos ? await fetchPhotos(metierToQuery(answers.metier), 6) : [];
 
-    const msg = await client.messages.create({
+    const req = {
       model: MODEL,
       max_tokens: 16000,
-      thinking: { type: 'disabled' },
       messages: [{ role: 'user', content: buildPrompt(answers, photos) }],
-    });
+    };
+    // Haiku accepte thinking désactivé (rapide). Sonnet/Opus refusent 'disabled'
+    // (erreur 400) : on laisse le thinking adaptatif mais avec un effort faible
+    // pour rester rapide et sous la limite de 60 s.
+    if (/haiku/i.test(MODEL)) {
+      req.thinking = { type: 'disabled' };
+    } else {
+      req.output_config = { effort: 'low' };
+    }
+    const msg = await client.messages.create(req);
 
     const text = (msg.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
     const html = stripFences(text);
