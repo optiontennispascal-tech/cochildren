@@ -1,6 +1,6 @@
 // POST /api/generate
-// Reçoit le brief du client, demande à Claude de générer son site,
-// stocke le résultat et renvoie { id, html } pour l'aperçu.
+// Reçoit le brief du client, va chercher de vraies photos (Unsplash),
+// demande à Claude de générer son site, le stocke et renvoie { id, html }.
 import Anthropic from '@anthropic-ai/sdk';
 import { kv } from '@vercel/kv';
 import crypto from 'node:crypto';
@@ -9,85 +9,103 @@ import { currentUser, userKey } from './_lib/auth.js';
 const client = new Anthropic(); // lit ANTHROPIC_API_KEY
 const MODEL = process.env.GEN_MODEL || 'claude-haiku-5-5';
 
-function buildPrompt(a) {
+// Métier (FR) -> mots-clés de recherche photo (EN, meilleurs résultats Unsplash)
+function metierToQuery(metier) {
+  const m = String(metier || '').toLowerCase();
+  const map = [
+    [/(boulanger|patisser|pâtisser)/, 'bakery bread pastry'],
+    [/(coiff|barbier|barber)/, 'hair salon barber'],
+    [/(restaur|traiteur|cuisine|chef|bistro|café|cafe|pizz)/, 'restaurant food'],
+    [/(coach|sport|fitness|muscu|yoga|pilates)/, 'fitness gym training'],
+    [/(bien-être|bien etre|massage|spa|relax)/, 'spa wellness massage'],
+    [/(beaut|esthé|esthe|ongle|nail|maquill)/, 'beauty salon skincare'],
+    [/(plomb|électri|electri|maçon|macon|btp|rénov|renov|menuis|peintre|artisan|chantier)/, 'construction craftsman tools'],
+    [/(fleur|fleuri)/, 'florist flowers'],
+    [/(photograph)/, 'photography camera'],
+    [/(avocat|juriste|notaire|comptab)/, 'modern office desk'],
+    [/(immobil|agent)/, 'real estate house interior'],
+    [/(garage|auto|mécan|mecan|carross)/, 'car garage auto'],
+    [/(jardin|paysag|espaces verts)/, 'garden landscaping'],
+    [/(dentist|médecin|medecin|kiné|kine|ostéo|osteo|santé|sante|clinic)/, 'medical clinic'],
+    [/(tatou|tattoo)/, 'tattoo studio'],
+  ];
+  for (const [re, q] of map) if (re.test(m)) return q;
+  return metier || 'business shop';
+}
+
+async function fetchPhotos(query, n = 6) {
+  const key = process.env.UNSPLASH_ACCESS_KEY;
+  if (!key) return [];
+  try {
+    const url = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&per_page=${n}&orientation=landscape&content_filter=high`;
+    const r = await fetch(url, { headers: { Authorization: `Client-ID ${key}` } });
+    if (!r.ok) return [];
+    const data = await r.json();
+    return (data.results || []).map(p => p?.urls?.regular).filter(Boolean);
+  } catch { return []; }
+}
+
+function buildPrompt(a, photos) {
   const services = String(a.services || '').split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
-  const wantPhotos = !String(a.photos || '').toLowerCase().includes('non');
   const wantAnim = !(String(a.animations || '').toLowerCase().includes('non') || String(a.animations || '').toLowerCase().includes('sobre'));
-  return `Tu es un directeur artistique et développeur web d'élite. Tu crées des sites vitrine une-page qui donnent un effet "wow" immédiat et qui convertissent les visiteurs en clients. Génère le site sur-mesure de cette entreprise.
+  const premium = String(a.ambiance || '').toLowerCase().includes('premium');
+
+  const photosBlock = photos.length
+    ? `- Tu DOIS utiliser ces VRAIES photos (URLs exactes, dans cet ordre), ne les modifie pas :
+${photos.map((u, i) => `  ${i + 1}. ${u}`).join('\n')}
+- Photo 1 = arrière-plan du héro (CSS background-image, object-fit:cover). Les autres dans "à propos", prestations et galerie.
+- Chaque image : object-fit:cover, loading="lazy". ${premium ? 'Applique "filter:grayscale(100%) contrast(1.05)" pour un rendu noir & blanc cohérent.' : 'Garde les photos en couleur, lumineuses.'}
+- Mets un voile par-dessus la photo du héro UNIQUEMENT pour la lisibilité du texte : ${premium ? 'voile sombre.' : 'voile clair/chaud léger (le site reste lumineux).'}`
+    : `- Aucune photo externe disponible : NE mets AUCUNE balise <img> vers l'extérieur (elles casseraient). Compose un design soigné avec des dégradés doux, des formes et des icônes SVG inline. Les galeries = blocs stylés avec légendes. Le rendu doit rester riche et élégant, PAS vide.`;
+
+  return `Tu es un directeur artistique et développeur web d'élite. Crée un site vitrine une-page sur-mesure, avec effet "wow", qui convertit.
 
 === BRIEF CLIENT ===
-- Activité / métier : ${a.metier}
-- Nom de l'entreprise : ${a.nom}
-- Accroche (ses mots) : ${a.pitch}
+- Activité : ${a.metier}
+- Nom : ${a.nom}
+- Accroche : ${a.pitch}
 - Prestations : ${services.length ? services.join(' | ') : a.services}
-- Clientèle cible : ${a.cible}
-- Objectif n°1 du site : ${a.but}
-- Ambiance visuelle : ${a.ambiance}
+- Cible : ${a.cible}
+- Objectif n°1 : ${a.but}
+- Ambiance : ${a.ambiance}
 - Couleur d'accent : ${a.couleur}
-- Ville / zone : ${a.ville || 'non précisé'}
+- Ville : ${a.ville || 'non précisé'}
 - Contact : ${a.contact || 'non précisé'}
 
-=== TA MISSION ===
-1. ADAPTE TOUT au métier "${a.metier}". N'écris JAMAIS un texte générique passe-partout. Emploie le vocabulaire, les codes et les attentes réels de ce métier. Un visiteur doit sentir que le site a été fait sur-mesure pour CETTE entreprise précise.
+=== MISSION ===
+1. ADAPTE TOUT au métier "${a.metier}" : vocabulaire, sections et codes réels de ce métier. Rien de générique.
+2. SECTIONS selon le métier : resto -> carte/prix/horaires/réserver ; artisan/BTP -> réalisations/zone/devis/garanties ; coach/bien-être -> forfaits/témoignages/RDV ; commerce -> produits/horaires/plan ; services pros -> méthode/études de cas/FAQ ; beauté/coiffure -> prestations+tarifs/galerie/réservation.
+3. CTA PRINCIPAL selon l'objectif "${a.but}" (RDV -> "Prendre rendez-vous" ; devis -> formulaire + "Devis gratuit" ; Google -> textes riches avec "${a.ville || ''}" + FAQ ; montrer -> grande galerie).
 
-2. CHOISIS LES BONNES SECTIONS selon le métier et l'objectif :
-   - Restaurant / traiteur / café -> carte avec quelques plats et prix crédibles, horaires, ambiance, bouton "Réserver une table".
-   - Artisan / BTP / rénovation -> galerie "Nos réalisations", zone d'intervention, bouton "Devis gratuit", garanties (assurance décennale, matériaux).
-   - Coach / bien-être / thérapeute -> présentation humaine, programmes/forfaits avec tarifs, témoignages, bouton "Prendre rendez-vous".
-   - Commerce / boutique -> produits phares, horaires, "Où nous trouver" (bloc plan stylé), nouveautés.
-   - Services aux pros / freelance / consultant -> expertise, méthode en étapes numérotées, études de cas, FAQ, "Discutons de votre projet".
-   - Beauté / coiffure / esthétique -> prestations avec tarifs, galerie avant/après, réservation en ligne.
-   Si le métier ne rentre dans aucune case, compose les sections les plus pertinentes pour lui.
+=== CONTENU ===
+- Contenu crédible, précis, chaleureux. Bénéfices concrets pour "${a.cible}". Jamais de "Lorem ipsum" ni de [crochets].
+- 2-3 témoignages réalistes (prénom + ville + étoiles), 3-4 chiffres/arguments de confiance, FAQ de 3-4 questions.
+- Intègre le contact (${a.contact || 'invente un email et téléphone cohérents'}) en section contact + footer.
 
-3. ADAPTE L'APPEL À L'ACTION PRINCIPAL à l'objectif "${a.but}" :
-   - Prendre des rendez-vous -> gros bouton "Prendre rendez-vous" répété + bloc de contact simple.
-   - Récupérer des contacts / devis -> un formulaire de contact soigné (nom, email, message) + "Demander un devis gratuit".
-   - Être trouvé sur Google -> textes riches mentionnant la ville "${a.ville || ''}" et les mots-clés du métier, + une FAQ (excellent pour le SEO).
-   - Montrer mon travail -> une grande galerie visuelle mise très en avant.
-
-=== QUALITÉ DU CONTENU ===
-- Invente un contenu crédible, précis et chaleureux : titres accrocheurs, bénéfices CONCRETS pour "${a.cible}". Jamais de "Lorem ipsum", jamais de crochet [à remplir].
-- Ajoute 2 à 3 témoignages clients réalistes (prénom + ville + étoiles), 3 à 4 chiffres clés ou arguments de confiance, et une FAQ de 3-4 questions utiles au métier.
-- Intègre le contact fourni (${a.contact || "invente un email et un téléphone cohérents avec le nom"}) dans la section contact et le pied de page.
-
-=== DIRECTION ARTISTIQUE (niveau d'un vrai site d'agence premium, PAS un rendu "généré par IA") ===
-- HÉRO PLEIN ÉCRAN immersif : une grande photo en arrière-plan (pleine largeur, hauteur ~90vh) avec un voile dégradé foncé par-dessus pour la lisibilité, un TITRE très grand et marquant, un sous-titre court, et 1 bouton d'action en forme de pilule. C'est la première impression : elle doit être spectaculaire.
-- TYPOGRAPHIE expressive : police de titrage à fort caractère (display/condensée ou serif élégante) + police de texte neutre très lisible (deux Google Fonts). Grands titres (souvent en CAPITALES pour un style fort), interlignage aéré, intitulés de section en petites majuscules espacées.
-- BOUTONS en forme de PILULE (très arrondis) ou nets selon le style, toujours soignés, avec transition douce au survol. Contrôles ronds pour les galeries/carrousels.
-- COULEUR : base majoritairement NEUTRE, couleur d'accent ${a.couleur} employée avec PARCIMONIE. N'inonde JAMAIS le site de dégradés multicolores (signe n°1 d'un site "généré").
-- MISE EN PAGE : alterne sections pleine largeur et rangées image/texte DÉCALÉES (asymétrie). Pas de tout-centré, pas de cartes identiques empilées. Rythme vertical généreux et CONSTANT, séparations discrètes.
-
-- AMBIANCE "${a.ambiance}" — applique une direction FRANCHE :
-  • Premium & élégant → fond SOMBRE (noir/charbon), photos immersives en NOIR & BLANC (filtre CSS "filter:grayscale(100%) contrast(1.05)"), grands titres en capitales grasses, accent ${a.couleur} rare (effet néon/doré), boutons pilule à contour fin, contrôles ronds. Luxe, sobre, dramatique (comme un salon/barbier haut de gamme).
-  • Chaleureux & humain → tons clairs et chauds (crème, sable, touche terracotta), coins arrondis, photos lumineuses de personnes, ton convivial et proche.
-  • Moderne & épuré → fond clair, beaucoup de blanc, sans-serif net, minimalisme, lignes simples.
-  • Fun & coloré → couleurs vives assumées, formes ludiques, énergie.
-
-- EN-TÊTE : barre fixe sobre (logo + ancres + 1 bouton d'action clair, ex. "Prendre rendez-vous" / "Devis gratuit").
-- DÉTAILS "PRO" : survols avec soulignés/transitions discrètes, icônes fines cohérentes, pied de page RICHE et utile (adresse, horaires, téléphone, réseaux sociaux, mentions).
-- ANTI-CLICHÉS : bannis "Bienvenue sur notre site", les textes vagues, les 3 émojis en ligne comme seule illustration, les cartes colorées répétées. Chaque texte sonne VRAI et spécifique à "${a.nom}" (${a.metier}).
+=== DIRECTION ARTISTIQUE ===
+- PAR DÉFAUT le site est CLAIR, lumineux et accueillant. SEULE l'ambiance "Premium & élégant" utilise un fond sombre. Ici l'ambiance est "${a.ambiance}" -> ${premium ? 'fond sombre, luxe, dramatique.' : 'fond clair et lumineux, surtout PAS sombre.'}
+- Ambiances : Chaleureux & humain -> tons crème/sable/terracotta, chaud, arrondi, convivial. Moderne & épuré -> blanc, minimal, net. Fun & coloré -> vif, énergique.
+- HÉRO plein écran (~85vh) marquant : grand titre, sous-titre court, 1 bouton d'action en pilule.
+- TYPO : titrage à caractère + texte lisible (2 Google Fonts). COULEUR d'accent ${a.couleur} avec parcimonie ; JAMAIS de dégradés multicolores partout.
+- Boutons en pilule, survols doux, mise en page asymétrique (alternance image/texte), rythme aéré, footer riche (adresse, horaires, téléphone, réseaux). Responsive mobile-first.
+- ANTI-CLICHÉS : pas de "Bienvenue sur notre site", pas de 3 émojis alignés comme seule déco. Chaque texte sonne vrai pour "${a.nom}".
 
 === PHOTOS ===
-${wantPhotos
-  ? `- Intègre de VRAIES photos pertinentes via des <img> pointant vers "https://loremflickr.com/{largeur}/{hauteur}/{MOTS_CLES_ANGLAIS}" (mots-clés séparés par des virgules, choisis d'après "${a.metier}" — ex. boulangerie: bakery,bread,pastry). Tailles réalistes (1200/800, 800/600, 600/600).
-- Une grande photo en héro (en arrière-plan, avec un dégradé foncé par-dessus pour la lisibilité du texte), et des photos dans "à propos", les prestations et la galerie.
-- CHAQUE <img> : loading="lazy", style object-fit:cover, un conteneur avec un dégradé de ${a.couleur} en arrière-plan (fallback visible), et onerror="this.style.display='none'" pour qu'une photo manquante laisse voir le dégradé — JAMAIS un trou blanc.`
-  : `- Style épuré SANS photo : dégradés élégants de ${a.couleur}, formes, grands émojis ou icônes SVG inline. Les galeries = blocs colorés stylés avec légendes.`}
+${photosBlock}
 
-=== ANIMATIONS ===
+=== ANIMATION D'ENTRÉE ===
 ${wantAnim
-  ? `- Animations discrètes et élégantes jouées AU CHARGEMENT via @keyframes CSS (fondu/glissé léger) + transitions douces au survol. Elles doivent se terminer sur un contenu VISIBLE.`
-  : `- AUCUNE animation d'apparition : site sobre, net et rapide. Uniquement de légères transitions au survol des boutons/liens.`}
+    ? `- Ajoute un court écran d'accueil : un overlay plein écran (position:fixed, z-index élevé) affichant le nom "${a.nom}" stylé au centre, qui apparaît puis disparaît en fondu via @keyframes CSS en ~1,8s, puis opacity:0 et pointer-events:none. 100% CSS, aucun JavaScript. Le site derrière reste entièrement visible une fois l'overlay effacé.
+- Autres animations : discrètes, jouées AU CHARGEMENT en CSS (fondu/glissé léger) + transitions au survol.`
+    : `- AUCUNE animation ni écran d'entrée : site sobre, net, rapide. Seulement de légères transitions au survol.`}
 
 === VISIBILITÉ (IMPÉRATIF ABSOLU) ===
-- TOUT le contenu est visible IMMÉDIATEMENT au chargement, même si JavaScript est désactivé.
-- N'utilise JAMAIS opacity:0 / visibility:hidden / un transform masquant qui attendrait un script, un IntersectionObserver ou un événement de scroll pour réapparaître. Aucune section ne doit jamais rester invisible.
-- N'ajoute AUCUN JavaScript indispensable à l'affichage : le site doit être parfait en HTML/CSS seuls.
+- TOUT le contenu est visible immédiatement, même sans JavaScript. N'utilise JAMAIS opacity:0 / visibility:hidden qui dépend d'un script ou du scroll pour réapparaître. Aucune section invisible. Aucun JavaScript indispensable à l'affichage.
 
 === CONTRAINTES TECHNIQUES (IMPÉRATIF) ===
-- Réponds UNIQUEMENT avec le code HTML : un document complet commençant par <!doctype html>. AUCUN texte, AUCUN commentaire d'explication, AUCUNE balise markdown avant ou après. Jamais de <thinking>.
-- Tout en français. <title> et <meta name="description"> optimisés pour le métier et la ville. Tout le CSS dans une <style> interne. Ressources externes autorisées : Google Fonts (<link>) et les photos loremflickr ci-dessus. Rien d'autre.
-- Le site doit être immédiatement impressionnant, complet, fini, prêt à mettre en ligne.`;
+- Réponds UNIQUEMENT avec le code HTML, document complet commençant par <!doctype html>. Aucun texte, commentaire ou markdown avant/après. Jamais de <thinking>.
+- Tout en français. <title> et <meta name="description"> optimisés (métier + ville). Tout le CSS en <style> interne. Ressources externes autorisées : Google Fonts (<link>)${photos.length ? ' et les photos images.unsplash.com ci-dessus' : ''}. Rien d'autre.
+- Site immédiatement impressionnant, complet, fini, prêt à mettre en ligne.`;
 }
 
 function stripFences(t) {
@@ -112,11 +130,14 @@ export default async function handler(req, res) {
       }
     }
 
+    const wantPhotos = !String(answers.photos || '').toLowerCase().includes('non');
+    const photos = wantPhotos ? await fetchPhotos(metierToQuery(answers.metier), 6) : [];
+
     const msg = await client.messages.create({
       model: MODEL,
       max_tokens: 16000,
       thinking: { type: 'disabled' },
-      messages: [{ role: 'user', content: buildPrompt(answers) }],
+      messages: [{ role: 'user', content: buildPrompt(answers, photos) }],
     });
 
     const text = (msg.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
@@ -125,10 +146,9 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: 'generation_failed' });
     }
 
-    const id = crypto.randomBytes(9).toString('base64url'); // id court et sûr
+    const id = crypto.randomBytes(9).toString('base64url');
     const site = { html, answers, paid: false, createdAt: Date.now() };
 
-    // Si le client est connecté, on rattache le site à son compte.
     const user = await currentUser(req);
     if (user) {
       site.ownerId = user.id;
@@ -138,8 +158,7 @@ export default async function handler(req, res) {
       await kv.set(userKey(user.email), user);
     }
 
-    await kv.set(`site:${id}`, site, { ex: 60 * 60 * 24 * 90 }); // conserve 90 jours tant que non payé
-
+    await kv.set(`site:${id}`, site, { ex: 60 * 60 * 24 * 90 });
     return res.status(200).json({ id, html });
   } catch (e) {
     console.error('generate error:', e);
