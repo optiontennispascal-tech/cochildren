@@ -32,7 +32,7 @@
   .navright{display:flex;align-items:center;gap:10px}
   .navlink{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;opacity:.8}
   .navlink:hover{opacity:1;color:var(--v)}
-  @media(max-width:560px){.navlink{display:none}}
+  @media(max-width:560px){.navlink{font-size:13px}.navright{gap:7px}}
   .theme{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:16px}
   .btn{font:inherit;font-weight:700;border-radius:13px;padding:12px 20px;cursor:pointer;border:2px solid transparent;transition:.18s;display:inline-block;text-decoration:none;text-align:center}
   .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -131,7 +131,7 @@
 <body>
 <nav><div class="wrap">
   <div class="brand"><span class="logo">⚡</span> Site Express</div>
-  <div class="navright"><button class="theme" id="theme" aria-label="Thème">🌙</button><a href="/app" class="navlink">Mon espace</a><a href="#generateur" class="btn primary">Créer mon site</a></div>
+  <div class="navright"><button class="theme" id="theme" aria-label="Thème">🌙</button><a href="/compte?mode=login" class="navlink">Se connecter</a><a href="/compte" class="navlink">S'inscrire</a><a href="#generateur" class="btn primary">Créer mon site</a></div>
 </div></nav>
 
 <div class="wrap">
