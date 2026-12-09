@@ -2,19 +2,32 @@
 // Crée une session de paiement Stripe et renvoie l'URL de paiement.
 import Stripe from 'stripe';
 import { kv } from '@vercel/kv';
+import { currentUser } from './_lib/auth.js';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
   try {
-    const { id, plan } = (req.body && typeof req.body === 'object') ? req.body : {};
+    const { id, plan, action } = (req.body && typeof req.body === 'object') ? req.body : {};
     if (!id) return res.status(400).json({ error: 'missing_id' });
 
     const site = await kv.get(`site:${id}`);
     if (!site) return res.status(404).json({ error: 'site_not_found' });
 
     const base = process.env.PUBLIC_BASE_URL || `https://${req.headers.host}`;
+
+    // ---- Gérer / résilier l'abonnement : portail client Stripe (propriétaire only) ----
+    if (action === 'portal') {
+      const user = await currentUser(req);
+      if (!user || site.ownerId !== user.id) return res.status(403).json({ error: 'non_autorise' });
+      if (!site.stripeCustomer) return res.status(400).json({ error: 'pas_abonnement' });
+      const portal = await stripe.billingPortal.sessions.create({
+        customer: site.stripeCustomer,
+        return_url: `${base}/app`,
+      });
+      return res.status(200).json({ url: portal.url });
+    }
     const nom = (site.answers && site.answers.nom) ? String(site.answers.nom).slice(0, 80) : 'votre site';
 
     let sessionParams;

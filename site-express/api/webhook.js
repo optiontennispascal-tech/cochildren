@@ -43,17 +43,37 @@ export default async function handler(req, res) {
             site.codeUnlocked = true;
             site.codeUnlockedAt = Date.now();
           } else {
-            // Essentiel / Sérénité : met le site en ligne.
+            // En ligne tout inclus (mensuel/annuel) : met le site en ligne.
             site.paid = true;
             site.paidAt = Date.now();
             site.plan = plan;
             site.stripeCustomer = session.customer || null;
             site.stripeSession = session.id;
+            // Mapping client Stripe -> site, pour retrouver le site à la résiliation.
+            if (session.customer) await kv.set(`cust:${session.customer}`, siteId);
           }
           await kv.set(`site:${siteId}`, site); // plus d'expiration : le site/déblocage reste
         }
       }
     }
+
+    // Résiliation d'abonnement (fin de période) : le site est dépublié.
+    if (event.type === 'customer.subscription.deleted') {
+      const sub = event.data.object;
+      const customer = sub.customer;
+      if (customer) {
+        const siteId = await kv.get(`cust:${customer}`);
+        if (siteId) {
+          const site = await kv.get(`site:${siteId}`);
+          if (site) {
+            site.paid = false;
+            site.canceledAt = Date.now();
+            await kv.set(`site:${siteId}`, site);
+          }
+        }
+      }
+    }
+
     return res.status(200).json({ received: true });
   } catch (e) {
     console.error('webhook handling error:', e);

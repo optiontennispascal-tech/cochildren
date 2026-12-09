@@ -11,6 +11,9 @@
   "rewrites": [
     { "source": "/s/:id", "destination": "/api/site?id=:id" },
     { "source": "/app", "destination": "/app.html" },
-    { "source": "/compte", "destination": "/compte.html" }
+    { "source": "/compte", "destination": "/compte.html" },
+    { "source": "/mentions-legales", "destination": "/mentions-legales.html" },
+    { "source": "/cgv", "destination": "/cgv.html" },
+    { "source": "/confidentialite", "destination": "/confidentialite.html" }
   ]
 }

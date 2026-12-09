@@ -191,7 +191,7 @@ function renderStatusAndPay(){
   if(CUR.paid){
     $("#edStatus").innerHTML=`✅ Ton site est <b>en ligne</b> : <a href="${live}" target="_blank" rel="noopener">${live}</a>`;
     $("#viewLive").href=live; $("#viewLive").classList.remove("hide");
-    $("#pay").innerHTML=codeBtn;
+    $("#pay").innerHTML=`${codeBtn}<button class="btn ghost" id="manageSub">⚙️ Gérer / résilier mon abonnement</button>`;
   }else{
     $("#edStatus").textContent="👁️ Aperçu privé — mets-le en ligne pour le publier à son adresse.";
     $("#viewLive").classList.add("hide");
@@ -202,7 +202,18 @@ function renderStatusAndPay(){
   }
   $("#pay").querySelectorAll("button[data-plan]").forEach(b=>b.onclick=()=>pay(b.dataset.plan));
   const dl=$("#dlCode"); if(dl) dl.onclick=downloadCode;
+  const ms=$("#manageSub"); if(ms) ms.onclick=manageSub;
   renderDomain();
+}
+
+async function manageSub(){
+  setStatus("Ouverture de la gestion d'abonnement…","");
+  try{
+    const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:CUR.id,action:"portal"})});
+    const d=await r.json();
+    if(!r.ok||!d.url) throw 0;
+    location.href=d.url;
+  }catch(e){ setStatus("❌ Gestion d'abonnement indisponible pour l'instant.","ko"); }
 }
 
 function renderDomain(){
