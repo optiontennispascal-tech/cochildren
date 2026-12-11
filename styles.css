@@ -177,6 +177,7 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 /* CONTACT */
 .contact-list { list-style: none; margin-top: 1.1rem; display: grid; gap: 0.8rem; }
 .contact-list li { display: flex; gap: 0.6rem; align-items: center; }
+.contact-list a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .contact-form { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem; display: grid; gap: 1rem; box-shadow: var(--shadow); }
 .contact-form label { display: grid; gap: 0.4rem; font-weight: 600; font-size: 0.9rem; }
 .contact-form input, .contact-form textarea { font: inherit; padding: 0.8rem 0.95rem; border: 1px solid var(--line); border-radius: 10px; resize: vertical; transition: border-color 0.2s, box-shadow 0.2s; }
