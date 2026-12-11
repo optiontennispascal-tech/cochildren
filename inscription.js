@@ -1,17 +1,17 @@
-// ---- Formulaire d'inscription multi-étapes ----
+// ---- Demande d'inscription multi-étapes (envoi par email au club) ----
 (function () {
+  const CLUB_EMAIL = "contact@coachchildren.com";
   const form = document.getElementById("signupForm");
   if (!form) return;
 
   const panels = Array.from(form.querySelectorAll(".panel"));
   const steps = Array.from(document.querySelectorAll(".step"));
-  const totalEl = document.getElementById("totalPrice");
   const recapEl = document.getElementById("recap");
   const feedback = document.getElementById("signupFeedback");
   const success = document.getElementById("success");
   let current = 1;
 
-  const euros = (n) => `${n} €`;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   function showStep(n) {
     current = n;
@@ -24,113 +24,88 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // Validation simple d'un panneau
+  function flag(field) {
+    field.focus();
+    field.classList.add("invalid");
+    setTimeout(() => field.classList.remove("invalid"), 1500);
+  }
+
   function validatePanel(n) {
     const panel = panels.find((p) => +p.dataset.panel === n);
-    const required = panel.querySelectorAll("[required]");
-    for (const field of required) {
-      if (!field.value || (field.type === "checkbox" && !field.checked)) {
-        field.focus();
-        field.classList.add("invalid");
-        setTimeout(() => field.classList.remove("invalid"), 1500);
-        return false;
-      }
-      if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)) {
-        field.focus();
-        field.classList.add("invalid");
-        setTimeout(() => field.classList.remove("invalid"), 1500);
-        return false;
-      }
+    for (const field of panel.querySelectorAll("[required]")) {
+      if (field.type === "checkbox" ? !field.checked : !field.value.trim()) { flag(field); return false; }
+      if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)) { flag(field); return false; }
     }
     return true;
   }
 
-  function computeTotal() {
-    const formule = form.querySelector('input[name="formule"]:checked');
-    let total = formule ? +formule.dataset.price : 0;
-    form.querySelectorAll('input[name="option"]:checked').forEach((o) => {
-      total += +o.dataset.price;
-    });
-    return total;
+  function data() {
+    const d = new FormData(form);
+    const get = (k) => (d.get(k) || "").toString().trim();
+    const naissance = get("naissance");
+    return {
+      enfant: `${get("prenom")} ${get("nom")}`.trim(),
+      prenom: get("prenom"),
+      naissance: naissance ? naissance.split("-").reverse().join("/") : "",
+      sante: get("sante"),
+      parent: get("parent"),
+      tel: get("tel"),
+      email: get("email"),
+      adresse: get("adresse"),
+      sports: d.getAll("sport").join(", "),
+    };
   }
 
-  function updateTotal() {
-    if (totalEl) totalEl.textContent = euros(computeTotal());
+  function lines(v) {
+    return [
+      ["Enfant", v.enfant],
+      ["Date de naissance", v.naissance],
+      ["Informations utiles", v.sante],
+      ["Parent", v.parent],
+      ["Téléphone", v.tel],
+      ["Email", v.email],
+      ["Adresse", v.adresse],
+      ["Sports souhaités", v.sports || "À découvrir"],
+    ].filter(([, val]) => val);
   }
 
   function buildRecap() {
-    const d = new FormData(form);
-    const prenom = (d.get("prenom") || "").toString().trim();
-    const nom = (d.get("nom") || "").toString().trim();
-    const email = (d.get("email") || "").toString().trim();
-    const tel = (d.get("tel") || "").toString().trim();
-    const formuleInput = form.querySelector('input[name="formule"]:checked');
-    const formule = formuleInput ? formuleInput.value : "—";
-    const formulePrice = formuleInput ? +formuleInput.dataset.price : 0;
-    const paiement = (d.get("paiement") || "").toString();
-
-    const options = Array.from(form.querySelectorAll('input[name="option"]:checked')).map((o) => ({
-      label: o.value,
-      price: +o.dataset.price,
-    }));
-
-    let rows = "";
-    rows += recapRow("Adhérent", `${prenom} ${nom}`.trim() || "—");
-    rows += recapRow("Contact", [email, tel].filter(Boolean).join(" · ") || "—");
-    rows += recapRow("Formule", formule, euros(formulePrice));
-    options.forEach((o) => (rows += recapRow("Option", o.label, euros(o.price))));
-    rows += recapRow("Paiement", paiement || "—");
-
-    recapEl.innerHTML = rows;
+    recapEl.innerHTML = lines(data())
+      .map(([label, value]) => `<div class="recap-row"><span class="recap-label">${esc(label)}</span><span class="recap-value">${esc(value)}</span><span class="recap-price"></span></div>`)
+      .join("");
   }
 
-  function recapRow(label, value, price) {
-    return `<div class="recap-row">
-      <span class="recap-label">${label}</span>
-      <span class="recap-value">${value}</span>
-      <span class="recap-price">${price || ""}</span>
-    </div>`;
-  }
-
-  // Navigation
   form.addEventListener("click", (e) => {
     if (e.target.matches("[data-next]")) {
       if (!validatePanel(current)) return;
-      const next = current + 1;
-      if (next === 4) {
-        buildRecap();
-        updateTotal();
-      }
-      showStep(next);
+      if (current + 1 === 4) buildRecap();
+      showStep(current + 1);
     }
-    if (e.target.matches("[data-prev]")) {
-      showStep(current - 1);
-    }
+    if (e.target.matches("[data-prev]")) showStep(current - 1);
   });
 
-  // Choix de formule = sélection visuelle + total
-  form.addEventListener("change", (e) => {
-    if (e.target.name === "formule" || e.target.name === "option") updateTotal();
-  });
-
-  // Soumission (démo, pas d'envoi réel)
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!validatePanel(4)) {
-      feedback.textContent = "Merci d'accepter le règlement avant de valider.";
-      feedback.className = "form-feedback err";
-      return;
+    for (const n of [1, 2, 3]) {
+      if (!validatePanel(n)) {
+        showStep(n);
+        validatePanel(n);
+        feedback.textContent = "Merci de compléter les champs obligatoires.";
+        feedback.className = "form-feedback err";
+        return;
+      }
     }
-    const prenom = (new FormData(form).get("prenom") || "").toString().trim();
+    const v = data();
+    const body = "Bonjour,\n\nJe souhaite inscrire mon enfant à Coach Children.\n\n" +
+      lines(v).map(([l, val]) => `${l} : ${val}`).join("\n") + "\n\nMerci !";
+    window.location.href = `mailto:${CLUB_EMAIL}?subject=${encodeURIComponent("Demande d'inscription – " + v.enfant)}&body=${encodeURIComponent(body)}`;
     document.getElementById("successMsg").textContent =
-      `Merci ${prenom || ""} ! Ta demande d'adhésion (total estimé ${euros(computeTotal())}) a bien été enregistrée. ` +
-      `Un membre du bureau te recontacte sous 48 h. (Démo : aucune donnée n'est réellement envoyée.)`;
+      `Ta messagerie s'est ouverte avec la demande d'inscription de ${v.prenom || "ton enfant"} déjà rédigée : envoie-la pour la transmettre au club. ` +
+      `Si rien ne s'est ouvert, écris directement à ${CLUB_EMAIL}.`;
     form.querySelectorAll(".panel").forEach((p) => (p.style.display = "none"));
     document.getElementById("steps").style.display = "none";
     success.hidden = false;
     success.classList.add("show");
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
-
-  updateTotal();
 })();

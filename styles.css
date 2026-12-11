@@ -1,19 +1,19 @@
 :root {
-  --green: #1f7a3d;
-  --green-dark: #124a26;
-  --green-deep: #0c3a1d;
-  --green-light: #e8f5ec;
-  --ink: #16241a;
-  --muted: #5c6b60;
+  --green: #2b2f7a;
+  --green-dark: #1f2260;
+  --green-deep: #181b4f;
+  --green-light: #eaf5ec;
+  --ink: #171a3a;
+  --muted: #565b78;
   --bg: #ffffff;
-  --bg-alt: #f3f8f4;
-  --line: #e2e8e4;
-  --accent: #c6f24a;
-  --accent-ink: #1a2b06;
+  --bg-alt: #f3f7f2;
+  --line: #e3e6ee;
+  --accent: #dde25a;
+  --accent-ink: #2b2f7a;
   --radius: 20px;
   --radius-sm: 12px;
-  --shadow: 0 18px 40px -12px rgba(16, 60, 30, 0.25);
-  --shadow-sm: 0 8px 24px -10px rgba(16, 60, 30, 0.18);
+  --shadow: 0 18px 40px -12px rgba(27, 31, 90, 0.25);
+  --shadow-sm: 0 8px 24px -10px rgba(27, 31, 90, 0.18);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -52,7 +52,7 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 }
 .eyebrow.center, h2.center { text-align: center; }
 .grad {
-  background: linear-gradient(100deg, var(--green), #38b764 60%, #7bd67f);
+  background: linear-gradient(100deg, #3a8a4b, #459a55 55%, #7cbf5c);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
@@ -220,15 +220,15 @@ h3 { font-size: 1.15rem; font-weight: 700; }
   aspect-ratio: 4 / 3; border-radius: var(--radius); display: grid; place-items: center;
   color: #fff; font-weight: 700; text-align: center; padding: 1rem; position: relative; overflow: hidden;
 }
-.shot::after { content: ""; position: absolute; inset: 0; background: rgba(12,40,22,0.28); transition: background 0.25s; }
-.shot:hover::after { background: rgba(12,40,22,0.1); }
+.shot::after { content: ""; position: absolute; inset: 0; background: rgba(20,22,60,0.28); transition: background 0.25s; }
+.shot:hover::after { background: rgba(20,22,60,0.1); }
 .shot span { position: relative; z-index: 1; }
-.shot.s1 { background: linear-gradient(145deg, #2e8b57, #124a26); }
-.shot.s2 { background: linear-gradient(145deg, #3a7bd5, #1d4e8f); }
-.shot.s3 { background: linear-gradient(145deg, #e67e22, #b35e11); }
-.shot.s4 { background: linear-gradient(145deg, #8e44ad, #5e2d74); }
-.shot.s5 { background: linear-gradient(145deg, #c0392b, #7d2017); }
-.shot.s6 { background: linear-gradient(145deg, #16a085, #0c6150); }
+.shot.s1 { background: linear-gradient(145deg, #459a55, #2a6b37); }
+.shot.s2 { background: linear-gradient(145deg, #e07b2e, #a9531a); }
+.shot.s3 { background: linear-gradient(145deg, #b9c23a, #7d8420); }
+.shot.s4 { background: linear-gradient(145deg, #3d4299, #2b2f7a); }
+.shot.s5 { background: linear-gradient(145deg, #8a5a3c, #5c3a24); }
+.shot.s6 { background: linear-gradient(145deg, #2b2f7a, #459a55); }
 
 /* TEMOIGNAGES */
 .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-top: 2.4rem; }
@@ -348,3 +348,14 @@ h3 { font-size: 1.15rem; font-weight: 700; }
   .team { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: 1fr; }
 }
+
+/* COACH CHILDREN */
+.brand-logo { width: 44px; height: 44px; border-radius: 50%; display: block; }
+.club-logo { width: 100%; max-width: 420px; height: auto; border-radius: 50%; display: block; margin: 0 auto; }
+.cards--3 { grid-template-columns: repeat(3, 1fr); }
+.team--single { grid-template-columns: minmax(0, 340px); justify-content: center; }
+.lead { margin-top: 1rem; color: var(--muted); font-size: 1.05rem; }
+.lead a { color: var(--green); font-weight: 600; }
+@media (max-width: 900px) { .cards--3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .cards--3 { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .hero-ball { display: none; } }

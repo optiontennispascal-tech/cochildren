@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inscription — Tennis Club Cochlidren</title>
-  <meta name="description" content="Rejoignez le Tennis Club Cochlidren : formulaire d'inscription en ligne, choix de la formule, options et paiement." />
-  <link rel="canonical" href="https://coachildren.com/inscription.html" />
+  <title>Inscription — Coach Children</title>
+  <meta name="description" content="Inscrivez votre enfant au club multisports Coach Children : formulaire de demande d'inscription en ligne." />
+  <link rel="canonical" href="https://coachchildren.com/inscription.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Tennis Club Cochlidren" />
-  <meta property="og:url" content="https://coachildren.com/inscription.html" />
-  <meta property="og:title" content="Inscription — Tennis Club Cochlidren" />
-  <meta property="og:description" content="Rejoignez le Tennis Club Cochlidren : formulaire d'inscription en ligne, choix de la formule, options et paiement." />
+  <meta property="og:site_name" content="Coach Children" />
+  <meta property="og:url" content="https://coachchildren.com/inscription.html" />
+  <meta property="og:title" content="Inscription — Coach Children" />
+  <meta property="og:description" content="Inscrivez votre enfant au club multisports Coach Children : formulaire de demande d'inscription en ligne." />
+  <meta property="og:image" content="https://coachchildren.com/logo.jpg" />
   <meta property="og:locale" content="fr_FR" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -22,14 +25,14 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <span class="brand-ball">🎾</span>
-        <span>Tennis Club <strong>Cochlidren</strong></span>
+        <img src="logo.jpg" alt="" class="brand-logo" width="44" height="44" />
+        <span>Coach <strong>Children</strong></span>
       </a>
       <nav class="nav" id="nav">
         <a href="index.html#club">Le club</a>
-        <a href="index.html#offres">Nos offres</a>
+        <a href="index.html#activites">Activités</a>
         <a href="index.html#equipe">L'équipe</a>
-        <a href="index.html#horaires">Tarifs</a>
+        <a href="index.html#infos">Infos pratiques</a>
         <a href="index.html#contact">Contact</a>
       </nav>
       <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu">☰</button>
@@ -43,9 +46,9 @@
         <span class="blob blob-2"></span>
       </div>
       <div class="container page-head-inner">
-        <p class="badge">🎾 Saison 2026–2027</p>
-        <h1>Rejoins le club en quelques minutes</h1>
-        <p class="hero-sub">Remplis ce formulaire d'adhésion. Un membre du bureau te recontacte sous 48 h pour finaliser ton inscription et ta licence FFT.</p>
+        <p class="badge">⭐ Club multisports enfants</p>
+        <h1>Inscris ton enfant en quelques minutes</h1>
+        <p class="hero-sub">Remplis cette demande d'inscription. Le club te recontacte pour confirmer le groupe, le créneau et les modalités.</p>
       </div>
     </section>
 
@@ -53,27 +56,43 @@
       <div class="container narrow-form">
         <!-- Barre d'étapes -->
         <ol class="steps" id="steps">
-          <li class="step is-active" data-step="1"><span class="step-dot">1</span><span class="step-label">Adhérent</span></li>
-          <li class="step" data-step="2"><span class="step-dot">2</span><span class="step-label">Formule</span></li>
-          <li class="step" data-step="3"><span class="step-dot">3</span><span class="step-label">Options</span></li>
+          <li class="step is-active" data-step="1"><span class="step-dot">1</span><span class="step-label">Enfant</span></li>
+          <li class="step" data-step="2"><span class="step-dot">2</span><span class="step-label">Parent</span></li>
+          <li class="step" data-step="3"><span class="step-dot">3</span><span class="step-label">Sports</span></li>
           <li class="step" data-step="4"><span class="step-dot">4</span><span class="step-label">Récapitulatif</span></li>
         </ol>
 
         <form class="signup" id="signupForm" novalidate>
-          <!-- ETAPE 1 : Adhérent -->
+          <!-- ETAPE 1 : Enfant -->
           <fieldset class="panel is-active" data-panel="1">
-            <legend>Tes informations</legend>
+            <legend>L'enfant</legend>
             <div class="grid-2">
-              <label>Prénom *
-                <input type="text" name="prenom" required autocomplete="given-name" placeholder="Prénom" />
+              <label>Prénom de l'enfant *
+                <input type="text" name="prenom" required placeholder="Prénom" />
               </label>
-              <label>Nom *
-                <input type="text" name="nom" required autocomplete="family-name" placeholder="Nom" />
+              <label>Nom de l'enfant *
+                <input type="text" name="nom" required placeholder="Nom" />
               </label>
             </div>
+            <label>Date de naissance *
+              <input type="date" name="naissance" required />
+            </label>
+            <label>Informations utiles (santé, allergies…)
+              <input type="text" name="sante" placeholder="Facultatif" />
+            </label>
+            <div class="field-note">* Champs obligatoires.</div>
+            <div class="form-nav">
+              <span></span>
+              <button type="button" class="btn btn-primary" data-next>Continuer →</button>
+            </div>
+          </fieldset>
+
+          <!-- ETAPE 2 : Parent -->
+          <fieldset class="panel" data-panel="2">
+            <legend>Le parent ou responsable légal</legend>
             <div class="grid-2">
-              <label>Date de naissance *
-                <input type="date" name="naissance" required />
+              <label>Prénom et nom *
+                <input type="text" name="parent" required autocomplete="name" placeholder="Prénom Nom" />
               </label>
               <label>Téléphone *
                 <input type="tel" name="tel" required autocomplete="tel" placeholder="06 12 34 56 78" />
@@ -85,90 +104,28 @@
             <label>Adresse postale
               <input type="text" name="adresse" autocomplete="street-address" placeholder="N°, rue, code postal, ville" />
             </label>
-            <div class="field-note">* Champs obligatoires. Pour un mineur, utilise les coordonnées d'un parent.</div>
-            <div class="form-nav">
-              <span></span>
-              <button type="button" class="btn btn-primary" data-next>Continuer →</button>
-            </div>
-          </fieldset>
-
-          <!-- ETAPE 2 : Formule -->
-          <fieldset class="panel" data-panel="2">
-            <legend>Choisis ta formule</legend>
-            <div class="options" role="radiogroup">
-              <label class="option">
-                <input type="radio" name="formule" value="Baby / Mini-tennis" data-price="140" />
-                <span class="option-body">
-                  <span class="option-top"><strong>Baby / Mini-tennis</strong><span class="option-price">140 €</span></span>
-                  <span class="option-desc">Enfants de moins de 7 ans · 1 séance/semaine · licence incluse</span>
-                </span>
-              </label>
-              <label class="option">
-                <input type="radio" name="formule" value="Jeune" data-price="180" />
-                <span class="option-body">
-                  <span class="option-top"><strong>Jeune (7–17 ans)</strong><span class="option-price">180 €</span></span>
-                  <span class="option-desc">École de tennis par niveau · accès aux courts · licence incluse</span>
-                </span>
-              </label>
-              <label class="option">
-                <input type="radio" name="formule" value="Adulte" data-price="240" checked />
-                <span class="option-body">
-                  <span class="option-top"><strong>Adulte</strong><span class="option-price">240 €</span></span>
-                  <span class="option-desc">Accès libre aux courts 7j/7 · tournois internes · licence incluse</span>
-                </span>
-              </label>
-              <label class="option">
-                <input type="radio" name="formule" value="Famille" data-price="560" />
-                <span class="option-body">
-                  <span class="option-top"><strong>Famille (dès 3 personnes)</strong><span class="option-price">560 €</span></span>
-                  <span class="option-desc">Tarif groupé pour toute la famille · licences incluses</span>
-                </span>
-              </label>
-            </div>
             <div class="form-nav">
               <button type="button" class="btn btn-ghost" data-prev>← Retour</button>
               <button type="button" class="btn btn-primary" data-next>Continuer →</button>
             </div>
           </fieldset>
 
-          <!-- ETAPE 3 : Options -->
+          <!-- ETAPE 3 : Sports -->
           <fieldset class="panel" data-panel="3">
-            <legend>Options complémentaires</legend>
+            <legend>Les sports qui l'intéressent</legend>
             <div class="options">
-              <label class="option option--check">
-                <input type="checkbox" name="option" value="Cours collectifs (10 séances)" data-price="120" />
-                <span class="option-body">
-                  <span class="option-top"><strong>Cours collectifs</strong><span class="option-price">+120 €</span></span>
-                  <span class="option-desc">10 séances encadrées, groupe de 4 joueurs max</span>
-                </span>
-              </label>
-              <label class="option option--check">
-                <input type="checkbox" name="option" value="Leçon individuelle (1h)" data-price="38" />
-                <span class="option-body">
-                  <span class="option-top"><strong>Leçon individuelle</strong><span class="option-price">+38 €</span></span>
-                  <span class="option-desc">Une séance en tête-à-tête avec un moniteur diplômé</span>
-                </span>
-              </label>
-              <label class="option option--check">
-                <input type="checkbox" name="option" value="Accès courts couverts prioritaire" data-price="60" />
-                <span class="option-body">
-                  <span class="option-top"><strong>Priorité courts couverts</strong><span class="option-price">+60 €</span></span>
-                  <span class="option-desc">Réservation prioritaire des 3 courts couverts en hiver</span>
-                </span>
-              </label>
+              <label class="option option--check"><input type="checkbox" name="sport" value="Football" /><span class="option-body"><span class="option-top"><strong>⚽ Football</strong></span></span></label>
+              <label class="option option--check"><input type="checkbox" name="sport" value="Basket" /><span class="option-body"><span class="option-top"><strong>🏀 Basket</strong></span></span></label>
+              <label class="option option--check"><input type="checkbox" name="sport" value="Tennis" /><span class="option-body"><span class="option-top"><strong>🎾 Tennis</strong></span></span></label>
+              <label class="option option--check"><input type="checkbox" name="sport" value="Volley" /><span class="option-body"><span class="option-top"><strong>🏐 Volley</strong></span></span></label>
+              <label class="option option--check"><input type="checkbox" name="sport" value="Ballon ovale" /><span class="option-body"><span class="option-top"><strong>🏉 Ballon ovale</strong></span></span></label>
+              <label class="option option--check"><input type="checkbox" name="sport" value="Baseball" /><span class="option-body"><span class="option-top"><strong>⚾ Baseball</strong></span></span></label>
             </div>
-
-            <label class="field-select">Mode de paiement
-              <select name="paiement">
-                <option value="En une fois">Paiement en une fois</option>
-                <option value="En 3 fois sans frais">En 3 fois sans frais</option>
-                <option value="Chèques vacances / Coupons sport">Chèques vacances / Coupons sport</option>
-              </select>
-            </label>
+            <p class="field-note">Facultatif : le multisport permet de tout essayer.</p>
 
             <label class="consent">
               <input type="checkbox" name="reglement" required />
-              <span>J'accepte le règlement intérieur du club et le traitement de mes données pour la gestion de l'adhésion.</span>
+              <span>J'accepte le règlement du club et le traitement de ces données pour la gestion de l'inscription.</span>
             </label>
 
             <div class="form-nav">
@@ -181,23 +138,19 @@
           <fieldset class="panel" data-panel="4">
             <legend>Récapitulatif</legend>
             <div class="recap" id="recap"><!-- rempli par JS --></div>
-            <div class="total-row">
-              <span>Total estimé</span>
-              <strong id="totalPrice">240 €</strong>
-            </div>
-            <p class="field-note">Le montant sera confirmé par le bureau selon ta situation (tarif famille, réductions, chèques sport…).</p>
+            <p class="field-note">En validant, ta messagerie s'ouvre avec la demande déjà rédigée : il ne reste qu'à l'envoyer au club.</p>
             <div class="form-nav">
               <button type="button" class="btn btn-ghost" data-prev>← Retour</button>
-              <button type="submit" class="btn btn-primary">Valider mon inscription</button>
+              <button type="submit" class="btn btn-primary">Envoyer ma demande</button>
             </div>
             <p class="form-feedback" id="signupFeedback" role="status"></p>
           </fieldset>
 
           <!-- Confirmation -->
           <div class="success" id="success" hidden>
-            <div class="success-ball">🎾</div>
-            <h2>Inscription envoyée !</h2>
-            <p id="successMsg">Merci, ta demande d'adhésion est bien enregistrée.</p>
+            <div class="success-ball">⚽</div>
+            <h2>Plus qu'une étape !</h2>
+            <p id="successMsg">Envoie l'email qui vient de s'ouvrir pour transmettre ta demande au club.</p>
             <a href="index.html" class="btn btn-primary">Retour à l'accueil</a>
           </div>
         </form>
@@ -207,7 +160,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>🎾 Tennis Club Cochlidren · depuis 1987</span>
+      <span>Coach Children · Club multisports enfants · depuis 2004</span>
       <span>© <span id="year"></span> — Tous droits réservés</span>
     </div>
   </footer>

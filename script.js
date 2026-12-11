@@ -109,7 +109,7 @@ function setupProgress() {
   onScroll();
 }
 
-// ---- Formulaire de contact (démo) ----
+// ---- Formulaire de contact (ouvre la messagerie vers le club) ----
 function setupContactForm() {
   const form = document.getElementById("contactForm");
   const feedback = document.getElementById("formFeedback");
@@ -130,7 +130,9 @@ function setupContactForm() {
       feedback.className = "form-feedback err";
       return;
     }
-    feedback.textContent = `Merci ${nom} ! Ton message a bien été pris en compte (démo).`;
+    const body = `${message}\n\n${nom}\n${email}`;
+    window.location.href = `mailto:contact@coachchildren.com?subject=${encodeURIComponent("Message de " + nom + " via le site")}&body=${encodeURIComponent(body)}`;
+    feedback.textContent = `Merci ${nom} ! Ta messagerie s'est ouverte avec ton message : il ne reste qu'à l'envoyer. Sinon, écris à contact@coachchildren.com.`;
     feedback.className = "form-feedback ok";
     form.reset();
   });
