@@ -163,6 +163,7 @@ h3 { font-size: 1.35rem; font-weight: 700; }
 .mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
 .mosaic figure:hover img { transform: scale(1.06); }
 .mosaic figcaption { position: absolute; left: .8rem; bottom: .8rem; background: rgba(255,255,255,.95); color: var(--navy); font-weight: 800; font-size: .88rem; padding: .35rem .8rem; border-radius: 999px; }
+.m-wide { grid-column: span 2; }
 .m1 { grid-column: span 2; grid-row: span 2; border-radius: 50% 50% var(--r) var(--r) / 40% 40% var(--r) var(--r); }
 
 /* Equipe */

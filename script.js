@@ -148,11 +148,11 @@ const SPORTS = {
     text: "Dribbles, tirs et jeux d'adresse : un sport rapide qui donne confiance et apprend à lever la tête.", skills: ["Adresse", "Coordination main-œil", "Vision du jeu"] },
   tennis: { tag: "Sport de raquette", name: "Tennis", img: "https://images.pexels.com/photos/8224727/pexels-photo-8224727.jpeg?auto=compress&cs=tinysrgb&w=900&h=700&fit=crop", fb: "img/galerie-tennis.jpg", alt: "Un jeune garçon joue au tennis sur un court",
     text: "Premiers échanges avec des balles et des raquettes adaptées à la taille des enfants.", skills: ["Placement", "Concentration", "Coup d'œil"] },
-  volley: { tag: "Sport collectif", name: "Volley", img: "img/galerie-volley.jpg", alt: "Illustration : un ballon de volley au-dessus du filet",
+  volley: { tag: "Sport collectif", name: "Volley", img: "https://images.pexels.com/photos/15149190/pexels-photo-15149190.jpeg?auto=compress&cs=tinysrgb&w=900&h=700&fit=crop", fb: "img/galerie-volley.jpg", alt: "Des enfants s'étirent en tenant des ballons de volley dans un gymnase",
     text: "Réflexes, placement et entraide autour du filet : personne ne gagne le point tout seul.", skills: ["Réflexes", "Entraide", "Placement"] },
-  ovale: { tag: "Sport collectif", name: "Ballon ovale", img: "img/galerie-ovale.jpg", alt: "Illustration : un ballon ovale sur la pelouse",
+  ovale: { tag: "Sport collectif", name: "Ballon ovale", img: "https://images.pexels.com/photos/31003855/pexels-photo-31003855.jpeg?auto=compress&cs=tinysrgb&w=900&h=700&fit=crop", fb: "img/galerie-ovale.jpg", alt: "Des enfants jouent au rugby sur une pelouse",
     text: "Courir, éviter, se faire des passes : des jeux d'équipe dynamiques.", skills: ["Vitesse", "Esquive", "Jeu collectif"] },
-  baseball: { tag: "Sport de frappe", name: "Baseball", img: "img/galerie-club.jpg", alt: "Illustration : le terrain du club",
+  baseball: { tag: "Sport de frappe", name: "Baseball", img: "https://images.pexels.com/photos/12833408/pexels-photo-12833408.jpeg?auto=compress&cs=tinysrgb&w=900&h=700&fit=crop", fb: "img/galerie-club.jpg", alt: "Un garçon avec un casque de baseball frappe la balle posée sur un tee",
     text: "Lancer, frapper, courir : un sport original pour travailler l'adresse et la réaction.", skills: ["Lancer", "Frappe", "Réaction"] },
 };
 function setupSports() {
