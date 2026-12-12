@@ -2,10 +2,14 @@
 const navToggle = document.getElementById("navToggle");
 const nav = document.getElementById("nav");
 if (navToggle && nav) {
-  navToggle.addEventListener("click", () => nav.classList.toggle("open"));
-  nav.querySelectorAll("a").forEach((a) =>
-    a.addEventListener("click", () => nav.classList.remove("open"))
-  );
+  const setOpen = (open) => {
+    nav.classList.toggle("open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+  };
+  navToggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+  nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
 }
 
 // ---- Année courante dans le footer ----
@@ -18,18 +22,16 @@ const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").mat
 function setupReveal() {
   if (prefersReduced) return;
   const selectors = [
-    ".section > .container > .eyebrow",
-    ".section h2",
-    ".two-col > div",
-    ".media-card",
-    ".card",
-    ".member",
-    ".news-item",
-    ".shot",
-    ".quote",
-    ".faq details",
-    ".price",
-    ".hours",
+    ".head",
+    ".why-card",
+    ".sport-panel",
+    ".timeline li",
+    ".mosaic figure",
+    ".club-grid > div",
+    ".faq-grid > div",
+    ".info-card",
+    ".cta-inner",
+    ".contact-grid > *",
   ];
   const nodes = [];
   document.querySelectorAll(selectors.join(",")).forEach((el) => {
@@ -138,7 +140,55 @@ function setupContactForm() {
   });
 }
 
+// ---- Sélecteur de sports ----
+const SPORTS = {
+  foot: { tag: "Sport collectif", name: "Football", img: "https://images.pexels.com/photos/8813572/pexels-photo-8813572.jpeg?auto=compress&cs=tinysrgb&w=900&h=700&fit=crop", fb: "img/galerie-football.jpg", alt: "Un enfant joue au football dans un parc",
+    text: "Conduite de balle, passes et petits matchs : on apprend à jouer ensemble et à se faire confiance.", skills: ["Coordination pied-ballon", "Jeu collectif", "Endurance"] },
+  basket: { tag: "Sport collectif", name: "Basket", img: "https://images.pexels.com/photos/8337470/pexels-photo-8337470.jpeg?auto=compress&cs=tinysrgb&w=900&h=700&fit=crop", fb: "img/galerie-basket.jpg", alt: "Des enfants jouent au basket",
+    text: "Dribbles, tirs et jeux d'adresse : un sport rapide qui donne confiance et apprend à lever la tête.", skills: ["Adresse", "Coordination main-œil", "Vision du jeu"] },
+  tennis: { tag: "Sport de raquette", name: "Tennis", img: "https://images.pexels.com/photos/8224727/pexels-photo-8224727.jpeg?auto=compress&cs=tinysrgb&w=900&h=700&fit=crop", fb: "img/galerie-tennis.jpg", alt: "Un jeune garçon joue au tennis sur un court",
+    text: "Premiers échanges avec des balles et des raquettes adaptées à la taille des enfants.", skills: ["Placement", "Concentration", "Coup d'œil"] },
+  volley: { tag: "Sport collectif", name: "Volley", img: "img/galerie-volley.jpg", alt: "Illustration : un ballon de volley au-dessus du filet",
+    text: "Réflexes, placement et entraide autour du filet : personne ne gagne le point tout seul.", skills: ["Réflexes", "Entraide", "Placement"] },
+  ovale: { tag: "Sport collectif", name: "Ballon ovale", img: "img/galerie-ovale.jpg", alt: "Illustration : un ballon ovale sur la pelouse",
+    text: "Courir, éviter, se faire des passes : des jeux d'équipe dynamiques.", skills: ["Vitesse", "Esquive", "Jeu collectif"] },
+  baseball: { tag: "Sport de frappe", name: "Baseball", img: "img/galerie-club.jpg", alt: "Illustration : le terrain du club",
+    text: "Lancer, frapper, courir : un sport original pour travailler l'adresse et la réaction.", skills: ["Lancer", "Frappe", "Réaction"] },
+};
+function setupSports() {
+  const btns = document.querySelectorAll(".sport-btn");
+  const img = document.getElementById("sportImg");
+  if (!btns.length || !img) return;
+  const show = (key) => {
+    const s = SPORTS[key]; if (!s) return;
+    btns.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.sport === key)));
+    document.getElementById("sportTag").textContent = s.tag;
+    document.getElementById("sportName").textContent = s.name;
+    document.getElementById("sportText").textContent = s.text;
+    const ul = document.getElementById("sportSkills");
+    ul.replaceChildren(...s.skills.map((k) => Object.assign(document.createElement("li"), { textContent: k })));
+    img.classList.add("swap");
+    setTimeout(() => {
+      img.onerror = s.fb ? () => { img.onerror = null; img.src = s.fb; } : null;
+      img.src = s.img; img.alt = s.alt;
+      img.classList.remove("swap");
+    }, prefersReduced ? 0 : 200);
+  };
+  btns.forEach((b) => b.addEventListener("click", () => show(b.dataset.sport)));
+  // Flèches gauche / droite entre les onglets
+  const list = [...btns];
+  list.forEach((b, i) => b.addEventListener("keydown", (e) => {
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!d) return;
+    const n = list[(i + d + list.length) % list.length];
+    n.focus(); show(n.dataset.sport);
+  }));
+  // Précharger les photos
+  Object.values(SPORTS).forEach((s) => { const i = new Image(); i.src = s.img; });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  setupSports();
   setupReveal();
   setupCounters();
   setupProgress();

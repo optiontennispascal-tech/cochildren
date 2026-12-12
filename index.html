@@ -4,235 +4,282 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Coach Children — Club multisports pour enfants depuis 2004</title>
-  <meta name="description" content="Coach Children, club multisports pour enfants créé en 2004 : découvrir plusieurs sports, bouger, progresser et grandir ensemble." />
+  <meta name="description" content="Coach Children, club multisports pour enfants créé en 2004 : football, basket, tennis, volley, ballon ovale, baseball. Découvrir, bouger, progresser et grandir ensemble." />
   <link rel="canonical" href="https://coachchildren.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Coach Children" />
   <meta property="og:url" content="https://coachchildren.com/" />
   <meta property="og:title" content="Coach Children — Club multisports pour enfants depuis 2004" />
-  <meta property="og:description" content="Coach Children, club multisports pour enfants créé en 2004 : découvrir plusieurs sports, bouger, progresser et grandir ensemble." />
+  <meta property="og:description" content="Un club, six sports, et chaque enfant trouve le sien. Coach Children, club multisports enfants depuis 2004." />
   <meta property="og:image" content="https://coachchildren.com/logo.jpg" />
   <meta property="og:locale" content="fr_FR" />
+  <meta name="theme-color" content="#26297a" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SportsClub","name":"Coach Children","url":"https://coachchildren.com/","logo":"https://coachchildren.com/logo.jpg","email":"contact@coachchildren.com","foundingDate":"2004","description":"Club multisports pour enfants créé en 2004."}
+  </script>
 </head>
 <body>
+  <a class="skip" href="#main">Aller au contenu</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand">
-        <img src="logo.jpg" alt="" class="brand-logo" width="44" height="44" />
-        <span>Coach <strong>Children</strong></span>
+        <img src="logo.jpg" alt="" class="brand-logo" width="48" height="48" />
+        <span class="brand-name">Coach <strong>Children</strong></span>
       </a>
-      <nav class="nav" id="nav">
+      <nav class="nav" id="nav" aria-label="Navigation principale">
         <a href="#club">Le club</a>
-        <a href="#activites">Activités</a>
+        <a href="#activites">Les sports</a>
+        <a href="#seance">Une séance</a>
         <a href="#equipe">L'équipe</a>
-        <a href="#infos">Infos pratiques</a>
+        <a href="#faq">Questions</a>
         <a href="#contact">Contact</a>
         <a href="inscription.html" class="nav-cta">Inscrire mon enfant</a>
       </nav>
-      <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu">☰</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- HERO -->
     <section class="hero">
-      <div class="hero-bg" aria-hidden="true">
-        <span class="blob blob-1"></span>
-        <span class="blob blob-2"></span>
-        <span class="hero-ball hero-ball-1">⚽</span>
-        <span class="hero-ball hero-ball-2">🏀</span>
-      </div>
       <div class="container hero-inner">
-        <p class="badge">⭐ Club multisports enfants · depuis 2004</p>
-        <h1>Bouger, découvrir, grandir<br /><span class="grad">plein de sports, un seul club</span></h1>
-        <p class="hero-sub">
-          Depuis 2004, Coach Children fait découvrir le sport aux enfants sous toutes ses formes.
-          Ici, on essaie, on s'amuse, on progresse et on apprend à jouer ensemble.
-        </p>
-        <div class="hero-actions">
-          <a href="inscription.html" class="btn btn-primary">Inscrire mon enfant</a>
-          <a href="#activites" class="btn btn-ghost">Découvrir les activités</a>
-        </div>
-        <img src="https://images.pexels.com/photos/8223954/pexels-photo-8223954.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600&amp;h=700&amp;fit=crop" onerror="this.onerror=null;this.src='img/bandeau-sports.jpg'" alt="Un jeune garçon tient sa raquette sur un court de tennis, prêt à jouer" class="hero-banner" width="1600" height="520" />
-      </div>
-    </section>
-
-    <!-- CHIFFRES -->
-    <section class="stats">
-      <div class="container stats-grid">
-        <div class="stat"><span class="stat-num">2004</span><span class="stat-label">année de création</span></div>
-        <div class="stat"><span class="stat-num">Multi</span><span class="stat-label">sports à découvrir</span></div>
-        <div class="stat"><span class="stat-num">100 %</span><span class="stat-label">pensé pour les enfants</span></div>
-        <div class="stat"><span class="stat-num">1</span><span class="stat-label">club pour tout essayer</span></div>
-      </div>
-    </section>
-
-    <!-- LE CLUB -->
-    <section class="section" id="club">
-      <div class="container two-col">
-        <div>
-          <p class="eyebrow">Le club</p>
-          <h2>Un club où chaque enfant trouve son sport</h2>
-          <p>
-            Créé en 2004, <strong>Coach Children</strong> est un club multisports dédié aux enfants.
-            Plutôt que de choisir un seul sport trop tôt, les enfants en essaient plusieurs :
-            ils développent leur motricité, gagnent en confiance et découvrent ce qu'ils aiment vraiment.
+        <div class="hero-text">
+          <p class="sticker">Club multisports enfants · depuis 2004</p>
+          <h1>Six sports,<br />un club,<br /><span class="hl">ton sport à toi.</span></h1>
+          <p class="hero-sub">
+            Chez Coach Children, les enfants n'ont pas à choisir trop tôt : ils essaient le foot, le basket, le tennis
+            et bien d'autres, ils s'amusent et découvrent ce qu'ils aiment vraiment.
           </p>
-          <p>
-            Notre priorité : le plaisir de jouer, le respect des autres et l'esprit d'équipe.
-          </p>
-          <ul class="checklist">
-            <li>Une découverte de nombreux sports, collectifs et de raquette</li>
-            <li>Des séances ludiques adaptées à l'âge de chacun</li>
-            <li>Un apprentissage du fair-play et du jeu en équipe</li>
-            <li>Un encadrement attentif et bienveillant</li>
+          <div class="hero-actions">
+            <a href="inscription.html" class="btn btn-yellow">Inscrire mon enfant</a>
+            <a href="#activites" class="btn btn-line">Voir les sports</a>
+          </div>
+          <ul class="hero-points">
+            <li><span>✓</span> Débutants bienvenus</li>
+            <li><span>✓</span> Séances adaptées à l'âge</li>
+            <li><span>✓</span> Esprit d'équipe</li>
           </ul>
         </div>
-        <div class="media-card">
-          <img src="logo.jpg" alt="Logo Coach Children, club multisports enfants créé en 2004" class="club-logo" width="420" height="418" />
+
+        <div class="hero-visual">
+          <div class="ring">
+            <img src="https://images.pexels.com/photos/8223954/pexels-photo-8223954.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=900&amp;fit=crop" onerror="this.onerror=null;this.src='img/galerie-tennis.jpg'" alt="Un jeune garçon tient sa raquette sur un court, prêt à jouer" width="900" height="900" />
+          </div>
+          <span class="orbit o1" aria-hidden="true">⚽</span>
+          <span class="orbit o2" aria-hidden="true">🏀</span>
+          <span class="orbit o3" aria-hidden="true">🎾</span>
+          <span class="orbit o4" aria-hidden="true">🏐</span>
+          <div class="since" aria-hidden="true"><b>2004</b><span>depuis</span></div>
+        </div>
+      </div>
+      <svg class="hero-curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 60 Q720 -40 1440 60 L1440 120 Z" fill="#3f9a52"/><path d="M0 64 Q720 -34 1440 64" fill="none" stroke="#e4ea5c" stroke-width="10"/></svg>
+    </section>
+
+    <!-- BANDEAU SPORTS -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>⚽ Football</span><span>🏀 Basket</span><span>🎾 Tennis</span><span>🏐 Volley</span><span>🏉 Ballon ovale</span><span>⚾ Baseball</span>
+        <span>⚽ Football</span><span>🏀 Basket</span><span>🎾 Tennis</span><span>🏐 Volley</span><span>🏉 Ballon ovale</span><span>⚾ Baseball</span>
+      </div>
+    </div>
+
+    <!-- POURQUOI LE MULTISPORT -->
+    <section class="section" id="club">
+      <div class="container">
+        <div class="head">
+          <p class="eyebrow">Le club</p>
+          <h2>Pourquoi le multisport&nbsp;?</h2>
+          <p class="lead">Créé en 2004, Coach Children est un club pensé pour les enfants. Plutôt qu'un seul sport,
+            on leur en fait découvrir plusieurs : c'est meilleur pour le corps, pour la confiance et pour l'envie de revenir.</p>
+        </div>
+        <div class="why">
+          <article class="why-card c-green">
+            <span class="why-num">1</span>
+            <h3>Un corps qui sait tout faire</h3>
+            <p>Courir, lancer, frapper, sauter, attraper : chaque sport travaille autre chose. Résultat, une motricité plus complète.</p>
+          </article>
+          <article class="why-card c-yellow">
+            <span class="why-num">2</span>
+            <h3>De la confiance en soi</h3>
+            <p>Chaque enfant finit par trouver le sport où il brille. Et ça change tout pour le reste.</p>
+          </article>
+          <article class="why-card c-navy">
+            <span class="why-num">3</span>
+            <h3>Le plaisir avant tout</h3>
+            <p>On varie, on joue, on ne s'ennuie pas. L'envie de bouger reste intacte, saison après saison.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ACTIVITES -->
-    <section class="section section--alt" id="activites">
+    <!-- SPORTS (interactif) -->
+    <section class="section section--soft" id="activites">
       <div class="container">
-        <p class="eyebrow center">Activités</p>
-        <h2 class="center">Un programme varié pour tout essayer</h2>
-        <div class="cards cards--3">
-          <article class="card">
-            <div class="card-icon">⚽</div>
-            <h3>Football</h3>
-            <p>Conduite de balle, passes et petits matchs pour apprendre à jouer collectif.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">🏀</div>
-            <h3>Basket</h3>
-            <p>Dribbles, tirs et jeux d'adresse pour gagner en coordination.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">🎾</div>
-            <h3>Tennis</h3>
-            <p>Premiers échanges avec un matériel adapté à la taille des enfants.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">🏐</div>
-            <h3>Volley</h3>
-            <p>Réflexes, placement et entraide autour du filet.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">🏉</div>
-            <h3>Ballon ovale</h3>
-            <p>Courir, éviter, se faire des passes : des jeux d'équipe dynamiques.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">⚾</div>
-            <h3>Baseball</h3>
-            <p>Lancer, frapper, courir : un sport original pour travailler l'adresse.</p>
-          </article>
+        <div class="head">
+          <p class="eyebrow">Les sports</p>
+          <h2>Choisis un ballon&nbsp;!</h2>
+          <p class="lead">Clique sur un sport pour voir ce que les enfants y apprennent.</p>
         </div>
-        <p class="note center">Le programme peut varier selon les groupes et les périodes de l'année.</p>
+
+        <div class="sports" role="tablist" aria-label="Sports pratiqués">
+          <button class="sport-btn" role="tab" aria-selected="true" aria-controls="sportPanel" data-sport="foot"><span class="ball">⚽</span>Football</button>
+          <button class="sport-btn" role="tab" aria-selected="false" aria-controls="sportPanel" data-sport="basket"><span class="ball">🏀</span>Basket</button>
+          <button class="sport-btn" role="tab" aria-selected="false" aria-controls="sportPanel" data-sport="tennis"><span class="ball">🎾</span>Tennis</button>
+          <button class="sport-btn" role="tab" aria-selected="false" aria-controls="sportPanel" data-sport="volley"><span class="ball">🏐</span>Volley</button>
+          <button class="sport-btn" role="tab" aria-selected="false" aria-controls="sportPanel" data-sport="ovale"><span class="ball">🏉</span>Ballon ovale</button>
+          <button class="sport-btn" role="tab" aria-selected="false" aria-controls="sportPanel" data-sport="baseball"><span class="ball">⚾</span>Baseball</button>
+        </div>
+
+        <div class="sport-panel" id="sportPanel" role="tabpanel" aria-live="polite">
+          <div class="sport-photo"><img id="sportImg" src="https://images.pexels.com/photos/8813572/pexels-photo-8813572.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=700&amp;fit=crop" alt="Un enfant joue au football dans un parc" width="900" height="700" /></div>
+          <div class="sport-info">
+            <p class="sport-tag" id="sportTag">Sport collectif</p>
+            <h3 id="sportName">Football</h3>
+            <p id="sportText">Conduite de balle, passes et petits matchs : on apprend à jouer ensemble et à se faire confiance.</p>
+            <p class="skills-title">Ce qu'on travaille</p>
+            <ul class="skills" id="sportSkills"><li>Coordination pied-ballon</li><li>Jeu collectif</li><li>Endurance</li></ul>
+          </div>
+        </div>
+        <p class="note">Le programme peut varier selon les groupes et les périodes de l'année.</p>
       </div>
     </section>
 
-    <!-- EQUIPE -->
-    <section class="section" id="equipe">
+    <!-- UNE SEANCE -->
+    <section class="section" id="seance">
       <div class="container">
-        <p class="eyebrow center">L'équipe</p>
-        <h2 class="center">Les personnes qui font vivre le club</h2>
-        <div class="team team--single">
-          <article class="member">
-            <div class="avatar" style="--c1:#2b2f7a;--c2:#459a55">FB</div>
-            <h3>Frantz Boussaton</h3>
-            <p class="role">Président</p>
-            <p>À la tête de Coach Children, il veille à ce que chaque enfant trouve sa place au club.</p>
-          </article>
+        <div class="head">
+          <p class="eyebrow">Une séance</p>
+          <h2>Comment ça se passe&nbsp;?</h2>
+          <p class="lead">Une séance type, du coup de sifflet à la sortie.</p>
         </div>
+        <ol class="timeline">
+          <li><span class="t-ico">🤸</span><h3>Échauffement en jeu</h3><p>On se met en route avec des jeux de course et d'adresse.</p></li>
+          <li><span class="t-ico">🎯</span><h3>Atelier technique</h3><p>Un geste du sport du jour, expliqué simplement et répété en s'amusant.</p></li>
+          <li><span class="t-ico">🏆</span><h3>Le match</h3><p>Petites équipes, tout le monde joue et touche la balle.</p></li>
+          <li><span class="t-ico">🤝</span><h3>Retour au calme</h3><p>On s'étire, on se dit ce qui était bien, et à la prochaine&nbsp;!</p></li>
+        </ol>
       </div>
     </section>
 
     <!-- GALERIE -->
-    <section class="section section--alt" id="galerie">
+    <section class="section section--navy" id="galerie">
       <div class="container">
-        <p class="eyebrow center">En images</p>
-        <h2 class="center">L'ambiance du club</h2>
-        <div class="gallery">
-          <figure class="shot shot--img"><img src="https://images.pexels.com/photos/8223959/pexels-photo-8223959.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=600&amp;fit=crop" onerror="this.onerror=null;this.src='img/galerie-tennis.jpg'" alt="Une fillette souriante tient sa raquette et une balle sur un court de tennis" width="800" height="600" loading="lazy" /><figcaption>🎾 Tennis</figcaption></figure>
-          <figure class="shot shot--img"><img src="https://images.pexels.com/photos/8224727/pexels-photo-8224727.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=600&amp;fit=crop" onerror="this.onerror=null;this.src='img/galerie-tennis.jpg'" alt="Un jeune garçon joue au tennis sur un court extérieur" width="800" height="600" loading="lazy" /><figcaption>🎾 Cours de tennis</figcaption></figure>
-          <figure class="shot shot--img"><img src="https://images.pexels.com/photos/8223924/pexels-photo-8223924.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=600&amp;fit=crop" onerror="this.onerror=null;this.src='img/galerie-tennis.jpg'" alt="Une fillette en tenue de sport près du filet de tennis" width="800" height="600" loading="lazy" /><figcaption>🎾 Au filet</figcaption></figure>
-          <figure class="shot shot--img"><img src="https://images.pexels.com/photos/8224766/pexels-photo-8224766.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=600&amp;fit=crop" onerror="this.onerror=null;this.src='img/galerie-tennis.jpg'" alt="Une fillette frappe la balle de tennis" width="800" height="600" loading="lazy" /><figcaption>🎾 Match</figcaption></figure>
-          <figure class="shot shot--img"><img src="https://images.pexels.com/photos/8337470/pexels-photo-8337470.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=600&amp;fit=crop" onerror="this.onerror=null;this.src='img/galerie-basket.jpg'" alt="Des enfants jouent au basket" width="800" height="600" loading="lazy" /><figcaption>🏀 Basket</figcaption></figure>
-          <figure class="shot shot--img"><img src="https://images.pexels.com/photos/8813572/pexels-photo-8813572.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=600&amp;fit=crop" onerror="this.onerror=null;this.src='img/galerie-football.jpg'" alt="Un enfant joue au football dans un parc" width="800" height="600" loading="lazy" /><figcaption>⚽ Football</figcaption></figure>
+        <div class="head head--light">
+          <p class="eyebrow">En images</p>
+          <h2>L'ambiance du club</h2>
         </div>
-        <p class="note center">Photos libres de droit : <a href="https://www.pexels.com" rel="noopener">Pexels</a> (RDNE Stock project et autres) — en attendant les photos du club.</p>
+        <div class="mosaic">
+          <figure class="m1"><img src="https://images.pexels.com/photos/8223959/pexels-photo-8223959.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=900&amp;fit=crop" onerror="this.onerror=null;this.src='img/galerie-tennis.jpg'" alt="Une fillette souriante tient sa raquette et une balle sur un court" loading="lazy" width="900" height="900" /><figcaption>🎾 Le sourire du premier échange</figcaption></figure>
+          <figure class="m2"><img src="https://images.pexels.com/photos/8337470/pexels-photo-8337470.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=600&amp;fit=crop" onerror="this.onerror=null;this.src='img/galerie-basket.jpg'" alt="Des enfants jouent au basket" loading="lazy" width="800" height="600" /><figcaption>🏀 Basket</figcaption></figure>
+          <figure class="m3"><img src="https://images.pexels.com/photos/8224766/pexels-photo-8224766.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=600&amp;fit=crop" onerror="this.onerror=null;this.src='img/galerie-tennis.jpg'" alt="Une fillette frappe la balle de tennis" loading="lazy" width="800" height="600" /><figcaption>🎾 Tennis</figcaption></figure>
+          <figure class="m4"><img src="https://images.pexels.com/photos/8813572/pexels-photo-8813572.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=600&amp;fit=crop" onerror="this.onerror=null;this.src='img/galerie-football.jpg'" alt="Un enfant joue au football dans un parc" loading="lazy" width="800" height="600" /><figcaption>⚽ Football</figcaption></figure>
+          <figure class="m5"><img src="https://images.pexels.com/photos/8223924/pexels-photo-8223924.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=600&amp;fit=crop" onerror="this.onerror=null;this.src='img/galerie-tennis.jpg'" alt="Une fillette près du filet de tennis" loading="lazy" width="800" height="600" /><figcaption>🎾 Au filet</figcaption></figure>
+        </div>
+        <p class="note note--light">Photos libres de droit (<a href="https://www.pexels.com" rel="noopener">Pexels</a>), en attendant les photos du club.</p>
       </div>
     </section>
 
-    <!-- INFOS PRATIQUES -->
-    <section class="section" id="infos">
-      <div class="container narrow">
-        <p class="eyebrow center">Infos pratiques</p>
-        <h2 class="center">Lieux, horaires et tarifs</h2>
-        <p class="center lead">
-          Les groupes, les créneaux et les tarifs dépendent de l'âge de l'enfant et de la saison.
-          Écris-nous à <a href="mailto:contact@coachchildren.com">contact@coachchildren.com</a> :
-          on te répond avec toutes les informations.
-        </p>
+    <!-- EQUIPE / VALEURS -->
+    <section class="section" id="equipe">
+      <div class="container club-grid">
+        <div class="club-logo-card">
+          <img src="logo.jpg" alt="Logo Coach Children, club multisports enfants créé en 2004" width="420" height="418" loading="lazy" />
+        </div>
+        <div>
+          <p class="eyebrow">L'équipe</p>
+          <h2>Un club qui fait grandir</h2>
+          <div class="president">
+            <span class="avatar">FB</span>
+            <div>
+              <h3>Frantz Boussaton</h3>
+              <p class="role">Président</p>
+              <p>À la tête de Coach Children, il veille à ce que chaque enfant trouve sa place au club.</p>
+            </div>
+          </div>
+          <ul class="values">
+            <li><b>Plaisir</b><span>On vient d'abord pour jouer.</span></li>
+            <li><b>Respect</b><span>Des copains, des coachs, des règles.</span></li>
+            <li><b>Équipe</b><span>On gagne et on perd ensemble.</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="section section--alt" id="faq">
-      <div class="container narrow">
-        <p class="eyebrow center">Questions fréquentes</p>
-        <h2 class="center">On vous répond</h2>
-        <div class="faq">
-          <details>
-            <summary>Mon enfant doit-il déjà pratiquer un sport ?</summary>
-            <p>Pas du tout ! Le multisport est justement fait pour découvrir. Les séances s'adaptent au niveau et à l'âge de chacun.</p>
-          </details>
-          <details>
-            <summary>Pourquoi le multisport plutôt qu'un seul sport ?</summary>
-            <p>Essayer plusieurs sports développe une motricité plus complète, entretient la motivation et aide l'enfant à découvrir ce qu'il aime avant de se spécialiser.</p>
-          </details>
-          <details>
-            <summary>Comment inscrire mon enfant ?</summary>
-            <p>Remplis le formulaire d'inscription en ligne : le club te recontacte pour confirmer le groupe, le créneau et les modalités.</p>
-          </details>
+    <!-- FAQ + INFOS -->
+    <section class="section section--soft" id="faq">
+      <div class="container faq-grid">
+        <div>
+          <p class="eyebrow">Questions</p>
+          <h2>Les parents nous demandent souvent</h2>
+          <div class="faq">
+            <details open>
+              <summary>Mon enfant doit-il déjà faire du sport&nbsp;?</summary>
+              <p>Pas du tout&nbsp;! Le multisport est fait pour découvrir. Les séances s'adaptent au niveau et à l'âge de chacun.</p>
+            </details>
+            <details>
+              <summary>Pourquoi plusieurs sports plutôt qu'un seul&nbsp;?</summary>
+              <p>Essayer plusieurs sports développe une motricité plus complète, garde la motivation intacte et aide l'enfant à trouver ce qu'il aime avant de se spécialiser.</p>
+            </details>
+            <details>
+              <summary>Que doit-il apporter&nbsp;?</summary>
+              <p>Une tenue de sport, des baskets propres et une gourde. Le matériel des activités est adapté à la taille des enfants.</p>
+            </details>
+            <details>
+              <summary>Comment l'inscrire&nbsp;?</summary>
+              <p>Remplis le <a href="inscription.html">formulaire d'inscription en ligne</a> : le club te recontacte pour confirmer le groupe, le créneau et les modalités.</p>
+            </details>
+          </div>
         </div>
+        <aside class="info-card" id="infos">
+          <span class="info-ico" aria-hidden="true">📍</span>
+          <h3>Lieux, horaires et tarifs</h3>
+          <p>Ils dépendent de l'âge de l'enfant et de la saison. Écris-nous, on te répond avec toutes les infos pour ton enfant.</p>
+          <a class="btn btn-navy" href="mailto:contact@coachchildren.com">contact@coachchildren.com</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <svg class="cta-seam" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 196 Q720 110 1460 196" fill="none" stroke="#e4ea5c" stroke-width="10"/><path d="M-20 4 Q720 90 1460 4" fill="none" stroke="#e4ea5c" stroke-width="10"/></svg>
+      <div class="container cta-inner">
+        <h2>Prêt à essayer&nbsp;?</h2>
+        <p>Quelques minutes pour remplir la demande, et le club te recontacte.</p>
+        <a href="inscription.html" class="btn btn-yellow btn-big">Inscrire mon enfant</a>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section class="section" id="contact">
-      <div class="container two-col">
+      <div class="container contact-grid">
         <div>
           <p class="eyebrow">Contact</p>
-          <h2>Une question ? Écris-nous</h2>
-          <p>Pour une inscription, un renseignement sur les activités ou les créneaux, on sera ravis de te répondre.</p>
+          <h2>Une question&nbsp;? Écris-nous</h2>
+          <p>Pour une inscription, un renseignement sur les sports ou les créneaux, on sera ravis de te répondre.</p>
           <ul class="contact-list">
-            <li>✉️ <a href="mailto:contact@coachchildren.com">contact@coachchildren.com</a></li>
-            <li>👤 <span>Président : Frantz Boussaton</span></li>
+            <li><span aria-hidden="true">✉️</span><a href="mailto:contact@coachchildren.com">contact@coachchildren.com</a></li>
+            <li><span aria-hidden="true">👤</span>Président : Frantz Boussaton</li>
           </ul>
         </div>
         <form class="contact-form" id="contactForm" novalidate>
           <label>Nom
-            <input type="text" name="nom" required placeholder="Ton nom" />
+            <input type="text" name="nom" required autocomplete="name" placeholder="Ton nom" />
           </label>
           <label>Email
-            <input type="email" name="email" required placeholder="toi@exemple.fr" />
+            <input type="email" name="email" required autocomplete="email" placeholder="toi@exemple.fr" />
           </label>
           <label>Message
-            <textarea name="message" rows="4" required placeholder="Bonjour, je souhaite..."></textarea>
+            <textarea name="message" rows="4" required placeholder="Bonjour, je souhaite…"></textarea>
           </label>
-          <button type="submit" class="btn btn-primary">Envoyer</button>
+          <button type="submit" class="btn btn-navy">Envoyer</button>
           <p class="form-feedback" id="formFeedback" role="status"></p>
         </form>
       </div>
@@ -241,8 +288,9 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Coach Children · Club multisports enfants · depuis 2004</span>
-      <span>© <span id="year"></span> — Tous droits réservés</span>
+      <a href="#top" class="brand brand--light"><img src="logo.jpg" alt="" class="brand-logo" width="40" height="40" /><span class="brand-name">Coach <strong>Children</strong></span></a>
+      <span>Club multisports enfants · depuis 2004</span>
+      <span>© <span id="year"></span> · <a href="mailto:contact@coachchildren.com">contact@coachchildren.com</a></span>
     </div>
   </footer>
 
