@@ -23,7 +23,8 @@ function setupReveal() {
   if (prefersReduced) return;
   const selectors = [
     ".head",
-    ".why-card",
+    ".why-item",
+    ".facts li",
     ".sport-panel",
     ".timeline li",
     ".mosaic figure",
@@ -134,7 +135,7 @@ function setupContactForm() {
     }
     const body = `${message}\n\n${nom}\n${email}`;
     window.location.href = `mailto:contact@coachchildren.com?subject=${encodeURIComponent("Message de " + nom + " via le site")}&body=${encodeURIComponent(body)}`;
-    feedback.textContent = `Merci ${nom} ! Ta messagerie s'est ouverte avec ton message : il ne reste qu'à l'envoyer. Sinon, écris à contact@coachchildren.com.`;
+    feedback.textContent = `Merci ${nom} ! Votre messagerie s'est ouverte avec votre message : il ne reste qu'à l'envoyer. Sinon, écrivez à contact@coachchildren.com.`;
     feedback.className = "form-feedback ok";
     form.reset();
   });
@@ -161,11 +162,7 @@ function setupSports() {
   if (!btns.length || !img) return;
   const show = (key) => {
     const s = SPORTS[key]; if (!s) return;
-    btns.forEach((b) => {
-      const on = b.dataset.sport === key;
-      b.setAttribute("aria-selected", String(on));
-      if (on) document.getElementById("sportPanel").style.setProperty("--sc", b.style.getPropertyValue("--sc"));
-    });
+    btns.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.sport === key)));
     document.getElementById("sportTag").textContent = s.tag;
     document.getElementById("sportName").textContent = s.name;
     document.getElementById("sportText").textContent = s.text;

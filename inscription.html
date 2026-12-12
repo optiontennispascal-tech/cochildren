@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -26,14 +26,15 @@
     <div class="container header-inner">
       <a href="index.html" class="brand">
         <img src="logo.jpg" alt="" class="brand-logo" width="44" height="44" />
-        <span class="brand-name">Coach <strong>Children</strong></span>
+        <span class="brand-name">Coach Children<small>Club multisports enfants</small></span>
       </a>
       <nav class="nav" id="nav">
         <a href="index.html#club">Le club</a>
         <a href="index.html#activites">Les sports</a>
         <a href="index.html#equipe">L'équipe</a>
-        <a href="index.html#faq">Questions</a>
+        <a href="index.html#faq">FAQ</a>
         <a href="index.html#contact">Contact</a>
+        <a href="inscription.html" class="nav-cta" aria-current="page">Inscription</a>
       </nav>
       <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>
@@ -46,9 +47,9 @@
         <span class="blob blob-2"></span>
       </div>
       <div class="container page-head-inner">
-        <p class="badge">⭐ Club multisports enfants</p>
-        <h1>Inscris ton enfant en quelques minutes</h1>
-        <p class="hero-sub">Remplis cette demande d'inscription. Le club te recontacte pour confirmer le groupe, le créneau et les modalités.</p>
+        <p class="badge">Club multisports enfants</p>
+        <h1>Inscrivez votre enfant en quelques minutes</h1>
+        <p class="hero-sub">Remplissez cette demande d'inscription. Le club vous recontacte pour confirmer le groupe, le créneau et les modalités.</p>
       </div>
     </section>
 
@@ -99,7 +100,7 @@
               </label>
             </div>
             <label>Email *
-              <input type="email" name="email" required autocomplete="email" placeholder="toi@exemple.fr" />
+              <input type="email" name="email" required autocomplete="email" placeholder="vous@exemple.fr" />
             </label>
             <label>Adresse postale
               <input type="text" name="adresse" autocomplete="street-address" placeholder="N°, rue, code postal, ville" />
@@ -114,12 +115,12 @@
           <fieldset class="panel" data-panel="3">
             <legend>Les sports qui l'intéressent</legend>
             <div class="options">
-              <label class="option option--check"><input type="checkbox" name="sport" value="Football" /><span class="option-body"><span class="option-top"><strong>⚽ Football</strong></span></span></label>
-              <label class="option option--check"><input type="checkbox" name="sport" value="Basket" /><span class="option-body"><span class="option-top"><strong>🏀 Basket</strong></span></span></label>
-              <label class="option option--check"><input type="checkbox" name="sport" value="Tennis" /><span class="option-body"><span class="option-top"><strong>🎾 Tennis</strong></span></span></label>
-              <label class="option option--check"><input type="checkbox" name="sport" value="Volley" /><span class="option-body"><span class="option-top"><strong>🏐 Volley</strong></span></span></label>
-              <label class="option option--check"><input type="checkbox" name="sport" value="Ballon ovale" /><span class="option-body"><span class="option-top"><strong>🏉 Ballon ovale</strong></span></span></label>
-              <label class="option option--check"><input type="checkbox" name="sport" value="Baseball" /><span class="option-body"><span class="option-top"><strong>⚾ Baseball</strong></span></span></label>
+              <label class="option option--check"><input type="checkbox" name="sport" value="Football" /><span class="option-body"><span class="option-top"><strong>Football</strong></span></span></label>
+              <label class="option option--check"><input type="checkbox" name="sport" value="Basket" /><span class="option-body"><span class="option-top"><strong>Basket</strong></span></span></label>
+              <label class="option option--check"><input type="checkbox" name="sport" value="Tennis" /><span class="option-body"><span class="option-top"><strong>Tennis</strong></span></span></label>
+              <label class="option option--check"><input type="checkbox" name="sport" value="Volley" /><span class="option-body"><span class="option-top"><strong>Volley</strong></span></span></label>
+              <label class="option option--check"><input type="checkbox" name="sport" value="Ballon ovale" /><span class="option-body"><span class="option-top"><strong>Ballon ovale</strong></span></span></label>
+              <label class="option option--check"><input type="checkbox" name="sport" value="Baseball" /><span class="option-body"><span class="option-top"><strong>Baseball</strong></span></span></label>
             </div>
             <p class="field-note">Facultatif : le multisport permet de tout essayer.</p>
 
@@ -138,7 +139,7 @@
           <fieldset class="panel" data-panel="4">
             <legend>Récapitulatif</legend>
             <div class="recap" id="recap"><!-- rempli par JS --></div>
-            <p class="field-note">En validant, ta messagerie s'ouvre avec la demande déjà rédigée : il ne reste qu'à l'envoyer au club.</p>
+            <p class="field-note">En validant, votre messagerie s'ouvre avec la demande déjà rédigée : il ne reste qu'à l'envoyer au club.</p>
             <div class="form-nav">
               <button type="button" class="btn btn-ghost" data-prev>← Retour</button>
               <button type="submit" class="btn btn-primary">Envoyer ma demande</button>
@@ -148,9 +149,9 @@
 
           <!-- Confirmation -->
           <div class="success" id="success" hidden>
-            <div class="success-ball">⚽</div>
+            <div class="success-ball" aria-hidden="true">✓</div>
             <h2>Plus qu'une étape !</h2>
-            <p id="successMsg">Envoie l'email qui vient de s'ouvrir pour transmettre ta demande au club.</p>
+            <p id="successMsg">Envoyez l'email qui vient de s'ouvrir pour transmettre votre demande au club.</p>
             <a href="index.html" class="btn btn-primary">Retour à l'accueil</a>
           </div>
         </form>

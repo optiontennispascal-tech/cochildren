@@ -100,8 +100,8 @@
       lines(v).map(([l, val]) => `${l} : ${val}`).join("\n") + "\n\nMerci !";
     window.location.href = `mailto:${CLUB_EMAIL}?subject=${encodeURIComponent("Demande d'inscription – " + v.enfant)}&body=${encodeURIComponent(body)}`;
     document.getElementById("successMsg").textContent =
-      `Ta messagerie s'est ouverte avec la demande d'inscription de ${v.prenom || "ton enfant"} déjà rédigée : envoie-la pour la transmettre au club. ` +
-      `Si rien ne s'est ouvert, écris directement à ${CLUB_EMAIL}.`;
+      `Votre messagerie s'est ouverte avec la demande d'inscription de ${v.prenom || "votre enfant"} déjà rédigée : envoyez-la pour la transmettre au club. ` +
+      `Si rien ne s'est ouvert, écrivez directement à ${CLUB_EMAIL}.`;
     form.querySelectorAll(".panel").forEach((p) => (p.style.display = "none"));
     document.getElementById("steps").style.display = "none";
     success.hidden = false;
