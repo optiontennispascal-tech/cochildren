@@ -23,6 +23,9 @@ function setupReveal() {
   if (prefersReduced) return;
   const selectors = [
     ".head",
+    ".tennis-photo",
+    ".tennis-text > *",
+    ".levels li",
     ".about > *",
     ".about-text p",
     ".sports",
@@ -158,8 +161,8 @@ const SPORTS = {
     text: "Conduite de balle, passes et petits matchs : on apprend à jouer ensemble et à se faire confiance.", skills: ["Coordination pied-ballon", "Jeu collectif", "Endurance"] },
   basket: { tag: "Sport collectif", name: "Basket", img: "https://images.pexels.com/photos/8337470/pexels-photo-8337470.jpeg?auto=compress&cs=tinysrgb&w=900&h=700&fit=crop", fb: "img/galerie-basket.jpg", alt: "Des enfants jouent au basket",
     text: "Dribbles, tirs et jeux d'adresse : un sport rapide qui donne confiance et apprend à lever la tête.", skills: ["Adresse", "Coordination main-œil", "Vision du jeu"] },
-  tennis: { tag: "Sport de raquette", name: "Tennis", img: "https://images.pexels.com/photos/8224727/pexels-photo-8224727.jpeg?auto=compress&cs=tinysrgb&w=900&h=700&fit=crop", fb: "img/galerie-tennis.jpg", alt: "Un jeune garçon joue au tennis sur un court",
-    text: "Premiers échanges avec des balles et des raquettes adaptées à la taille des enfants.", skills: ["Placement", "Concentration", "Coup d'œil"] },
+  tennis: { tag: "Le sport principal du club", name: "Tennis", img: "https://images.pexels.com/photos/8224727/pexels-photo-8224727.jpeg?auto=compress&cs=tinysrgb&w=900&h=700&fit=crop", fb: "img/galerie-tennis.jpg", alt: "Un jeune garçon joue au tennis sur un court",
+    text: "Toute l'année, par groupe d'âge : mini-tennis pour les petits, puis terrain intermédiaire et grand terrain. Technique, déplacements et matchs.", skills: ["Coup droit, revers, service", "Déplacements", "Lecture du jeu"] },
   volley: { tag: "Sport collectif", name: "Volley", img: "https://images.pexels.com/photos/15149190/pexels-photo-15149190.jpeg?auto=compress&cs=tinysrgb&w=900&h=700&fit=crop", fb: "img/galerie-volley.jpg", alt: "Des enfants s'étirent en tenant des ballons de volley dans un gymnase",
     text: "Réflexes, placement et entraide autour du filet : personne ne gagne le point tout seul.", skills: ["Réflexes", "Entraide", "Placement"] },
   ovale: { tag: "Sport collectif", name: "Ballon ovale", img: "https://images.pexels.com/photos/31003855/pexels-photo-31003855.jpeg?auto=compress&cs=tinysrgb&w=900&h=700&fit=crop", fb: "img/galerie-ovale.jpg", alt: "Des enfants jouent au rugby sur une pelouse",

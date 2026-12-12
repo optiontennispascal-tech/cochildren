@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coach Children — Club multisports pour enfants depuis 2004</title>
-  <meta name="description" content="Coach Children, club multisports pour enfants créé en 2004 : football, basket, tennis, volley, ballon ovale, baseball. Découvrir, bouger, progresser et grandir ensemble." />
+  <title>Coach Children — École de tennis et multisport pour enfants depuis 2004</title>
+  <meta name="description" content="Coach Children, club de tennis pour enfants créé en 2004 : apprentissage du tennis par âge, complété par du football, du basket, du volley, du ballon ovale et du baseball." />
   <link rel="canonical" href="https://coachchildren.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Coach Children" />
   <meta property="og:url" content="https://coachchildren.com/" />
-  <meta property="og:title" content="Coach Children — Club multisports pour enfants depuis 2004" />
-  <meta property="og:description" content="Six sports, un club : Coach Children accompagne les enfants dans la découverte du sport depuis 2004." />
+  <meta property="og:title" content="Coach Children — École de tennis et multisport pour enfants depuis 2004" />
+  <meta property="og:description" content="Le tennis au cœur, le multisport autour : Coach Children fait jouer les enfants depuis 2004." />
   <meta property="og:image" content="https://coachchildren.com/logo.jpg" />
   <meta property="og:locale" content="fr_FR" />
   <meta name="theme-color" content="#1c1f5e" />
@@ -21,18 +21,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SportsClub","name":"Coach Children","url":"https://coachchildren.com/","logo":"https://coachchildren.com/logo.jpg","email":"contact@coachchildren.com","foundingDate":"2004","description":"Club multisports pour enfants créé en 2004."}
+  {"@context":"https://schema.org","@type":"SportsClub","name":"Coach Children","url":"https://coachchildren.com/","logo":"https://coachchildren.com/logo.jpg","email":"contact@coachchildren.com","foundingDate":"2004","description":"Club de tennis et de multisport pour enfants créé en 2004.","sport":["Tennis","Football","Basketball","Volleyball","Rugby","Baseball"]}
   </script>
 </head>
 <body>
   <script>try{if(sessionStorage.getItem('cc-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('no-intro')}else{sessionStorage.setItem('cc-intro','1');document.documentElement.classList.add('intro-on')}}catch(e){document.documentElement.classList.add('no-intro')}</script>
   <div class="intro" aria-hidden="true">
     <div class="intro__words">
-      <span style="--n:0">Football</span><span style="--n:1">Basket</span><span style="--n:2">Tennis</span><span style="--n:3">Volley</span><span style="--n:4">Rugby</span><span style="--n:5">Baseball</span>
+      <span style="--n:0">Football</span><span style="--n:1">Basket</span><span style="--n:2">Volley</span><span style="--n:3">Rugby</span><span style="--n:4">Baseball</span><span class="is-tennis" style="--n:5">Tennis</span>
     </div>
     <div class="intro__final">
       <img src="logo.jpg" alt="" width="72" height="72" />
-      <p>Coach <b>Children</b></p>
+      <p>Coach <b>Children</b><small>Tennis &amp; multisport</small></p>
     </div>
     <span class="intro__bar"></span>
   </div>
@@ -42,11 +42,11 @@
     <div class="container header-inner">
       <a href="#top" class="brand">
         <img src="logo.jpg" alt="" class="brand-logo" width="46" height="46" />
-        <span class="brand-name">Coach Children<small>Club multisports enfants</small></span>
+        <span class="brand-name">Coach Children<small>Tennis &amp; multisport enfants</small></span>
       </a>
       <nav class="nav" id="nav" aria-label="Navigation principale">
-        <a href="#club">Pourquoi le multisport</a>
-        <a href="#activites">Les sports</a>
+        <a href="#tennis">Le tennis</a>
+        <a href="#activites">Les autres sports</a>
         <a href="#seance">Une séance</a>
         <a href="#equipe">Le club</a>
         <a href="#faq">FAQ</a>
@@ -62,52 +62,72 @@
     <section class="hero">
       <img class="hero-img" src="https://images.pexels.com/photos/8223954/pexels-photo-8223954.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920&amp;h=1080&amp;fit=crop" onerror="this.onerror=null;this.src='img/bandeau-sports.jpg'" alt="" width="1920" height="1080" />
       <div class="container hero-inner">
-        <p class="kicker">Club multisports enfants, depuis 2004</p>
-        <h1>Foot, basket, tennis… et tout le reste.</h1>
-        <p class="hero-sub">Chez Coach Children, les enfants ne choisissent pas un sport : ils en essaient six. On joue, on apprend les bases, et chacun finit par trouver ce qui lui plaît.</p>
+        <p class="kicker">École de tennis pour enfants, depuis 2004</p>
+        <h1>Le tennis d'abord. Les autres sports en plus.</h1>
+        <p class="hero-sub">Chez Coach Children, les enfants apprennent le tennis avec des balles, des raquettes et des terrains à leur taille. Et pour bouger autrement, on y ajoute du foot, du basket, du volley, du ballon ovale et du baseball.</p>
         <div class="hero-actions">
           <a href="inscription.html" class="btn btn-accent">Inscrire mon enfant</a>
-          <a href="mailto:contact@coachchildren.com" class="btn btn-outline-light">Poser une question</a>
+          <a href="#tennis" class="btn btn-outline-light">Découvrir l'école de tennis</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENNIS -->
+    <section class="section" id="tennis">
+      <div class="container tennis">
+        <figure class="tennis-photo">
+          <img src="https://images.pexels.com/photos/8224766/pexels-photo-8224766.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=1100&amp;fit=crop" onerror="this.onerror=null;this.src='img/galerie-tennis.jpg'" alt="Une fillette joue au tennis sur un court" loading="lazy" width="900" height="1100" />
+        </figure>
+        <div class="tennis-text">
+          <h2>L'école de tennis</h2>
+          <p class="lead">Le tennis, c'est le cœur du club. On l'apprend comme il faut l'apprendre à un enfant&nbsp;: des balles plus lentes, des terrains plus petits, et beaucoup de jeu pour avoir envie de revenir.</p>
+          <ol class="levels">
+            <li><span class="levels-age">4 – 6 ans</span><div><b>Mini-tennis</b><p>Balles en mousse et petit terrain. On apprend à suivre la balle, à se déplacer et à la renvoyer.</p></div></li>
+            <li><span class="levels-age">7 – 10 ans</span><div><b>Terrain intermédiaire</b><p>Balles plus lentes que la normale. Coup droit, revers, service, et les premiers vrais échanges.</p></div></li>
+            <li><span class="levels-age">11 ans et +</span><div><b>Grand terrain</b><p>Balle normale. On travaille la technique, la tactique et on joue des matchs.</p></div></li>
+          </ol>
+          <a href="inscription.html" class="link-arrow">Inscrire mon enfant au tennis</a>
         </div>
       </div>
     </section>
 
     <!-- POURQUOI LE MULTISPORT -->
-    <section class="section" id="club">
+    <section class="section section--tint" id="club">
       <div class="container about">
-        <h2>Pourquoi plusieurs sports&nbsp;?</h2>
+        <h2>Pourquoi d'autres sports à côté&nbsp;?</h2>
         <div class="about-text">
-          <p>On a créé Coach Children en 2004 avec une idée simple : quand on est enfant, c'est trop tôt pour s'enfermer dans un seul sport. Un enfant qui fait du foot, du basket et du tennis dans la même saison court mieux, lance mieux, et surtout il ne se lasse pas.</p>
-          <p>Certains découvrent qu'ils adorent le volley alors qu'ils venaient pour le foot. D'autres prennent confiance parce qu'ils sont enfin bons quelque part. Dans tous les cas, on tient à ce qu'ils repartent avec le sourire et l'envie de revenir la semaine suivante.</p>
-          <p>Pas besoin d'avoir déjà fait du sport pour venir : les groupes sont faits par âge, et on adapte les exercices au niveau de chacun.</p>
+          <p>On a créé Coach Children en 2004 autour du tennis, avec une conviction&nbsp;: à cet âge, un enfant qui touche à plusieurs sports devient un meilleur joueur. Le foot travaille les appuis, le basket la coordination main-œil, le volley les réflexes. Tout ça se retrouve ensuite sur le court.</p>
+          <p>Ça permet aussi de ne pas se lasser. Entre deux cycles de tennis, on change de ballon, on joue en équipe, et on revient à la raquette avec l'envie.</p>
+          <p>Pas besoin d'avoir déjà joué pour venir&nbsp;: les groupes sont faits par âge, et on adapte les exercices au niveau de chacun.</p>
         </div>
       </div>
     </section>
+
     <!-- SPORTS (interactif) -->
-    <section class="section section--tint" id="activites">
+    <section class="section" id="activites">
       <div class="container">
         <div class="head head--left">
-          <h2>Les six sports</h2>
-          <p class="lead">Le programme tourne au fil de l'année. Cliquez sur un sport pour voir ce qu'on y fait.</p>
+          <h2>Le tennis, et cinq autres sports</h2>
+          <p class="lead">Le tennis est là toute l'année, les autres sports tournent au fil des saisons. Cliquez sur un sport pour voir ce qu'on y fait.</p>
         </div>
 
         <div class="sports" role="tablist" aria-label="Sports pratiqués">
-          <button class="sport-btn" role="tab" aria-selected="true" aria-controls="sportPanel" data-sport="foot">Football</button>
+          <button class="sport-btn" role="tab" aria-selected="true" aria-controls="sportPanel" data-sport="tennis">Tennis</button>
+          <button class="sport-btn" role="tab" aria-selected="false" aria-controls="sportPanel" data-sport="foot">Football</button>
           <button class="sport-btn" role="tab" aria-selected="false" aria-controls="sportPanel" data-sport="basket">Basket</button>
-          <button class="sport-btn" role="tab" aria-selected="false" aria-controls="sportPanel" data-sport="tennis">Tennis</button>
           <button class="sport-btn" role="tab" aria-selected="false" aria-controls="sportPanel" data-sport="volley">Volley</button>
           <button class="sport-btn" role="tab" aria-selected="false" aria-controls="sportPanel" data-sport="ovale">Ballon ovale</button>
           <button class="sport-btn" role="tab" aria-selected="false" aria-controls="sportPanel" data-sport="baseball">Baseball</button>
         </div>
 
         <div class="sport-panel" id="sportPanel" role="tabpanel" aria-live="polite">
-          <div class="sport-photo"><img id="sportImg" src="https://images.pexels.com/photos/8813572/pexels-photo-8813572.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=700&amp;fit=crop" alt="Un enfant joue au football dans un parc" width="900" height="700" /></div>
+          <div class="sport-photo"><img id="sportImg" src="https://images.pexels.com/photos/8224727/pexels-photo-8224727.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=700&amp;fit=crop" onerror="this.onerror=null;this.src='img/galerie-tennis.jpg'" alt="Un jeune garçon joue au tennis sur un court" loading="lazy" width="900" height="700" /></div>
           <div class="sport-info">
-            <p class="sport-tag" id="sportTag">Sport collectif</p>
-            <h3 id="sportName">Football</h3>
-            <p id="sportText">Conduite de balle, passes et petits matchs : on apprend à jouer ensemble et à se faire confiance.</p>
+            <p class="sport-tag" id="sportTag">Le sport principal du club</p>
+            <h3 id="sportName">Tennis</h3>
+            <p id="sportText">Toute l'année, par groupe d'âge&nbsp;: mini-tennis pour les petits, puis terrain intermédiaire et grand terrain. Technique, déplacements et matchs.</p>
             <p class="skills-title">On y travaille surtout</p>
-            <ul class="skills" id="sportSkills"><li>Coordination pied-ballon</li><li>Jeu collectif</li><li>Endurance</li></ul>
+            <ul class="skills" id="sportSkills"><li>Coup droit, revers, service</li><li>Déplacements</li><li>Lecture du jeu</li></ul>
           </div>
         </div>
       </div>
@@ -121,8 +141,8 @@
         </div>
         <ol class="steps-list">
           <li><b>On s'échauffe en jouant.</b> Des jeux de course et d'adresse, pas des tours de terrain.</li>
-          <li><b>Un geste à apprendre.</b> Une passe, un service, un dribble : on l'explique simplement et on le répète.</li>
-          <li><b>On fait un match.</b> En petites équipes, pour que tout le monde touche la balle.</li>
+          <li><b>Un geste à apprendre.</b> Un coup droit, un service, une volée : on l'explique simplement et on le répète.</li>
+          <li><b>On fait des matchs.</b> En simple, en double ou en petites équipes, pour que tout le monde joue beaucoup.</li>
           <li><b>On termine au calme.</b> Quelques étirements et on se dit ce qui a bien marché.</li>
         </ol>
       </div>
@@ -151,7 +171,7 @@
     <section class="section section--tint" id="equipe">
       <div class="container club-grid">
         <div class="club-logo-card">
-          <img src="logo.jpg" alt="Logo Coach Children, club multisports enfants créé en 2004" width="420" height="418" loading="lazy" />
+          <img src="logo.jpg" alt="Logo Coach Children, club de tennis et multisport pour enfants créé en 2004" width="420" height="418" loading="lazy" />
         </div>
         <div>
           <h2>Le club</h2>
@@ -171,12 +191,12 @@
               <p>Pas du tout. C'est justement fait pour découvrir. Les groupes sont faits par âge et les exercices s'adaptent au niveau.</p>
             </details>
             <details>
-              <summary>Il ne va pas faire un peu de tout sans rien apprendre&nbsp;?</summary>
-              <p>Non : sur chaque sport, on travaille de vrais gestes de base. Et passer d'un sport à l'autre développe une motricité plus complète qu'un seul sport à cet âge.</p>
+              <summary>Il fait vraiment du tennis, ou un peu de tout&nbsp;?</summary>
+              <p>Vraiment du tennis&nbsp;: c'est le sport principal du club, avec une progression par âge. Les autres sports viennent en complément, pour la motricité et pour le plaisir de changer.</p>
             </details>
             <details>
               <summary>Qu'est-ce qu'il doit apporter&nbsp;?</summary>
-              <p>Une tenue de sport, des baskets propres et une gourde. Le matériel des activités est adapté à la taille des enfants.</p>
+              <p>Une tenue de sport, des chaussures de sport et une gourde. Pour la raquette, demandez-nous conseil avant d'en acheter une&nbsp;: la bonne taille dépend de l'âge.</p>
             </details>
             <details>
               <summary>Comment l'inscrire&nbsp;?</summary>
@@ -231,9 +251,9 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a href="#top" class="brand brand--light"><img src="logo.jpg" alt="" class="brand-logo" width="40" height="40" /><span class="brand-name">Coach Children<small>Club multisports enfants · depuis 2004</small></span></a>
+      <a href="#top" class="brand brand--light"><img src="logo.jpg" alt="" class="brand-logo" width="40" height="40" /><span class="brand-name">Coach Children<small>Tennis &amp; multisport enfants · depuis 2004</small></span></a>
       <nav class="footer-nav" aria-label="Liens du pied de page">
-        <a href="#equipe">Le club</a><a href="#activites">Les sports</a><a href="inscription.html">Inscription</a><a href="#contact">Contact</a>
+        <a href="#tennis">Le tennis</a><a href="#activites">Les autres sports</a><a href="#equipe">Le club</a><a href="inscription.html">Inscription</a><a href="#contact">Contact</a>
       </nav>
       <span>© <span id="year"></span> Coach Children · <a href="mailto:contact@coachchildren.com">contact@coachchildren.com</a></span>
     </div>

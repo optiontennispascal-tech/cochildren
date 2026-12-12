@@ -337,19 +337,38 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   .about, .session { grid-template-columns: 1fr; }
 }
 
+/* École de tennis */
+.tennis { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
+.tennis-photo { margin: 0; border-radius: var(--r); overflow: hidden; aspect-ratio: 9 / 11; background: var(--tint); }
+.tennis-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tennis-text h2 { margin: 0 0 1.2rem; }
+.levels { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 1px solid var(--line, #e3e5ef); }
+.levels li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1.2rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line, #e3e5ef); }
+.levels-age { font-weight: 800; color: var(--green); font-size: .95rem; padding-top: .1rem; }
+.levels b { display: block; color: var(--navy); font-size: 1.08rem; margin-bottom: .25rem; }
+.levels p { margin: 0; color: var(--text); }
+@media (max-width: 900px) {
+  .tennis { grid-template-columns: 1fr; }
+  .tennis-photo { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 560px) {
+  .levels li { grid-template-columns: 1fr; gap: .3rem; }
+}
+
 /* ================= Animations ================= */
 /* Écran d'accueil : les six sports défilent en grand, puis le nom du club, puis l'écran remonte */
-.intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--navy-dark); color: #fff; animation: introUp .8s cubic-bezier(.76,0,.24,1) 2.25s forwards; }
+.intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--navy-dark); color: #fff; animation: introUp .8s cubic-bezier(.76,0,.24,1) 2.6s forwards; }
 .no-intro .intro { display: none; }
 .intro__words, .intro__final { grid-area: 1 / 1; }
 .intro__words { display: grid; place-items: center; }
 .intro__words span { grid-area: 1 / 1; font-size: clamp(3rem, 13vw, 9rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; opacity: 0; animation: wordFlash .21s cubic-bezier(.2,.7,.2,1); animation-delay: calc(.15s + var(--n) * .21s); }
-.intro__words span:nth-child(odd) { color: var(--accent); }
-.intro__final { display: flex; align-items: center; gap: 1rem; opacity: 0; animation: finalIn .5s cubic-bezier(.2,.7,.2,1) 1.45s forwards; }
+.intro__words span.is-tennis { color: var(--accent); animation-duration: .5s; }
+.intro__final small { display: block; margin-top: .35rem; font-size: .32em; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.intro__final { display: flex; align-items: center; gap: 1rem; opacity: 0; animation: finalIn .5s cubic-bezier(.2,.7,.2,1) 1.75s forwards; }
 .intro__final img { width: 72px; height: 72px; border-radius: 50%; }
 .intro__final p { margin: 0; font-size: clamp(2rem, 6vw, 3.6rem); font-weight: 800; letter-spacing: -.035em; }
 .intro__final b { color: var(--accent); }
-.intro__bar { position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: var(--green); transform: scaleX(0); transform-origin: left; animation: barFill 2.1s linear .1s forwards; }
+.intro__bar { position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: var(--green); transform: scaleX(0); transform-origin: left; animation: barFill 2.45s linear .1s forwards; }
 @keyframes wordFlash { from { opacity: 1; transform: scale(1.12); } to { opacity: 1; transform: none; } }
 @keyframes finalIn { from { opacity: 0; transform: scale(1.15); } to { opacity: 1; transform: none; } }
 @keyframes barFill { to { transform: none; } }
@@ -357,7 +376,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 
 /* Arrivée du héro, juste après l'ouverture du rideau */
 :root { --start: .1s; }
-:root.intro-on { --start: 2.55s; }
+:root.intro-on { --start: 2.9s; }
 .hero-img { animation: heroZoom 2.4s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--start); }
 .hero-inner > * { animation: heroRise .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--start) + .25s + var(--i, 0) * .12s); }
 .hero-inner > :nth-child(2) { --i: 1; } .hero-inner > :nth-child(3) { --i: 2; } .hero-inner > :nth-child(4) { --i: 3; }
