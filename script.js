@@ -190,8 +190,6 @@ function setupSports() {
 
 document.addEventListener("DOMContentLoaded", () => {
   setupSports();
-  setupReveal();
   setupCounters();
-  setupProgress();
   setupContactForm();
 });
