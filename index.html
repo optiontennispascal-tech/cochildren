@@ -27,13 +27,12 @@
 <body>
   <script>try{if(sessionStorage.getItem('cc-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('no-intro')}else{sessionStorage.setItem('cc-intro','1');document.documentElement.classList.add('intro-on')}}catch(e){document.documentElement.classList.add('no-intro')}</script>
   <div class="intro" aria-hidden="true">
-    <div class="intro__words">
-      <span style="--n:0">Football</span><span style="--n:1">Basket</span><span style="--n:2">Volley</span><span style="--n:3">Rugby</span><span style="--n:4">Baseball</span><span class="is-tennis" style="--n:5">Tennis</span>
+    <div class="intro__stage">
+      <span class="intro__ball"></span>
+      <img class="intro__logo" src="logo.jpg" alt="" width="120" height="120" />
     </div>
-    <div class="intro__final">
-      <img src="logo.jpg" alt="" width="72" height="72" />
-      <p>Coach <b>Children</b><small>Tennis &amp; multisport</small></p>
-    </div>
+    <p class="intro__name">Coach <b>Children</b></p>
+    <p class="intro__sub">Tennis &amp; multisport enfants</p>
     <span class="intro__bar"></span>
   </div>
   <a class="skip" href="#main">Aller au contenu</a>

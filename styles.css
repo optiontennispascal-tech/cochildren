@@ -356,27 +356,47 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 }
 
 /* ================= Animations ================= */
-/* Écran d'accueil : les six sports défilent en grand, puis le nom du club, puis l'écran remonte */
-.intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--navy-dark); color: #fff; animation: introUp .8s cubic-bezier(.76,0,.24,1) 2.6s forwards; }
+/* Écran d'accueil : une balle de tennis tombe et rebondit, puis le logo et le nom apparaissent, et l'écran remonte */
+.intro { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: .35rem; background: var(--navy-dark); color: #fff; animation: introUp .8s cubic-bezier(.76,0,.24,1) 2.5s forwards; }
 .no-intro .intro { display: none; }
-.intro__words, .intro__final { grid-area: 1 / 1; }
-.intro__words { display: grid; place-items: center; }
-.intro__words span { grid-area: 1 / 1; font-size: clamp(3rem, 13vw, 9rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; opacity: 0; animation: wordFlash .21s cubic-bezier(.2,.7,.2,1); animation-delay: calc(.15s + var(--n) * .21s); }
-.intro__words span.is-tennis { color: var(--accent); animation-duration: .5s; }
-.intro__final small { display: block; margin-top: .35rem; font-size: .32em; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.7); }
-.intro__final { display: flex; align-items: center; gap: 1rem; opacity: 0; animation: finalIn .5s cubic-bezier(.2,.7,.2,1) 1.75s forwards; }
-.intro__final img { width: 72px; height: 72px; border-radius: 50%; }
-.intro__final p { margin: 0; font-size: clamp(2rem, 6vw, 3.6rem); font-weight: 800; letter-spacing: -.035em; }
-.intro__final b { color: var(--accent); }
-.intro__bar { position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: var(--green); transform: scaleX(0); transform-origin: left; animation: barFill 2.45s linear .1s forwards; }
-@keyframes wordFlash { from { opacity: 1; transform: scale(1.12); } to { opacity: 1; transform: none; } }
-@keyframes finalIn { from { opacity: 0; transform: scale(1.15); } to { opacity: 1; transform: none; } }
+.intro__stage { position: relative; display: grid; place-items: center; width: 130px; height: 130px; }
+.intro__stage > * { grid-area: 1 / 1; }
+.intro__stage::after { content: ""; position: absolute; left: 50%; top: 92px; width: 64px; height: 12px; margin-left: -32px; border-radius: 50%; background: rgba(0,0,0,.45); filter: blur(3px); animation: ballShadow 1.3s cubic-bezier(.33,0,.67,1) both, ballOut .3s ease-in 1.3s forwards; }
+.intro__ball { position: relative; overflow: hidden; width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f4f79a, var(--accent) 55%, #b9c22a); box-shadow: inset -4px -6px 10px rgba(0,0,0,.18); animation: ballDrop 1.3s cubic-bezier(.33,0,.67,1) both, ballOut .3s ease-in 1.3s forwards; }
+.intro__ball::before, .intro__ball::after { content: ""; position: absolute; top: 0; width: 56px; height: 56px; border-radius: 50%; border: 3px solid rgba(255,255,255,.9); }
+.intro__ball::before { left: -40px; }
+.intro__ball::after { right: -40px; }
+.intro__logo { width: 120px; height: 120px; border-radius: 50%; opacity: 0; box-shadow: 0 0 0 6px rgba(255,255,255,.08); animation: logoIn .6s cubic-bezier(.2,1.4,.4,1) 1.35s forwards; }
+.intro__name { margin: .9rem 0 0; font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; opacity: 0; animation: fadeUp .6s ease 1.55s forwards; }
+.intro__name b { color: var(--accent); }
+.intro__sub { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.7); opacity: 0; animation: fadeUp .6s ease 1.7s forwards; }
+.intro__bar { position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: var(--green); transform: scaleX(0); transform-origin: left; animation: barFill 2.4s linear .1s forwards; }
+@keyframes ballDrop {
+  0% { transform: translateY(-62vh); }
+  38% { transform: translateY(0) scale(1.18, .82); }
+  52% { transform: translateY(-130px) scale(.96, 1.04); }
+  68% { transform: translateY(0) scale(1.1, .9); }
+  80% { transform: translateY(-46px); }
+  92% { transform: translateY(0) scale(1.04, .96); }
+  100% { transform: translateY(0); }
+}
+@keyframes ballShadow {
+  0% { transform: scale(.1); opacity: 0; }
+  38% { transform: scale(1.1); opacity: 1; }
+  52% { transform: scale(.5); opacity: .5; }
+  68% { transform: scale(1); opacity: 1; }
+  80% { transform: scale(.75); opacity: .7; }
+  92%, 100% { transform: scale(1); opacity: 1; }
+}
+@keyframes ballOut { to { transform: scale(0); opacity: 0; } }
+@keyframes logoIn { from { opacity: 0; transform: scale(.3) rotate(-30deg); } to { opacity: 1; transform: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes barFill { to { transform: none; } }
 @keyframes introUp { to { transform: translateY(-100%); visibility: hidden; } }
 
 /* Arrivée du héro, juste après l'ouverture du rideau */
 :root { --start: .1s; }
-:root.intro-on { --start: 2.9s; }
+:root.intro-on { --start: 2.8s; }
 .hero-img { animation: heroZoom 2.4s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--start); }
 .hero-inner > * { animation: heroRise .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--start) + .25s + var(--i, 0) * .12s); }
 .hero-inner > :nth-child(2) { --i: 1; } .hero-inner > :nth-child(3) { --i: 2; } .hero-inner > :nth-child(4) { --i: 3; }
