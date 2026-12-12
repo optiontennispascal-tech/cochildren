@@ -336,3 +336,57 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 @media (max-width: 900px) {
   .about, .session { grid-template-columns: 1fr; }
 }
+
+/* ================= Animations ================= */
+/* Écran d'accueil : anneau qui se dessine autour du logo, nom, puis rideau qui s'ouvre */
+.intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; pointer-events: none; animation: introDone .01s linear 3s forwards; }
+.no-intro .intro { display: none; }
+.intro__half { position: absolute; top: 0; bottom: 0; width: 50.5%; background: var(--navy-dark); }
+.intro__half--l { left: 0; animation: halfL .9s cubic-bezier(.76,0,.24,1) 2.05s forwards; }
+.intro__half--r { right: 0; animation: halfR .9s cubic-bezier(.76,0,.24,1) 2.05s forwards; }
+.intro__content { position: relative; text-align: center; color: #fff; animation: contentOut .45s ease-in 1.85s forwards; }
+.intro__badge { position: relative; width: 140px; height: 140px; margin: 0 auto 1.2rem; display: grid; place-items: center; }
+.intro__ring { position: absolute; inset: 0; transform: rotate(-90deg); }
+.intro__ring circle { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 403; stroke-dashoffset: 403; animation: ringDraw 1s cubic-bezier(.65,0,.35,1) .25s forwards; }
+.intro__logo { width: 112px; height: 112px; border-radius: 50%; opacity: 0; animation: logoIn .7s cubic-bezier(.2,1.3,.4,1) .45s forwards; }
+.intro__name { margin: 0; font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; overflow: hidden; }
+.intro__name span { display: inline-block; transform: translateY(110%); animation: wordUp .7s cubic-bezier(.2,.7,.2,1) .95s forwards; }
+.intro__name span + span { color: var(--accent); animation-delay: 1.07s; }
+.intro__sub { margin: .5rem 0 0; font-size: .82rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6); opacity: 0; animation: fade .6s ease 1.3s forwards; }
+@keyframes ringDraw { to { stroke-dashoffset: 0; } }
+@keyframes logoIn { from { opacity: 0; transform: scale(.4) rotate(-90deg); } to { opacity: 1; transform: none; } }
+@keyframes wordUp { to { transform: none; } }
+@keyframes contentOut { to { opacity: 0; transform: scale(.94); } }
+@keyframes halfL { to { transform: translateX(-100%); } }
+@keyframes halfR { to { transform: translateX(100%); } }
+@keyframes introDone { to { visibility: hidden; } }
+
+/* Arrivée du héro, juste après l'ouverture du rideau */
+:root { --start: .1s; }
+:root.intro-on { --start: 2.35s; }
+.hero-img { animation: heroZoom 2.4s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--start); }
+.hero-inner > * { animation: heroRise .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--start) + .25s + var(--i, 0) * .12s); }
+.hero-inner > :nth-child(2) { --i: 1; } .hero-inner > :nth-child(3) { --i: 2; } .hero-inner > :nth-child(4) { --i: 3; }
+.kicker::before { animation: lineGrow .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--start) + .3s); transform-origin: left; }
+@keyframes heroZoom { from { transform: scale(1.15); opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes heroRise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes lineGrow { from { transform: scaleX(0); } to { transform: none; } }
+
+/* Défilement : apparitions en douceur, en cascade */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+.reveal.in { opacity: 1; transform: none; }
+.mosaic figure.reveal { transform: translateY(30px) scale(.97); }
+.mosaic figure.reveal.in { transform: none; }
+.steps-list li::before { transition: transform .5s cubic-bezier(.2,1.4,.4,1) .2s; transform: scale(0); display: inline-block; }
+.steps-list li.in::before, .steps-list li:not(.reveal)::before { transform: none; }
+.sport-panel { transition: box-shadow .3s; }
+.sport-photo img { transition: opacity .35s, transform 6s ease-out; }
+.sport-panel:hover .sport-photo img { transform: scale(1.04); }
+.btn-accent:hover { box-shadow: 0 10px 24px -10px rgba(201, 210, 63, .9); }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+  .hero-img, .hero-inner > *, .kicker::before { animation: none; }
+  .reveal, .mosaic figure.reveal { opacity: 1; transform: none; transition: none; }
+  .steps-list li::before { transform: none; }
+}

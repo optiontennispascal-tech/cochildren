@@ -23,15 +23,17 @@ function setupReveal() {
   if (prefersReduced) return;
   const selectors = [
     ".head",
-    ".why-item",
-    ".facts li",
+    ".about > *",
+    ".about-text p",
+    ".sports",
     ".sport-panel",
-    ".timeline li",
+    ".session > div",
+    ".steps-list li",
     ".mosaic figure",
     ".club-grid > div",
     ".faq-grid > div",
     ".info-card",
-    ".cta-inner",
+    ".cta-inner > *",
     ".contact-grid > *",
   ];
   const nodes = [];
@@ -189,6 +191,9 @@ function setupSports() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  setupReveal();
+  const intro = document.querySelector(".intro");
+  if (intro) intro.addEventListener("animationend", (e) => { if (e.animationName === "introDone") intro.remove(); });
   setupSports();
   setupCounters();
   setupContactForm();
