@@ -161,7 +161,11 @@ function setupSports() {
   if (!btns.length || !img) return;
   const show = (key) => {
     const s = SPORTS[key]; if (!s) return;
-    btns.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.sport === key)));
+    btns.forEach((b) => {
+      const on = b.dataset.sport === key;
+      b.setAttribute("aria-selected", String(on));
+      if (on) document.getElementById("sportPanel").style.setProperty("--sc", b.style.getPropertyValue("--sc"));
+    });
     document.getElementById("sportTag").textContent = s.tag;
     document.getElementById("sportName").textContent = s.name;
     document.getElementById("sportText").textContent = s.text;
