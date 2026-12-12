@@ -338,32 +338,26 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 }
 
 /* ================= Animations ================= */
-/* Écran d'accueil : anneau qui se dessine autour du logo, nom, puis rideau qui s'ouvre */
-.intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; pointer-events: none; animation: introDone .01s linear 3s forwards; }
+/* Écran d'accueil : les six sports défilent en grand, puis le nom du club, puis l'écran remonte */
+.intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--navy-dark); color: #fff; animation: introUp .8s cubic-bezier(.76,0,.24,1) 2.25s forwards; }
 .no-intro .intro { display: none; }
-.intro__half { position: absolute; top: 0; bottom: 0; width: 50.5%; background: var(--navy-dark); }
-.intro__half--l { left: 0; animation: halfL .9s cubic-bezier(.76,0,.24,1) 2.05s forwards; }
-.intro__half--r { right: 0; animation: halfR .9s cubic-bezier(.76,0,.24,1) 2.05s forwards; }
-.intro__content { position: relative; text-align: center; color: #fff; animation: contentOut .45s ease-in 1.85s forwards; }
-.intro__badge { position: relative; width: 140px; height: 140px; margin: 0 auto 1.2rem; display: grid; place-items: center; }
-.intro__ring { position: absolute; inset: 0; transform: rotate(-90deg); }
-.intro__ring circle { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 403; stroke-dashoffset: 403; animation: ringDraw 1s cubic-bezier(.65,0,.35,1) .25s forwards; }
-.intro__logo { width: 112px; height: 112px; border-radius: 50%; opacity: 0; animation: logoIn .7s cubic-bezier(.2,1.3,.4,1) .45s forwards; }
-.intro__name { margin: 0; font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; overflow: hidden; }
-.intro__name span { display: inline-block; transform: translateY(110%); animation: wordUp .7s cubic-bezier(.2,.7,.2,1) .95s forwards; }
-.intro__name span + span { color: var(--accent); animation-delay: 1.07s; }
-.intro__sub { margin: .5rem 0 0; font-size: .82rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6); opacity: 0; animation: fade .6s ease 1.3s forwards; }
-@keyframes ringDraw { to { stroke-dashoffset: 0; } }
-@keyframes logoIn { from { opacity: 0; transform: scale(.4) rotate(-90deg); } to { opacity: 1; transform: none; } }
-@keyframes wordUp { to { transform: none; } }
-@keyframes contentOut { to { opacity: 0; transform: scale(.94); } }
-@keyframes halfL { to { transform: translateX(-100%); } }
-@keyframes halfR { to { transform: translateX(100%); } }
-@keyframes introDone { to { visibility: hidden; } }
+.intro__words, .intro__final { grid-area: 1 / 1; }
+.intro__words { display: grid; place-items: center; }
+.intro__words span { grid-area: 1 / 1; font-size: clamp(3rem, 13vw, 9rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; opacity: 0; animation: wordFlash .21s cubic-bezier(.2,.7,.2,1); animation-delay: calc(.15s + var(--n) * .21s); }
+.intro__words span:nth-child(odd) { color: var(--accent); }
+.intro__final { display: flex; align-items: center; gap: 1rem; opacity: 0; animation: finalIn .5s cubic-bezier(.2,.7,.2,1) 1.45s forwards; }
+.intro__final img { width: 72px; height: 72px; border-radius: 50%; }
+.intro__final p { margin: 0; font-size: clamp(2rem, 6vw, 3.6rem); font-weight: 800; letter-spacing: -.035em; }
+.intro__final b { color: var(--accent); }
+.intro__bar { position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: var(--green); transform: scaleX(0); transform-origin: left; animation: barFill 2.1s linear .1s forwards; }
+@keyframes wordFlash { from { opacity: 1; transform: scale(1.12); } to { opacity: 1; transform: none; } }
+@keyframes finalIn { from { opacity: 0; transform: scale(1.15); } to { opacity: 1; transform: none; } }
+@keyframes barFill { to { transform: none; } }
+@keyframes introUp { to { transform: translateY(-100%); visibility: hidden; } }
 
 /* Arrivée du héro, juste après l'ouverture du rideau */
 :root { --start: .1s; }
-:root.intro-on { --start: 2.35s; }
+:root.intro-on { --start: 2.55s; }
 .hero-img { animation: heroZoom 2.4s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--start); }
 .hero-inner > * { animation: heroRise .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--start) + .25s + var(--i, 0) * .12s); }
 .hero-inner > :nth-child(2) { --i: 1; } .hero-inner > :nth-child(3) { --i: 2; } .hero-inner > :nth-child(4) { --i: 3; }
@@ -375,8 +369,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 /* Défilement : apparitions en douceur, en cascade */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); }
 .reveal.in { opacity: 1; transform: none; }
-.mosaic figure.reveal { transform: translateY(30px) scale(.97); }
-.mosaic figure.reveal.in { transform: none; }
+.mosaic figure.reveal { opacity: 1; transform: none; clip-path: inset(0 0 100% 0); transition: clip-path 1s cubic-bezier(.7,0,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+.mosaic figure.reveal.in { clip-path: inset(0 0 0 0); }
+.sport-panel.reveal { opacity: 1; transform: none; clip-path: inset(0 100% 0 0 round 14px); transition: clip-path 1.1s cubic-bezier(.7,0,.2,1); }
+.sport-panel.reveal.in { clip-path: inset(0 0 0 0 round 14px); }
 .steps-list li::before { transition: transform .5s cubic-bezier(.2,1.4,.4,1) .2s; transform: scale(0); display: inline-block; }
 .steps-list li.in::before, .steps-list li:not(.reveal)::before { transform: none; }
 .sport-panel { transition: box-shadow .3s; }
@@ -387,6 +383,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 @media (prefers-reduced-motion: reduce) {
   .intro { display: none; }
   .hero-img, .hero-inner > *, .kicker::before { animation: none; }
-  .reveal, .mosaic figure.reveal { opacity: 1; transform: none; transition: none; }
+  .reveal, .mosaic figure.reveal, .sport-panel.reveal { opacity: 1; transform: none; transition: none; clip-path: none; }
   .steps-list li::before { transform: none; }
 }

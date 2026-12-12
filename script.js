@@ -56,14 +56,23 @@ function setupReveal() {
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("in");
+          (entry.target._revealTargets || [entry.target]).forEach((t) => t.classList.add("in"));
           io.unobserve(entry.target);
         }
       });
     },
     { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
   );
-  nodes.forEach((el) => io.observe(el));
+  // Les éléments dévoilés par clip-path sont invisibles pour l'observer : on observe leur parent
+  nodes.forEach((el) => {
+    if (el.matches(".mosaic figure, .sport-panel")) {
+      const host = el.parentElement;
+      if (!host._revealTargets) { host._revealTargets = []; io.observe(host); }
+      host._revealTargets.push(el);
+    } else {
+      io.observe(el);
+    }
+  });
 }
 
 // ---- Compteurs animés (section chiffres) ----
@@ -193,7 +202,7 @@ function setupSports() {
 document.addEventListener("DOMContentLoaded", () => {
   setupReveal();
   const intro = document.querySelector(".intro");
-  if (intro) intro.addEventListener("animationend", (e) => { if (e.animationName === "introDone") intro.remove(); });
+  if (intro) intro.addEventListener("animationend", (e) => { if (e.animationName === "introUp") intro.remove(); });
   setupSports();
   setupCounters();
   setupContactForm();
